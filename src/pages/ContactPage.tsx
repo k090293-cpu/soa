@@ -11,21 +11,19 @@ export const ContactPage: React.FC = () => {
   const { navigateTo } = useStudio();
 
   return (
-    <div className="py-12 md:py-20 animate-in fade-in duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="py-12 md:py-16 animate-in fade-in duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <div className="space-y-4 max-w-4xl">
-          <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
-            <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
-              HOME
-            </button>
-            <span className="text-zinc-600">/</span>
-            <span className="text-blue-400">CONTACT</span>
-          </div>
+        <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
+          <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
+            HOME
+          </button>
+          <span className="text-zinc-600">/</span>
+          <span className="text-blue-400">CONTACT</span>
         </div>
 
-        <div className="border-t border-zinc-850">
-          <Contact />
+        <div className="mt-10 border-t border-zinc-850 pt-10">
+          <Contact pageMode />
         </div>
       </div>
     </div>

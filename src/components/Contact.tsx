@@ -12,7 +12,7 @@ import { EditableText } from './editable/EditableText';
  *  회사 지원용 포트폴리오에서는 채용 담당자가 바로 연락할 수 있는
  *  이메일 · 전화 · 거주지만 간단히 보여 줍니다. (문의 폼은 서버가 없어 보내도 유실되어 제거)
  */
-export const Contact: React.FC = () => {
+export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) => {
   const { config, menuContent, updateContactContent } = useStudio();
   const contactData = menuContent.contact;
 
@@ -25,7 +25,10 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 border-t border-zinc-850 relative">
+    <section
+      id="contact"
+      className={pageMode ? 'relative' : 'py-20 md:py-28 border-t border-zinc-850 relative'}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16">
