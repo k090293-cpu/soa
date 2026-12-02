@@ -43,14 +43,14 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
     ...categoriesList.map((c) => ({ key: c.key, label: c.label })),
   ];
 
-  const categoryProjects = activeFilter === 'all'
-    ? projects
-    : projects.filter((p) => p.category === activeFilter);
+  // 홈에서는 대표 프로젝트 목록 안에서만 카테고리를 좁혀 봅니다. (최대 representativeLimit 개)
+  const representativeProjects = representativeLimit
+    ? pickRepresentativeProjects(projects, representativeLimit)
+    : projects;
 
-  // 홈에서는 카테고리별로도 대표 프로젝트만 최대 representativeLimit 개까지 보여 줍니다.
-  const filteredProjects = representativeLimit
-    ? pickRepresentativeProjects(categoryProjects, representativeLimit)
-    : categoryProjects;
+  const filteredProjects = activeFilter === 'all'
+    ? representativeProjects
+    : representativeProjects.filter((p) => p.category === activeFilter);
 
   return (
     <section id="works" className="py-20 md:py-28 border-t border-zinc-850">
