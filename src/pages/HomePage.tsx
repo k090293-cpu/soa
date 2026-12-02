@@ -67,7 +67,7 @@ export const HomePage: React.FC = () => {
           <>
             {/* 홈에서는 대표 프로젝트 6개만 — 전체는 아래 버튼/#works 페이지에서 */}
             <Works representativeLimit={6} />
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 -mt-10 flex justify-end">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 -mt-14 flex justify-end">
               <button
                 onClick={() => navigateTo('works')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-blue-500/40 bg-blue-500/10 text-xs sm:text-sm font-bold text-blue-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors cursor-pointer group shadow-sm"
