@@ -29,11 +29,6 @@ export const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <span>{CONTACT_COPY.kicker}</span>
-          </div>
-
           <h2
             className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight whitespace-pre-line"
             style={{ textWrap: 'balance' }}

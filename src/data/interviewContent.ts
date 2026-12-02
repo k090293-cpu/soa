@@ -264,7 +264,9 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
         ? CONTACT_COPY.intro
         : contact.introDescription,
     responsePledge:
-      !contact.responsePledge || isLegacyAgencyText(contact.responsePledge)
+      !contact.responsePledge ||
+      /급한 일정|문의 내용에|첨수 일정/.test(contact.responsePledge) ||
+      isLegacyAgencyText(contact.responsePledge)
         ? CONTACT_COPY.pledgeText
         : contact.responsePledge,
   };

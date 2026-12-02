@@ -111,7 +111,7 @@ export const Hero: React.FC = () => {
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <h1
               className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] leading-[1.08] tracking-tight text-white whitespace-pre-line"
-              style={{ textWrap: 'balance' }}
+              style={{ textWrap: 'balance', wordBreak: 'keep-all' }}
             >
               <EditableText
                 value={homeData.heroHeadline || HERO.headline}
