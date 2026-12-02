@@ -5,7 +5,28 @@ import { ArrowUpRight, TrendingUp, Sparkles, Play } from 'lucide-react';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 
-export const Works: React.FC = () => {
+/**
+ * 홈 'SELECTED PORTFOLIO' 에 보여 줄 대표 프로젝트를 고릅니다.
+ *  · featured === true 인 프로젝트를 먼저 담고,
+ *  · limit 개에 모자라면 목록 순서(상위 프로젝트)대로 채워 최대 limit 개까지만 돌려줍니다.
+ */
+export const pickRepresentativeProjects = (projects: Project[], limit: number): Project[] => {
+  if (!limit || limit <= 0) return [];
+  const featured = projects.filter((p) => p.featured === true);
+  if (featured.length >= limit) return featured.slice(0, limit);
+  const rest = projects.filter((p) => p.featured !== true);
+  return [...featured, ...rest].slice(0, limit);
+};
+
+interface WorksProps {
+  /**
+   * 홈 화면에서는 대표 프로젝트만 최대 이 개수만큼 보여 줍니다.
+   * (지정하지 않으면 기존처럼 전체 프로젝트를 모두 표시 — #works 전체 페이지)
+   */
+  representativeLimit?: number;
+}
+
+export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
   const { projects, setActiveProjectDetail, menuContent, updateHomeContent } = useStudio();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
@@ -22,9 +43,14 @@ export const Works: React.FC = () => {
     ...categoriesList.map((c) => ({ key: c.key, label: c.label })),
   ];
 
-  const filteredProjects = activeFilter === 'all'
+  const categoryProjects = activeFilter === 'all'
     ? projects
     : projects.filter((p) => p.category === activeFilter);
+
+  // 홈에서는 카테고리별로도 대표 프로젝트만 최대 representativeLimit 개까지 보여 줍니다.
+  const filteredProjects = representativeLimit
+    ? pickRepresentativeProjects(categoryProjects, representativeLimit)
+    : categoryProjects;
 
   return (
     <section id="works" className="py-20 md:py-28 border-t border-zinc-850">
@@ -80,6 +106,17 @@ export const Works: React.FC = () => {
         </div>
 
         {/* Projects Grid */}
+        {filteredProjects.length === 0 && (
+          <div className="p-12 text-center rounded-2xl bg-zinc-950 border border-zinc-900">
+            <p className="text-zinc-400 text-sm">
+              <SiteText
+                tkey="works.homeEmpty"
+                fallback="이 카테고리의 대표 프로젝트를 준비 중입니다. 전체 작업물에서 더 많은 프로젝트를 볼 수 있습니다."
+                label="홈 카테고리 빈 상태 문구"
+              />
+            </p>
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project: Project) => (
             <a

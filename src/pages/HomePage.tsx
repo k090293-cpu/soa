@@ -65,7 +65,8 @@ export const HomePage: React.FC = () => {
       case 'works':
         return (
           <>
-            <Works />
+            {/* 홈에서는 대표 프로젝트 6개만 — 전체는 아래 버튼/#works 페이지에서 */}
+            <Works representativeLimit={6} />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 -mt-10 flex justify-end">
               <button
                 onClick={() => navigateTo('works')}
