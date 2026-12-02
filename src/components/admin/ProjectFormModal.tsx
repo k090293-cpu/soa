@@ -3,6 +3,7 @@ import { Project, ProjectCategory, MediaItem } from '../../types';
 import { useStudio } from '../../context/StudioContext';
 import { processImageFile } from '../../utils/mediaStorage';
 import { parseVideoUrl, VIDEO_PROVIDER_LABEL } from '../../utils/videoEmbed';
+import { ORIENTATION_LABEL, isPortraitVideoUrl, VIDEO_ASPECT_CLASS } from '../../utils/mediaLayout';
 import { VideoPlayer } from '../media/VideoPlayer';
 import {
   X,
@@ -111,9 +112,41 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
   const [videoNameInput, setVideoNameInput] = useState('');
   const [videoThumbInput, setVideoThumbInput] = useState('');
   const [videoError, setVideoError] = useState('');
+  /**
+   * 추가할 영상의 표시 비율.
+   * 'auto' 는 주소로 판단합니다 — `/shorts/` 링크는 세로, 그 외는 가로.
+   * 세로 영상인데 watch?v= 주소를 쓰는 경우에만 직접 고르면 됩니다.
+   */
+  const [videoOrientationInput, setVideoOrientationInput] = useState<'auto' | 'portrait' | 'landscape'>('auto');
 
   /** 입력 중인 링크의 해석 결과 (미리보기용) */
   const parsedVideoInput = useMemo(() => parseVideoUrl(videoUrlInput), [videoUrlInput]);
+
+  /** 미리보기에 적용할 방향 — 직접 고른 값이 "자동"이면 주소로 판단 */
+  const previewOrientation =
+    videoOrientationInput === 'auto'
+      ? isPortraitVideoUrl(videoUrlInput)
+        ? 'portrait'
+        : 'landscape'
+      : videoOrientationInput;
+
+  /** 기존 영상의 표시 비율 문구 (자동 판별 결과 포함) */
+  const orientationTextOf = (media: MediaItem): string => {
+    if (media.orientation) return ORIENTATION_LABEL[media.orientation];
+    return `자동 · ${isPortraitVideoUrl(media.url) ? '세로' : '가로'}`;
+  };
+
+  /** 갤러리 영상의 비율을 자동 → 세로 → 가로 순서로 바꿉니다. */
+  const cycleMediaOrientation = (id: string) => {
+    setGallery((prev) =>
+      prev.map((m) => {
+        if (m.id !== id) return m;
+        const next =
+          m.orientation === undefined ? 'portrait' : m.orientation === 'portrait' ? 'landscape' : undefined;
+        return { ...m, orientation: next };
+      })
+    );
+  };
 
   // Preset images for fast testing
   const presetImages = [
@@ -155,12 +188,14 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
       url: raw,
       name: videoNameInput.trim() || `${providerLabel} 영상`,
       thumbnail: videoThumbInput.trim() || parsed.thumbnail || undefined,
+      orientation: videoOrientationInput === 'auto' ? undefined : videoOrientationInput,
     };
 
     setGallery((prev) => [...prev, newItem]);
     setVideoUrlInput('');
     setVideoNameInput('');
     setVideoThumbInput('');
+    setVideoOrientationInput('auto');
     setVideoError('');
   };
 
@@ -494,16 +529,44 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                   />
                 </div>
 
-                {/* 링크 미리보기 — 실제 방문자가 보게 될 모습 */}
+                {/* 영상 비율 — 쇼츠(세로)와 일반 영상(가로)을 다르게 보여 줍니다.
+                    기본 '자동'은 주소의 /shorts/ 여부로 판단합니다. */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] text-zinc-400">영상 비율</span>
+                  {(
+                    [
+                      { key: 'auto', label: '자동 (주소로 판단)' },
+                      { key: 'portrait', label: '세로 9:16 (쇼츠)' },
+                      { key: 'landscape', label: '가로 16:9' },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setVideoOrientationInput(opt.key)}
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
+                        videoOrientationInput === opt.key
+                          ? 'bg-blue-600 border-blue-500 text-white'
+                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* 링크 미리보기 — 실제 방문자가 보게 될 모습 (비율까지 동일) */}
                 {parsedVideoInput && (
                   <div className="pt-1">
-                    <p className="text-[10px] text-zinc-500 mb-1.5">미리보기 (방문자 화면과 동일)</p>
-                    <div className="max-w-sm">
+                    <p className="text-[10px] text-zinc-500 mb-1.5">
+                      미리보기 (방문자 화면과 동일 · {ORIENTATION_LABEL[previewOrientation]})
+                    </p>
+                    <div className={previewOrientation === 'portrait' ? 'max-w-[220px]' : 'max-w-sm'}>
                       <VideoPlayer
                         url={videoUrlInput.trim()}
                         thumbnail={videoThumbInput.trim() || undefined}
                         title={videoNameInput.trim() || '영상 미리보기'}
-                        aspectClassName="aspect-video"
+                        aspectClassName={VIDEO_ASPECT_CLASS[previewOrientation]}
                       />
                     </div>
                   </div>
@@ -569,8 +632,25 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                         </span>
                       )}
 
+                      {/* 영상 비율 배지 — 목록에서도 어떤 비율로 보일지 알 수 있게 */}
+                      {media.type === 'video' && (
+                        <span className="absolute top-1.5 right-1.5 bg-black/85 text-[9px] text-blue-300 font-mono px-1.5 py-0.5 rounded border border-blue-900">
+                          {orientationTextOf(media)}
+                        </span>
+                      )}
+
                       {/* Hover Action Buttons */}
                       <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 p-2">
+                        {media.type === 'video' && (
+                          <button
+                            type="button"
+                            onClick={() => cycleMediaOrientation(media.id)}
+                            className="p-1.5 bg-zinc-700 hover:bg-zinc-600 text-white text-[10px] font-medium rounded-lg transition-colors cursor-pointer"
+                            title="표시 비율 바꾸기 (자동 → 세로 → 가로)"
+                          >
+                            비율
+                          </button>
+                        )}
                         {!media.isCover && (
                           <button
                             type="button"

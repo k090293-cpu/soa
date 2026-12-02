@@ -20,6 +20,13 @@ export interface ImpactMetric {
   detail: string;
 }
 
+/*
+ * 미디어 표시 방향
+ *  · portrait  : 세로가 긴 영상/이미지 (9:16 · 쇼츠·릴스)
+ *  · landscape : 가로가 긴 영상/이미지 (16:9 · 일반 영상·배너)
+ */
+export type MediaOrientation = 'portrait' | 'landscape';
+
 export interface MediaItem {
   id: string;
   type: 'image' | 'video';
@@ -37,6 +44,12 @@ export interface MediaItem {
    * (Vimeo 는 자동 조회가 실패할 수 있어 이 값이 있으면 우선 사용합니다)
    */
   thumbnail?: string;
+  /**
+   * 표시 방향을 직접 지정합니다. (선택)
+   * 비워 두면 주소로 자동 판별합니다 — `/shorts/` 링크는 세로, 그 외는 가로.
+   * 세로 영상인데 watch?v= 주소를 쓰는 경우처럼 자동 판별이 틀릴 때만 지정하면 됩니다.
+   */
+  orientation?: MediaOrientation;
 }
 
 export interface Project {

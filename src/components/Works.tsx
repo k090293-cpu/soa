@@ -82,9 +82,14 @@ export const Works: React.FC = () => {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project: Project) => (
-            <article
+            <a
               key={project.id}
-              onClick={() => setActiveProjectDetail(project)}
+              href={`#works/${project.id}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                setActiveProjectDetail(project);
+              }}
               className="group rounded-2xl overflow-hidden bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50"
             >
               {/* Media Thumbnail Container */}
@@ -169,12 +174,12 @@ export const Works: React.FC = () => {
                   </div>
 
                   <span className="text-xs font-bold text-blue-400 flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
-                    <SiteText tkey="works.detailCta" fallback="분석 보기" label="상세보기 버튼" />
+                    <SiteText tkey="works.detailCta" fallback="상세 보기" label="상세보기 버튼" />
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>

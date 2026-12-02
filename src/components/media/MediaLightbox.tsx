@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, Film, Image as ImageIcon } from 'lucide-react';
 import type { MediaItem } from '../../types';
 import { VideoPlayer } from './VideoPlayer';
+import { VIDEO_ASPECT_CLASS, resolveMediaOrientation } from '../../utils/mediaLayout';
 
 interface MediaLightboxProps {
   /** 보여줄 미디어 전체 목록 (이미지 + 영상) */
@@ -143,14 +144,28 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({ items, initialInde
           onClick={(e) => e.stopPropagation()}
         >
           {current.type === 'video' ? (
-            <VideoPlayer
-              url={current.url}
-              thumbnail={current.thumbnail}
-              title={current.name || '영상'}
-              autoPlay
-              aspectClassName="aspect-video max-h-full"
-              className="max-w-5xl"
-            />
+            /* 세로 영상은 화면 높이에 맞춰 좁고 길게, 가로 영상은 넓게 */
+            <div
+              className={
+                resolveMediaOrientation(current) === 'portrait'
+                  ? 'mx-auto max-w-full'
+                  : 'w-full max-w-5xl'
+              }
+              style={
+                resolveMediaOrientation(current) === 'portrait'
+                  ? { width: 'min(88vw, calc((100dvh - 9rem) * 9 / 16))' }
+                  : undefined
+              }
+            >
+              <VideoPlayer
+                key={current.id}
+                url={current.url}
+                thumbnail={current.thumbnail}
+                title={current.name || '영상'}
+                autoPlay
+                aspectClassName={VIDEO_ASPECT_CLASS[resolveMediaOrientation(current)]}
+              />
+            </div>
           ) : (
             <img
               src={current.url}

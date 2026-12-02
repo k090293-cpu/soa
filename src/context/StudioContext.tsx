@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Project,
   ProjectInquiry,
@@ -166,6 +166,8 @@ interface StudioContextType {
   toggleTheme: () => void;
   activeProjectDetail: Project | null;
   setActiveProjectDetail: (p: Project | null) => void;
+  /** 작업물 상세 화면을 닫고 목록으로 돌아갑니다. */
+  closeProjectDetail: () => void;
   selectedInquiryCategory: string | null;
   setSelectedInquiryCategory: (cat: string | null) => void;
   scrollToSection: (sectionId: string) => void;
@@ -318,24 +320,54 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [isHomeInlineEditMode, setIsHomeInlineEditMode] = useState(false);
   const [selectedHomeLayerId, setSelectedHomeLayerId] = useState<string | null>(null);
 
-  // Page Routing State ('home' | 'about' | 'works' | 'service' | 'contact')
-  const [currentPage, setCurrentPage] = useState<NavPage>(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash.replace('#', '') as NavPage;
-      if (['home', 'about', 'works', 'service', 'contact'].includes(hash)) {
-        return hash;
-      }
-    }
-    return 'home';
-  });
+  /*
+   * ── 화면 주소(hash) 규칙 ─────────────────────────────────────────────────
+   *  #home · #about · #works · #service · #contact   … 각 페이지
+   *  #works/<프로젝트 id>                              … 작업물 상세 페이지
+   *
+   *  작업물 상세를 "팝업"이 아니라 하나의 화면으로 만들면서,
+   *  새로고침·링크 공유·브라우저 뒤로가기가 모두 그대로 동작하도록
+   *  주소에 상세 페이지 상태를 담았습니다.
+   *  (정적 배포의 SPA fallback 은 이미 모든 경로를 index.html 로 보냅니다)
+   */
+  const NAV_PAGES: NavPage[] = ['home', 'about', 'works', 'service', 'contact'];
 
-  // Listen to hash change for browser navigation
+  /** 현재 주소를 "페이지 + 상세 프로젝트 id" 로 해석합니다. */
+  const parseHashRoute = (): { page: NavPage | null; projectId: string | null } => {
+    if (typeof window === 'undefined') return { page: null, projectId: null };
+    const raw = window.location.hash.replace(/^#/, '').replace(/^\//, '');
+    if (!raw) return { page: 'home', projectId: null };
+
+    const [pagePart, secondPart] = raw.split('/');
+    if (!NAV_PAGES.includes(pagePart as NavPage)) return { page: null, projectId: null };
+
+    if (pagePart === 'works' && secondPart) {
+      let id = secondPart;
+      try {
+        id = decodeURIComponent(secondPart);
+      } catch {
+        /* 잘못된 인코딩이면 그대로 씁니다 */
+      }
+      return { page: 'works', projectId: id };
+    }
+    return { page: pagePart as NavPage, projectId: null };
+  };
+
+  const initialRoute = parseHashRoute();
+
+  // Page Routing State ('home' | 'about' | 'works' | 'service' | 'contact')
+  const [currentPage, setCurrentPage] = useState<NavPage>(initialRoute.page ?? 'home');
+
+  // 상세로 열려 있는 프로젝트 id — 실제 프로젝트 객체는 아래에서 계산합니다.
+  // (서버 콘텐츠를 늦게 받아와도 목록이 갱신되면 상세 화면도 함께 채워집니다)
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(initialRoute.projectId);
+
+  // 브라우저 뒤로가기 / 앞으로가기 / 직접 입력한 주소를 반영합니다.
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as NavPage;
-      if (['home', 'about', 'works', 'service', 'contact'].includes(hash)) {
-        setCurrentPage(hash);
-      }
+      const route = parseHashRoute();
+      if (route.page) setCurrentPage(route.page);
+      setActiveProjectId(route.projectId);
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -343,7 +375,10 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const navigateTo = (page: NavPage, targetSectionId?: string) => {
     setCurrentPage(page);
-    window.location.hash = page;
+    setActiveProjectId(null);
+    if (window.location.hash.replace(/^#/, '') !== page) {
+      window.location.hash = page;
+    }
     if (targetSectionId) {
       setTimeout(() => {
         scrollToSection(targetSectionId);
@@ -365,8 +400,43 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [isSavingToServer, setIsSavingToServer] = useState(false);
   const [lastServerSaveAt, setLastServerSaveAt] = useState<string | null>(null);
 
-  // Active Project Detail Modal
-  const [activeProjectDetail, setActiveProjectDetail] = useState<Project | null>(null);
+  /*
+   * 작업물 상세 페이지
+   *  예전에는 모달 상태로 프로젝트 객체를 통째로 들고 있었지만, 이제 주소에 id 만 두고
+   *  객체는 목록에서 찾아 씁니다. (수정·삭제가 상세 화면에 바로 반영됩니다)
+   */
+  const activeProjectDetail: Project | null = useMemo(() => {
+    if (!activeProjectId) return null;
+    return projects.find((p) => p.id === activeProjectId) ?? null;
+  }, [activeProjectId, projects]);
+
+  /** 작업물 상세 화면 열기 — 주소도 함께 바뀝니다. */
+  const openProjectDetail = useCallback((projectId: string) => {
+    setActiveProjectId(projectId);
+    setCurrentPage('works');
+    const target = `works/${projectId}`;
+    if (window.location.hash.replace(/^#\/?/, '') !== target) {
+      window.location.hash = target;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  /** 작업물 상세 화면 닫기 — 목록으로 돌아갑니다. */
+  const closeProjectDetail = useCallback(() => {
+    setActiveProjectId(null);
+    setCurrentPage('works');
+    if (window.location.hash.replace(/^#\/?/, '') !== 'works') {
+      window.location.hash = 'works';
+    }
+  }, []);
+
+  const setActiveProjectDetail = useCallback(
+    (project: Project | null) => {
+      if (project) openProjectDetail(project.id);
+      else closeProjectDetail();
+    },
+    [openProjectDetail, closeProjectDetail]
+  );
 
   // Selected Category preset for quick quote transfer
   const [selectedInquiryCategory, setSelectedInquiryCategory] = useState<string | null>(null);
@@ -513,19 +583,8 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 열려 있는 프로젝트 상세 모달도 실제 이미지로 되돌립니다.
-  useEffect(() => {
-    if (!isHydrated) return;
-    setActiveProjectDetail((prev) => {
-      if (!prev) return prev;
-      // 참조가 남아 있을 때만 복원합니다.
-      if (!containsMediaRef(prev)) return prev;
-      void hydrateMedia(prev).then((full) => {
-        setActiveProjectDetail((cur) => (cur && cur.id === prev.id ? full : cur));
-      });
-      return prev;
-    });
-  }, [isHydrated]);
+  // (상세 페이지는 projects 목록에서 프로젝트를 찾아 그리므로, 위에서 목록이 복원되면
+  //  상세 화면의 미디어도 함께 실제 이미지로 바뀝니다. 별도 복원 처리가 필요 없습니다.)
 
   // ── localStorage 저장 (미디어는 IndexedDB 로 분리) ────────────────────────
   // 저장 직전에 긴 data: URL 을 IndexedDB 로 옮기고 짧은 참조만 남깁니다.
@@ -788,15 +847,13 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setProjects((prev) =>
       prev.map((item) => (item.id === id ? { ...item, ...updated } : item))
     );
-    if (activeProjectDetail?.id === id) {
-      setActiveProjectDetail((prev) => (prev ? { ...prev, ...updated } : null));
-    }
+    // 상세 화면은 목록에서 찾아 그리므로 위 갱신이 그대로 반영됩니다.
   };
 
   const deleteProject = (id: string) => {
     setProjects((prev) => prev.filter((item) => item.id !== id));
-    if (activeProjectDetail?.id === id) {
-      setActiveProjectDetail(null);
+    if (activeProjectId === id) {
+      closeProjectDetail();
     }
   };
 
@@ -1543,6 +1600,7 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         toggleTheme,
         activeProjectDetail,
         setActiveProjectDetail,
+        closeProjectDetail,
         selectedInquiryCategory,
         setSelectedInquiryCategory,
         scrollToSection,

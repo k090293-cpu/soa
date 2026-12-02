@@ -5,14 +5,14 @@ import { AboutPage } from './pages/AboutPage';
 import { WorksPage } from './pages/WorksPage';
 import { ServicePage } from './pages/ServicePage';
 import { ContactPage } from './pages/ContactPage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingCTA } from './components/FloatingCTA';
-import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { AdminModal } from './components/admin/AdminModal';
 
 const AppContent: React.FC = () => {
-  const { currentPage, activeProjectDetail, setActiveProjectDetail, isHydrated } = useStudio();
+  const { currentPage, activeProjectDetail, isHydrated } = useStudio();
 
   // 저장본에 IndexedDB 미디어 참조(idb-media://)가 남아 있으면, 실제 이미지로 복원되기 전에
   // <img src="idb-media://..."> 가 렌더되어 브라우저가 알 수 없는 스킴 오류를 냅니다.
@@ -50,9 +50,12 @@ const AppContent: React.FC = () => {
       {/* Top Header with Menu Navigation */}
       <Header />
 
-      {/* Dedicated Page View based on active menu */}
+      {/*
+        * 작업물을 고르면 팝업이 아니라 화면 자체가 상세 페이지로 바뀝니다.
+        * 주소는 #works/<id> 로 남아 새로고침·공유·뒤로가기가 그대로 동작합니다.
+        */}
       <main className="flex-1">
-        {renderCurrentPage()}
+        {activeProjectDetail ? <ProjectDetailPage project={activeProjectDetail} /> : renderCurrentPage()}
       </main>
 
       {/* Global Footer */}
@@ -60,14 +63,6 @@ const AppContent: React.FC = () => {
 
       {/* Conversion Floating Button */}
       <FloatingCTA />
-
-      {/* Deep-Dive Case Study Modal */}
-      {activeProjectDetail && (
-        <ProjectDetailModal
-          project={activeProjectDetail}
-          onClose={() => setActiveProjectDetail(null)}
-        />
-      )}
 
       {/* Admin Panel Modal */}
       <AdminModal />
