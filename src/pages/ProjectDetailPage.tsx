@@ -502,7 +502,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                   setActiveIndex(idx);
                   setLightboxOpen(true);
                 }}
-                className="group relative block w-full cursor-zoom-in"
+                className="group relative block w-full min-h-[160px] bg-zinc-900/70 cursor-zoom-in"
                 aria-label={`${media.name || `${idx + 1}번째 이미지`} 크게 보기`}
               >
                 {/* 높이를 자르지 않고 원본 비율 그대로 — 컷 사이 여백 없이 이어집니다 */}
