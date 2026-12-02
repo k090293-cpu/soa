@@ -13,13 +13,14 @@ export const About: React.FC = () => {
     ? aboutData.strengths
     : [];
 
+  /* 실제로 쓰는 툴만 — 3D(Cinema 4D)는 사용하지 않아 제외 */
   const tools = [
-    { name: 'Figma', role: 'UI/UX & 상세페이지 기획/디자인' },
+    { name: 'Photoshop', role: '제품 컷 보정·합성 & 상세페이지 이미지' },
+    { name: 'Illustrator', role: '배너·팝업 벡터 그래픽 & 타이포그래피' },
+    { name: 'Premiere Pro', role: '쇼츠·릴스 세로형 컷편집' },
     { name: 'After Effects', role: '모션 그래픽 & 키네틱 타이포' },
-    { name: 'Premiere Pro', role: '숏폼 및 브랜드 영상 컷편집' },
-    { name: 'Photoshop', role: '제품 정밀 리터칭 & 아트워크' },
-    { name: 'Illustrator', role: '벡터 그래픽 & 인포그래픽' },
-    { name: 'Cinema 4D', role: '3D 제품 시각화 & 앰비언트 모션' },
+    { name: 'Figma', role: '상세페이지 레이아웃 & 시안 공유' },
+    { name: 'ChatGPT', role: '프롬프트·AI 이미지·카피 초안' },
   ];
 
   return (

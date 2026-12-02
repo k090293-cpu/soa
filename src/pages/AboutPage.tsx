@@ -6,24 +6,40 @@ export const AboutPage: React.FC = () => {
   const { navigateTo, menuContent } = useStudio();
   const aboutData = menuContent.about;
 
+  /* 실제 경력 — 크리에이터링크 소개 페이지의 경력표 그대로 (총 6년 5개월) */
   const careerMilestones = [
     {
-      period: '2024 — 현재',
-      role: '대표 크리에이티브 디렉터 & 디자이너',
-      company: 'PORTFOLIO_SO.A',
-      desc: '이커머스 브랜드, 테크 스타트업, F&B 기업을 대상으로 한 상세페이지, 프로모션 웹, 숏폼 모션 콘텐츠 원스톱 기획 및 제작 총괄. 누적 140+ 프로젝트 완료.',
+      period: '2022.05 — 2025.11',
+      duration: '3년 7개월',
+      company: '(주)더캐슬',
+      role: '디자인 · 웹/콘텐츠',
+      desc: '가구 브랜드 유캐슬·유씨엠에서 상세페이지, 이벤트 배너·팝업, 시즌 프로모션 페이지, 쇼츠 영상을 만들었습니다. 포트폴리오의 가구 상세페이지 13건과 프로모션 배너 대부분이 이 시기 작업입니다.',
     },
     {
-      period: '2022 — 2024',
-      role: '시니어 웹디자이너 & 아트디렉터',
-      company: '디지털 커머스 크리에이티브 에이전시',
-      desc: '뷰티/패션/가전 브랜드 론칭 캠페인 키비주얼, 와디즈/텀블벅 펀딩 상세페이지, Meta 및 Google GDN 광고 배너 패키지 제작 주도.',
+      period: '2020.09 — 2021.10',
+      duration: '1년 2개월',
+      company: 'MOAMO',
+      role: '디자인 · 콘텐츠 제작',
+      desc: '아동복 브랜드 MOAMO에서 시즌 프로모션 배너, 룩북, 앱 이벤트 이미지를 제작했습니다. 데님 룩북과 하트 플리스·아이스크림 트랙수트 프로모션이 이때 작업입니다.',
+    },
+  ];
+
+  const earlierCareer = [
+    { period: '2019.05 — 2019.12', duration: '8개월', company: 'B.H.TEX' },
+    { period: '2018.08 — 2019.04', duration: '9개월', company: '이안워크스컴퍼니' },
+    { period: '2018.04 — 2018.06', duration: '3개월', company: '원일' },
+  ];
+
+  const education = [
+    {
+      period: '2012.03 — 2014.02',
+      school: '용인송담대학교',
+      major: '시각디자인과 졸업',
     },
     {
-      period: '2020 — 2022',
-      role: '모션 그래픽 디자이너 & 콘텐츠 플래너',
-      company: '뉴미디어 비디오 스튜디오',
-      desc: '인스타그램 릴스, 유튜브 쇼츠, 브랜드 무드필름 컷편집 및 키네틱 타이포그래피 모션 디자인 제작. 누적 2,000만+ 유기적 조회수 달성.',
+      period: '2012',
+      school: '경인여자고등학교',
+      major: '시각디자인 전공 졸업',
     },
   ];
 
@@ -31,13 +47,14 @@ export const AboutPage: React.FC = () => {
     ? aboutData.strengths
     : [];
 
+  /* 실제로 쓰는 툴만 — 3D(Cinema 4D)는 사용하지 않아 제외 */
   const toolMatrix = [
-    { name: 'Figma', level: 'Master', desc: 'UI/UX 프로토타이핑, 반응형 상세페이지 설계, 디자인 시스템 토큰 관리' },
-    { name: 'After Effects', level: 'Advanced', desc: '키네틱 타이포그래피, 2D/3D 모션 그래픽, 로고 인터랙션 애니메이션' },
-    { name: 'Premiere Pro', level: 'Advanced', desc: '릴스·쇼츠 세로형 9:16 비트 싱크 컷편집, 컬러 그레이딩, 오디오 마스터링' },
-    { name: 'Photoshop', level: 'Master', desc: '하이엔드 제품 정밀 질감 리터칭, 패키지 목업 합성, 키비주얼 아트워크' },
-    { name: 'Illustrator', level: 'Advanced', desc: '벡터 그래픽 개발, 임상 실험 인포그래픽 데이터 시각화, 브랜드 로고타입' },
-    { name: 'Cinema 4D', level: 'Intermediate', desc: '3D 제품 하이라이트 렌더링, 앰비언트 라이팅 시뮬레이션, 오프닝 씬 연출' },
+    { name: 'Photoshop', level: 'IMAGE', desc: '제품 컷 보정·합성, 상세페이지 이미지 제작' },
+    { name: 'Illustrator', level: 'VECTOR', desc: '배너·팝업 벡터 그래픽, 로고·타이포그래피' },
+    { name: 'Premiere Pro', level: 'VIDEO', desc: '쇼츠·릴스 세로형 컷편집, 자막과 사운드 정리' },
+    { name: 'After Effects', level: 'MOTION', desc: '모션 그래픽, 키네틱 타이포그래피, GIF 배너' },
+    { name: 'Figma', level: 'LAYOUT', desc: '상세페이지 레이아웃 설계, 시안 공유와 피드백' },
+    { name: 'ChatGPT', level: 'AI', desc: '프롬프트 작성, AI 이미지·카피 초안 작업' },
   ];
 
   return (
@@ -82,16 +99,16 @@ export const AboutPage: React.FC = () => {
 
             <div className="pt-2 flex flex-wrap gap-4 text-xs">
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-white text-base font-display">140+ 건</div>
-                <div className="text-zinc-400 text-xs mt-0.5">상업 프로젝트 완료</div>
+                <div className="font-bold text-white text-base font-display">6년 5개월</div>
+                <div className="text-zinc-400 text-xs mt-0.5">브랜드 사내 디자인 실무</div>
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-blue-400 text-base font-display">98.4%</div>
-                <div className="text-zinc-400 text-xs mt-0.5">고객사 만족 및 재의뢰</div>
+                <div className="font-bold text-blue-400 text-base font-display">45건</div>
+                <div className="text-zinc-400 text-xs mt-0.5">상세페이지·배너 포트폴리오</div>
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-white text-base font-display">100%</div>
-                <div className="text-zinc-400 text-xs mt-0.5">약속 마감 기한 준수율</div>
+                <div className="font-bold text-white text-base font-display">5개사</div>
+                <div className="text-zinc-400 text-xs mt-0.5">거쳐온 브랜드 사내 디자인</div>
               </div>
             </div>
           </div>
@@ -119,9 +136,9 @@ export const AboutPage: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>EXPERIENCE ROADMAP</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">실무 경력 및 프로젝트 이력</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">실무 경력 6년 5개월</h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              스타트업 론칭부터 중견·대기업 캠페인까지 검증된 실무 경험을 보유하고 있습니다.
+              가구와 아동복 브랜드의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼 영상을 직접 만들어 왔습니다.
             </p>
           </div>
 
@@ -135,6 +152,9 @@ export const AboutPage: React.FC = () => {
                   <span className="font-mono text-xs font-bold text-blue-400 block">{item.period}</span>
                   <strong className="text-sm font-bold text-white block">{item.company}</strong>
                   <span className="text-xs text-zinc-400 block">{item.role}</span>
+                  <span className="inline-block mt-1 text-[11px] font-mono text-zinc-500 border border-zinc-800 rounded px-1.5 py-0.5">
+                    {item.duration}
+                  </span>
                 </div>
                 <div className="md:w-3/4">
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
@@ -143,6 +163,44 @@ export const AboutPage: React.FC = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* 이전 경력 — 기간·회사만 간단히 */}
+          <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
+            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
+              이전 경력
+            </div>
+            <ul className="divide-y divide-zinc-800/60">
+              {earlierCareer.map((item) => (
+                <li
+                  key={item.company}
+                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+                >
+                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">{item.period}</span>
+                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">{item.company}</span>
+                  <span className="font-mono text-[11px] text-zinc-500">{item.duration}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* 학력 */}
+          <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
+            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
+              학력
+            </div>
+            <ul className="divide-y divide-zinc-800/60">
+              {education.map((item) => (
+                <li
+                  key={item.school}
+                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+                >
+                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">{item.period}</span>
+                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">{item.school}</span>
+                  <span className="text-[11px] text-zinc-500">{item.major}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -182,9 +240,9 @@ export const AboutPage: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>TOOL STACK & EXPERTISE</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">활용 소프트웨어 & 숙련도</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">작업에 쓰는 소프트웨어</h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              업계 표준 툴을 활용한 정밀한 에셋 제작과 완벽한 파일 호환성을 보장합니다.
+              상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다.
             </p>
           </div>
 
@@ -208,7 +266,7 @@ export const AboutPage: React.FC = () => {
           <div className="space-y-2">
             <h3 className="text-2xl font-bold text-white">SO.A와 함께 귀사의 브랜드를 성장시키세요</h3>
             <p className="text-xs sm:text-sm text-zinc-400">
-              상세페이지, 배너, 숏폼 영상까지 24시간 이내에 1:1 맞춤 견적과 일정을 안내해 드립니다.
+              상세페이지, 배너, 숏폼 영상까지 영업일 기준 1일 이내에 1:1 맞춤 견적과 일정을 안내해 드립니다.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

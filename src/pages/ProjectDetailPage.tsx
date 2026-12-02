@@ -83,6 +83,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
     return list;
   }, [project]);
 
+  /*
+   * 이미지만 여러 장인 작업물(상세페이지·프로모션 배너)은 1·2·3페이지로 끊지 않고
+   * 위에서 아래로 한 줄로 끝까지 이어 붙입니다.
+   *  · 페이지 넘김·썸네일 스트립 없이 스크롤만 내리면 처음부터 끝까지 한 번에 보입니다.
+   *  · 이미지를 누르면 라이트박스로 크게 보는 동작은 그대로입니다.
+   *  · 영상이 섞인 작업물은 기존처럼 방향별 플레이어와 썸네일 스트립을 씁니다.
+   */
+  const isContinuousGallery = mediaList.length > 1 && mediaList.every((m) => m.type === 'image');
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   /** 미디어를 바꿀 때 쇼케이스 위치를 다시 보여 주기 위한 참조 */
@@ -135,9 +144,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
     [mediaList.length]
   );
 
-  /* 라이트박스가 닫혀 있을 때만 방향키로 미디어를 넘깁니다. */
+  /* 라이트박스가 닫혀 있을 때만 방향키로 미디어를 넘깁니다.
+     (한 줄로 이어 보는 작업물에는 넘길 페이지가 없으므로 제외) */
   useEffect(() => {
-    if (lightboxOpen || mediaList.length < 2) return;
+    if (lightboxOpen || isContinuousGallery || mediaList.length < 2) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
@@ -146,7 +156,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxOpen, mediaList.length, goPrev, goNext]);
+  }, [lightboxOpen, isContinuousGallery, mediaList.length, goPrev, goNext]);
 
   /** 영상 재생 전에 보여 줄 썸네일 주소 */
   const thumbOf = (m: MediaItem): string | null => {
@@ -277,7 +287,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
       {/* ── 미디어 쇼케이스 ──────────────────────────────────────────────
           영상은 방향별로, 이미지는 원본 비율 그대로 보여 줍니다. */}
-      {activeMedia && (
+      {!isContinuousGallery && activeMedia && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 md:mt-10">
           <div className="flex items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2 text-[11px] text-zinc-400">
@@ -459,6 +469,58 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
               })}
             </div>
           )}
+        </section>
+      )}
+
+      {/* ── 이미지 전용 작업물: 세로 한 줄 통스크롤 ─────────────────────
+          상세페이지·프로모션처럼 이어지는 이미지 컷을 끊지 않고, 위에서부터
+          끝까지 한 줄로 붙여 놓아 스크롤만 내리면 전체를 한 번에 볼 수 있습니다. */}
+      {isContinuousGallery && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 md:mt-10">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+              <ImageIcon className="w-3.5 h-3.5 text-zinc-400" />
+              <span className="font-mono">이미지 {mediaList.length}장</span>
+              <span className="text-zinc-600">·</span>
+              <span>끊지 않고 세로로 이어 보기</span>
+            </div>
+            <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-500">
+              <Expand className="w-3.5 h-3.5" />
+              <span>이미지를 누르면 크게 볼 수 있습니다</span>
+            </span>
+          </div>
+
+          <div
+            data-theme="dark"
+            className="w-full max-w-4xl mx-auto flex flex-col rounded-2xl overflow-hidden border border-zinc-800/70 bg-zinc-950"
+          >
+            {mediaList.map((media, idx) => (
+              <button
+                key={media.id || idx}
+                type="button"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setLightboxOpen(true);
+                }}
+                className="group relative block w-full cursor-zoom-in"
+                aria-label={`${media.name || `${idx + 1}번째 이미지`} 크게 보기`}
+              >
+                {/* 높이를 자르지 않고 원본 비율 그대로 — 컷 사이 여백 없이 이어집니다 */}
+                <img
+                  src={media.url}
+                  alt={media.name || `${project.title} 이미지 ${idx + 1}`}
+                  className="block w-full h-auto"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+                <span className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/70 backdrop-blur-md text-zinc-200 text-[11px] font-mono px-2 py-1 rounded-md border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                  {idx + 1} / {mediaList.length}
+                  <Expand className="w-3.5 h-3.5" />
+                </span>
+              </button>
+            ))}
+          </div>
         </section>
       )}
 
