@@ -365,6 +365,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                   thumbnail={activeMedia.thumbnail}
                   title={activeMedia.name || `${project.title} 영상`}
                   aspectClassName={VIDEO_ASPECT_CLASS[orientation]}
+                  /* 썸네일 덮개 없이 플레이어를 바로 띄웁니다.
+                     모바일에서 재생 버튼을 두 번 누르던 문제를 없앱니다. */
+                  immediate
                 />
               ) : (
                 <figure className="relative">

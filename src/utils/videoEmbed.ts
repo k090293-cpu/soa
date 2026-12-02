@@ -19,8 +19,17 @@ export interface VideoInfo {
   provider: VideoProvider;
   /** YouTube / Vimeo 영상 ID (직접 파일이면 null) */
   videoId: string | null;
-  /** iframe 에 넣을 재생 주소, 또는 직접 파일 URL */
+  /** iframe 에 넣을 재생 주소(자동 재생 포함), 또는 직접 파일 URL */
   embedUrl: string;
+  /**
+   * 자동 재생 없이 바로 띄우는 재생 주소.
+   *
+   * 모바일(iOS Safari·Android Chrome)은 사용자가 누르지 않은 자동 재생을 막습니다.
+   * 그래서 상세 페이지처럼 "들어가자마자 플레이어를 띄우는" 자리에서는 이 주소를 써야
+   * 유튜브 플레이어의 재생 버튼을 한 번만 눌러도 재생됩니다.
+   * (예전에는 썸네일 덮개를 한 번 누르고 → 유튜브 버튼을 또 눌러야 했습니다)
+   */
+  embedUrlNoAutoplay: string;
   /** 재생 전에 보여줄 썸네일 (모르면 null → 호출부가 대체 UI 를 그립니다) */
   thumbnail: string | null;
 }
@@ -37,9 +46,15 @@ export const VIDEO_PROVIDER_LABEL: Record<VideoProvider, string> = {
   file: '직접 링크',
 };
 
-/** YouTube 재생 주소 — nocookie 도메인을 써서 추적 쿠키를 줄입니다. */
-const youtubeEmbed = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&autoplay=1`;
+/**
+ * YouTube 재생 주소 — nocookie 도메인을 써서 추적 쿠키를 줄입니다.
+ *  · playsinline=1 : iOS 에서도 영상이 화면 안에서 재생됩니다. (전체 화면으로 튀지 않음)
+ *  · autoplay=1    : 사용자가 이미 눌러 연 경우(라이트박스)에만 붙입니다.
+ */
+const youtubeEmbed = (id: string, autoplay: boolean) =>
+  `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${
+    autoplay ? '&autoplay=1' : ''
+  }`;
 
 /**
  * YouTube 썸네일.
@@ -49,12 +64,14 @@ const youtubeEmbed = (id: string) =>
 const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 /** Vimeo 재생 주소 — dnt=1 로 추적을 끕니다. */
-const vimeoEmbed = (id: string) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+const vimeoEmbed = (id: string, autoplay: boolean) =>
+  `https://player.vimeo.com/video/${id}?${autoplay ? 'autoplay=1&' : ''}dnt=1`;
 
 const youtubeInfo = (id: string): VideoInfo => ({
   provider: 'youtube',
   videoId: id,
-  embedUrl: youtubeEmbed(id),
+  embedUrl: youtubeEmbed(id, true),
+  embedUrlNoAutoplay: youtubeEmbed(id, false),
   thumbnail: youtubeThumb(id),
 });
 
@@ -63,7 +80,8 @@ const vimeoInfo = (id: string): VideoInfo => ({
   videoId: id,
   // Vimeo 썸네일 주소는 API 를 거쳐야 알 수 있어 여기서는 null 로 둡니다.
   // (VideoPlayer 가 oEmbed 로 한 번 조회하고, 실패하면 대체 UI 를 그립니다)
-  embedUrl: vimeoEmbed(id),
+  embedUrl: vimeoEmbed(id, true),
+  embedUrlNoAutoplay: vimeoEmbed(id, false),
   thumbnail: null,
 });
 
@@ -121,7 +139,7 @@ export function parseVideoUrl(input: string): VideoInfo | null {
 
   // 1) 직접 파일 — blob:/data: 는 예전 업로드 영상과의 호환용입니다.
   if (/^(blob:|data:)/i.test(raw)) {
-    return { provider: 'file', videoId: null, embedUrl: raw, thumbnail: null };
+    return { provider: 'file', videoId: null, embedUrl: raw, embedUrlNoAutoplay: raw, thumbnail: null };
   }
 
   // 2) 스킴이 없는 입력은 https 로 보정해서 해석합니다. (youtu.be/xxx 같은 형태)
@@ -136,7 +154,7 @@ export function parseVideoUrl(input: string): VideoInfo | null {
 
   // 3) 직접 파일 링크 (mp4/webm ...)
   if (VIDEO_FILE.test(url.pathname)) {
-    return { provider: 'file', videoId: null, embedUrl: raw, thumbnail: null };
+    return { provider: 'file', videoId: null, embedUrl: raw, embedUrlNoAutoplay: raw, thumbnail: null };
   }
 
   const youtubeId = extractYoutubeId(url);

@@ -18,17 +18,28 @@ interface VideoPlayerProps {
   aspectClassName?: string;
   /** 재생 시작 상태를 부모가 제어하고 싶을 때 (라이트박스에서 사용) */
   autoPlay?: boolean;
+  /**
+   * 썸네일 덮개 없이 플레이어를 처음부터 띄웁니다.
+   *
+   * 상세 페이지는 이 값을 켭니다. 썸네일을 한 번 누른 뒤 유튜브 플레이어의
+   * 재생 버튼을 또 눌러야 했던 두 번 탭 문제를 없애기 위해서입니다.
+   * (모바일에서는 두 번째 탭이 유튜브 자체 버튼이라 자동 재생이 막혀도 한 번이면 됩니다)
+   */
+  immediate?: boolean;
   className?: string;
 }
 
 /**
- * 영상 재생 컴포넌트 — **썸네일을 먼저 보여주고, 눌렀을 때만 재생**합니다.
+ * 영상 재생 컴포넌트.
  *
- * 왜 이렇게 하나:
- *  · 영상 링크(iframe)를 페이지 로드 시점에 바로 띄우면 영상이 여러 개일 때
- *    로딩이 크게 느려지고, YouTube 추천 영상 등 불필요한 요청이 발생합니다.
- *  · 썸네일만 먼저 그려 두고 클릭 시 iframe 을 붙이면
- *    첫 화면이 가볍고, 사용자가 원할 때만 재생됩니다.
+ *  · immediate (상세 페이지) : 썸네일 덮개 없이 플레이어를 바로 띄웁니다.
+ *    → 폰에서 재생 버튼을 **한 번만** 누르면 재생됩니다.
+ *  · immediate 없음 (기본)    : 썸네일을 먼저 보여주고, 눌렀을 때만 재생합니다.
+ *    → 영상이 여러 개인 목록처럼 첫 화면을 가볍게 유지해야 할 때 씁니다.
+ *
+ * 자동 재생(autoplay=1)은 사용자가 이미 눌러 연 경우(라이트박스)에만 붙입니다.
+ * 모바일 브라우저는 누르지 않은 자동 재생을 막아, 그때는 유튜브 플레이어가
+ * 자기 썸네일과 재생 버튼을 대신 보여 주기 때문입니다.
  */
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   url,
@@ -36,17 +47,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   title,
   aspectClassName = 'aspect-video',
   autoPlay = false,
+  immediate = false,
   className = '',
 }) => {
   const info: VideoInfo | null = React.useMemo(() => parseVideoUrl(url), [url]);
 
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [isPlaying, setIsPlaying] = useState(autoPlay || immediate);
   const [vimeoThumb, setVimeoThumb] = useState<string | null>(null);
 
   // URL 이 바뀌면 재생 상태를 초기화합니다. (같은 컴포넌트가 다른 영상을 받을 수 있음)
   useEffect(() => {
-    setIsPlaying(autoPlay);
-  }, [url, autoPlay]);
+    setIsPlaying(autoPlay || immediate);
+  }, [url, autoPlay, immediate]);
 
   // Vimeo 는 썸네일 주소를 규칙으로 알 수 없어 oEmbed 로 한 번 조회합니다.
   useEffect(() => {
@@ -95,8 +107,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             key={info.embedUrl}
             src={info.embedUrl}
             controls
-            autoPlay
+            autoPlay={autoPlay}
             playsInline
+            preload="metadata"
             poster={thumbnail}
             className="w-full h-full object-contain bg-black"
           >
@@ -104,8 +117,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           </video>
         ) : (
           <iframe
-            key={info.embedUrl}
-            src={info.embedUrl}
+            key={info.embedUrlNoAutoplay}
+            src={autoPlay ? info.embedUrl : info.embedUrlNoAutoplay}
             title={title}
             className="w-full h-full"
             // YouTube/Vimeo 재생에 필요한 최소 권한만 허용합니다.
