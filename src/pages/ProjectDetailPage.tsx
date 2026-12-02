@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MediaItem, Project } from '../types';
 import { useStudio } from '../context/StudioContext';
 import {
@@ -85,6 +85,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  /** 미디어를 바꿀 때 쇼케이스 위치를 다시 보여 주기 위한 참조 */
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const stageReadyRef = useRef(false);
 
   const safeIndex = Math.min(activeIndex, Math.max(mediaList.length - 1, 0));
   const activeMedia: MediaItem | undefined = mediaList[safeIndex];
@@ -94,6 +97,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
   useEffect(() => {
     setActiveIndex(0);
     setLightboxOpen(false);
+    stageReadyRef.current = false;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [project.id]);
 
@@ -105,6 +109,22 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       document.title = prev;
     };
   }, [project.title]);
+
+  /*
+   * 썸네일로 다른 미디어를 고르면, 영상·이미지의 높이가 크게 달라집니다.
+   * (세로 쇼츠 ↔ 가로 영상, 긴 상세페이지 이미지 ↔ 배너)
+   * 그래서 바뀐 미디어가 상단 고정 바에 가리지 않도록 쇼케이스 위치로 되돌립니다.
+   */
+  useEffect(() => {
+    if (!stageReadyRef.current) {
+      stageReadyRef.current = true;
+      return;
+    }
+    const el = stageRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 128;
+    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+  }, [safeIndex]);
 
   const goPrev = useCallback(
     () => setActiveIndex((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1)),
@@ -301,38 +321,43 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             )}
           </div>
 
-          <div className="relative flex justify-center">
-            {/* 이전 / 다음 — 영상은 높이가 한정되어 있어 가운데 띄워도 항상 보입니다.
-                (세로로 긴 이미지는 버튼이 화면 밖으로 밀리므로 위 툴바 버튼을 씁니다) */}
-            {mediaList.length > 1 && activeMedia.type === 'video' && (
-              <>
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="이전 미디어"
-                  className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-zinc-700 transition-all cursor-pointer shadow-lg"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="다음 미디어"
-                  className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-zinc-700 transition-all cursor-pointer shadow-lg"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
-
+          <div ref={stageRef} className="relative flex justify-center scroll-mt-32">
             {/* 세로 영상은 좁고 길게, 가로 영상은 넓게. 이미지는 원본 비율 그대로 읽기 좋은 폭으로 */}
             <div
-              className={
+              className={`relative ${
                 activeMedia.type === 'video'
                   ? MEDIA_STAGE_MAX_WIDTH[orientation]
                   : 'w-full max-w-4xl mx-auto'
+              }`}
+              style={
+                activeMedia.type === 'video' && orientation === 'portrait'
+                  ? { maxWidth: 'min(420px, calc(72dvh * 9 / 16))' }
+                  : undefined
               }
             >
+              {/* 이전 / 다음 — 미디어 틀 바로 옆에 붙입니다.
+                  (화면 끝에 두면 좁은 화면에서 손이 멀어집니다) */}
+              {mediaList.length > 1 && activeMedia.type === 'video' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="이전 미디어"
+                    className="absolute left-1 sm:-left-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-zinc-700 transition-all cursor-pointer shadow-lg"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="다음 미디어"
+                    className="absolute right-1 sm:-right-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-zinc-700 transition-all cursor-pointer shadow-lg"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+
               {activeMedia.type === 'video' ? (
                 <VideoPlayer
                   key={activeMedia.id}
