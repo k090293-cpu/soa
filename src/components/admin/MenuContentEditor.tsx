@@ -296,18 +296,6 @@ export const MenuContentEditor: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveSubTab('service')}
-          className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-            activeSubTab === 'service'
-              ? 'bg-blue-600 text-white'
-              : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
-          }`}
-        >
-          <Briefcase className="w-3.5 h-3.5" />
-          <span>3. SERVICE 패키지</span>
-        </button>
-
-        <button
           onClick={() => setActiveSubTab('about')}
           className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
             activeSubTab === 'about'
@@ -316,7 +304,7 @@ export const MenuContentEditor: React.FC = () => {
           }`}
         >
           <User className="w-3.5 h-3.5" />
-          <span>4. ABOUT 핵심역량</span>
+          <span>3. ABOUT 핵심역량</span>
         </button>
 
         <button
@@ -328,7 +316,7 @@ export const MenuContentEditor: React.FC = () => {
           }`}
         >
           <Layout className="w-3.5 h-3.5" />
-          <span>5. HOME 헤드라인 & KPI</span>
+          <span>4. HOME 헤드라인 & 소개글</span>
         </button>
 
         <button
@@ -340,19 +328,7 @@ export const MenuContentEditor: React.FC = () => {
           }`}
         >
           <Mail className="w-3.5 h-3.5" />
-          <span>6. CONTACT 안내</span>
-        </button>
-
-        <button
-          onClick={() => setActiveSubTab('faq')}
-          className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-            activeSubTab === 'faq'
-              ? 'bg-blue-600 text-white'
-              : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
-          }`}
-        >
-          <HelpCircle className="w-3.5 h-3.5" />
-          <span>7. Q&A (자주 묻는 질문) {faqs.length}</span>
+          <span>5. CONTACT 안내</span>
         </button>
       </div>
 
@@ -1133,7 +1109,7 @@ export const MenuContentEditor: React.FC = () => {
       )}
 
       {/* ========================================================================= */}
-      {/* 5. HOME TAB (Hero texts & KPIs with Reorder, Delete, Add) */}
+      {/* 5. HOME TAB (Hero texts) */}
       {/* ========================================================================= */}
       {activeSubTab === 'home' && (
         <div className="space-y-8">
@@ -1179,155 +1155,6 @@ export const MenuContentEditor: React.FC = () => {
             </button>
           </form>
 
-          {/* Section B: KPI Strip Items (Reorder, Delete, Add) */}
-          <div className="pt-6 border-t border-zinc-850 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h4 className="text-sm font-bold text-white">4대 핵심 실적 수치 (KPI Strip) 위치 & 내용</h4>
-                <p className="text-xs text-zinc-400">
-                  홈 화면 하단 지표 띠 배너의 순서 변경(▲/▼), 수치 및 설명 글 수정, 삭제, 추가를 관리합니다.
-                </p>
-              </div>
-              <button
-                onClick={() => setShowAddKpi(!showAddKpi)}
-                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer shrink-0"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>새 실적 지표 추가</span>
-              </button>
-            </div>
-
-            {/* New KPI Form */}
-            {showAddKpi && (
-              <form onSubmit={handleCreateKpi} className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
-                <h5 className="text-xs font-bold text-blue-400">새 KPI 실적 지표 등록</h5>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <input
-                    type="text"
-                    value={newKpiVal}
-                    onChange={(e) => setNewKpiVal(e.target.value)}
-                    placeholder="수치 (예: 99.8%)"
-                    className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-750 text-xs text-white font-bold"
-                    required
-                  />
-                  <input
-                    type="text"
-                    value={newKpiLabel}
-                    onChange={(e) => setNewKpiLabel(e.target.value)}
-                    placeholder="지표명 (예: 계약 달성률)"
-                    className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-750 text-xs text-white"
-                    required
-                  />
-                  <input
-                    type="text"
-                    value={newKpiSub}
-                    onChange={(e) => setNewKpiSub(e.target.value)}
-                    placeholder="부연설명 (예: 고객 신뢰)"
-                    className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-750 text-xs text-white"
-                  />
-                </div>
-                <div className="flex justify-end gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddKpi(false)}
-                    className="px-3 py-1 rounded-lg text-xs text-zinc-400 hover:text-white bg-zinc-900"
-                  >
-                    취소
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-1 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg"
-                  >
-                    지표 추가
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* KPI list */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {menuContent.home.kpis.map((kpi, idx) => (
-                <div
-                  key={kpi.id || idx}
-                  className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2"
-                >
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500">
-                    <div className="flex items-center gap-1">
-                      <button
-                        onClick={() => reorderHomeKpis(idx, 'up')}
-                        disabled={idx === 0}
-                        className="p-1 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-30 text-zinc-300 cursor-pointer"
-                        title="위로 이동"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => reorderHomeKpis(idx, 'down')}
-                        disabled={idx === menuContent.home.kpis.length - 1}
-                        className="p-1 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-30 text-zinc-300 cursor-pointer"
-                        title="아래로 이동"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="font-mono text-zinc-400 ml-1">지표 0{idx + 1}</span>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        if (confirm(`'${kpi.label}' 지표를 삭제하시겠습니까?`)) {
-                          deleteHomeKpi(idx);
-                          notifySave(`'${kpi.label}' 지표가 삭제되었습니다.`);
-                        }
-                      }}
-                      className="p-1 text-zinc-500 hover:text-red-400 cursor-pointer"
-                      title="지표 삭제"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      defaultValue={kpi.value}
-                      onBlur={(e) => {
-                        const updated = [...menuContent.home.kpis];
-                        updated[idx].value = e.target.value.trim();
-                        updateHomeContent({ kpis: updated });
-                        notifySave('수치가 저장되었습니다.');
-                      }}
-                      placeholder="수치 (140+)"
-                      className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-bold text-white focus:border-blue-500"
-                    />
-                    <input
-                      type="text"
-                      defaultValue={kpi.label}
-                      onBlur={(e) => {
-                        const updated = [...menuContent.home.kpis];
-                        updated[idx].label = e.target.value.trim();
-                        updateHomeContent({ kpis: updated });
-                        notifySave('지표명이 저장되었습니다.');
-                      }}
-                      placeholder="지표명"
-                      className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white focus:border-blue-500"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    defaultValue={kpi.sub}
-                    onBlur={(e) => {
-                      const updated = [...menuContent.home.kpis];
-                      updated[idx].sub = e.target.value.trim();
-                      updateHomeContent({ kpis: updated });
-                      notifySave('설명이 저장되었습니다.');
-                    }}
-                    placeholder="부연설명"
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400 focus:border-blue-500"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       )}
 

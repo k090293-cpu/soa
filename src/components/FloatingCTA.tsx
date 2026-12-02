@@ -22,10 +22,10 @@ export const FloatingCTA: React.FC = () => {
       <button
         onClick={() => navigateTo('contact')}
         className="group px-4 py-3 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white rounded-full shadow-2xl shadow-blue-600/40 border border-blue-400/30 flex items-center gap-2 text-xs font-bold transition-all duration-150 hover:scale-105 cursor-pointer"
-        aria-label="견적 및 제작 문의하기"
+        aria-label="채용·면접 관련 연락하기"
       >
         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-        <span>프로젝트 문의하기</span>
+        <span>연락하기</span>
         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </button>
     </div>

@@ -103,12 +103,12 @@ export const AboutPage: React.FC = () => {
                 <div className="text-zinc-400 text-xs mt-0.5">브랜드 사내 디자인 실무</div>
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-blue-400 text-base font-display">45건</div>
-                <div className="text-zinc-400 text-xs mt-0.5">상세페이지·배너 포트폴리오</div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="font-bold text-white text-base font-display">5개사</div>
                 <div className="text-zinc-400 text-xs mt-0.5">거쳐온 브랜드 사내 디자인</div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+                <div className="font-bold text-white text-base font-display">3개 분야</div>
+                <div className="text-zinc-400 text-xs mt-0.5">상세페이지 · 배너 · 숏폼 영상</div>
               </div>
             </div>
           </div>
@@ -122,8 +122,8 @@ export const AboutPage: React.FC = () => {
                 referrerPolicy="no-referrer"
               />
               <div className="p-4 space-y-1">
-                <div className="text-xs font-bold text-white">SO.A CREATIVE WORKSPACE</div>
-                <div className="text-[11px] text-zinc-500">기획과 디자인, 모션 영상이 유기적으로 완성되는 크리에이티브 랩</div>
+                <div className="text-xs font-bold text-white">DESIGN WORKSPACE</div>
+                <div className="text-[11px] text-zinc-500">기획 · 디자인 · 영상 편집을 한자리에서 진행하는 작업 공간</div>
               </div>
             </div>
           </div>
@@ -211,9 +211,9 @@ export const AboutPage: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>CORE CAPABILITIES</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">SO.A만의 6가지 실무 경쟁력</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">실무에서 다뤄 온 6가지</h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              클라이언트가 믿고 맡길 수 있는 확실한 이유를 제공합니다.
+              브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다.
             </p>
           </div>
 
@@ -264,24 +264,24 @@ export const AboutPage: React.FC = () => {
         {/* Bottom CTA Banner */}
         <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-blue-950/60 via-zinc-900 to-zinc-950 border border-blue-900/50 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <h3 className="text-2xl font-bold text-white">SO.A와 함께 귀사의 브랜드를 성장시키세요</h3>
+            <h3 className="text-2xl font-bold text-white">작업물과 경력을 함께 보실 수 있습니다</h3>
             <p className="text-xs sm:text-sm text-zinc-400">
-              상세페이지, 배너, 숏폼 영상까지 영업일 기준 1일 이내에 1:1 맞춤 견적과 일정을 안내해 드립니다.
+              채용·면접 관련 연락은 CONTACT에 있는 이메일이나 전화로 주시면 확인 후 회신드립니다.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
-              onClick={() => navigateTo('contact')}
+              onClick={() => navigateTo('works')}
               className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
             >
-              <span>프로젝트 의뢰하기</span>
+              <span>포트폴리오 보기</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
-              onClick={() => navigateTo('works')}
+              onClick={() => navigateTo('contact')}
               className="px-5 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>포트폴리오 보러가기</span>
+              <span>연락처 보기</span>
             </button>
           </div>
         </div>

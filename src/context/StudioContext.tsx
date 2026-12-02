@@ -25,6 +25,7 @@ import {
   INITIAL_ABOUT_STRENGTHS,
   INITIAL_FAQS
 } from '../data/servicesData';
+import { CAREER_BANNER, isLegacyAgencyText, migrateLegacyMenuContent } from '../data/interviewContent';
 import {
   getBlockOrder,
   getSectionOrder,
@@ -226,7 +227,7 @@ const loadMenuContentFromStorage = (): SiteMenuContent => {
     const saved = localStorage.getItem(STORAGE_KEYS.MENU_CONTENT);
     if (saved) {
       const parsed = JSON.parse(saved);
-      return {
+      const merged: SiteMenuContent = {
         ...INITIAL_MENU_CONTENT,
         ...parsed,
         navMenus: parsed.navMenus || INITIAL_NAV_MENUS,
@@ -235,7 +236,7 @@ const loadMenuContentFromStorage = (): SiteMenuContent => {
           ...INITIAL_MENU_CONTENT.home,
           ...(parsed.home || {}),
           capabilities: parsed.home?.capabilities || INITIAL_MENU_CONTENT.home.capabilities,
-          kpis: parsed.home?.kpis || INITIAL_MENU_CONTENT.home.kpis,
+          kpis: [],
         },
         about: {
           ...INITIAL_MENU_CONTENT.about,
@@ -250,11 +251,13 @@ const loadMenuContentFromStorage = (): SiteMenuContent => {
         // 기존 저장본에는 faqs 가 없을 수 있으므로 기본값으로 보충합니다.
         faqs: Array.isArray(parsed.faqs) ? parsed.faqs : INITIAL_FAQS,
       };
+      // 예전(외주용) 문구가 브라우저에 남아 있어도 면접용 문구로 보이도록 맞춰 줍니다.
+      return migrateLegacyMenuContent(merged);
     }
   } catch (e) {
     console.error('Failed to load menu content from storage', e);
   }
-  return INITIAL_MENU_CONTENT;
+  return migrateLegacyMenuContent(INITIAL_MENU_CONTENT);
 };
 
 /** 저장 실패 시 관리자에게 보여줄 안내 문구 */
@@ -509,19 +512,33 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           setProjects(remote.projects);
         }
         if (remote.menuContent) {
-          setMenuContent((prev) => ({
-            ...prev,
-            ...remote.menuContent!,
-            // 서버 값이 일부만 있어도 화면이 깨지지 않도록 필수 하위 구조를 보정합니다.
-            navMenus: remote.menuContent!.navMenus || prev.navMenus,
-            worksCategories: remote.menuContent!.worksCategories || prev.worksCategories,
-            home: { ...prev.home, ...(remote.menuContent!.home || {}) },
-            about: { ...prev.about, ...(remote.menuContent!.about || {}) },
-            contact: { ...prev.contact, ...(remote.menuContent!.contact || {}) },
-          }));
+          setMenuContent((prev) => {
+            const merged: SiteMenuContent = {
+              ...prev,
+              ...remote.menuContent!,
+              // 서버 값이 일부만 있어도 화면이 깨지지 않도록 필수 하위 구조를 보정합니다.
+              navMenus: remote.menuContent!.navMenus || prev.navMenus,
+              worksCategories: remote.menuContent!.worksCategories || prev.worksCategories,
+              home: { ...prev.home, ...(remote.menuContent!.home || {}) },
+              about: { ...prev.about, ...(remote.menuContent!.about || {}) },
+              contact: { ...prev.contact, ...(remote.menuContent!.contact || {}) },
+            };
+            /*
+             * 저장본에 남아 있는 외주·견적 시절 문구는 면접용 문구로 바꿔서 보여 줍니다.
+             * (면접용 문구는 data/interviewContent.ts 에 모아 두었습니다)
+             */
+            return migrateLegacyMenuContent(merged);
+          });
         }
         if (remote.config) {
-          setConfig((prev) => ({ ...prev, ...remote.config! }));
+          setConfig((prev) => {
+            const next = { ...prev, ...remote.config! };
+            // 상단 안내 배너에 외주·문의 문구가 남아 있으면 면접용 배너로 대체합니다.
+            if (!next.statusBanner || isLegacyAgencyText(next.statusBanner)) {
+              next.statusBanner = CAREER_BANNER;
+            }
+            return next;
+          });
         }
         if (remote.updatedAt) {
           setLastServerSaveAt(remote.updatedAt);

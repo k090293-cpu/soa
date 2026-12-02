@@ -20,7 +20,6 @@ export const HOME_SECTION_ORDER_DEFAULT = [
   'works',
   'services',
   'process',
-  'trust',
   'contact',
 ] as const;
 
@@ -38,21 +37,19 @@ export const HOME_BLOCK_LABELS: Record<string, string> = {
   hero: '01. HERO',
   about: '02. ABOUT',
   works: '03. WORKS',
-  services: '04. SERVICES',
-  process: '05. PROCESS',
-  trust: '06. TRUST',
-  contact: '07. CONTACT',
+  services: '04. 핵심 실무 역량',
+  process: '05. 업무 프로세스',
+  contact: '06. CONTACT',
 };
 
 /** 섹션 키 → 설명 (편집 툴팁용) */
 export const HOME_SECTION_HINTS: Record<string, string> = {
-  hero: '메인 비주얼 · 헤드라인 · KPI',
-  about: '스튜디오 소개 · 강점 · 툴',
+  hero: '메인 소개 · 헤드라인 · 대표 이미지',
+  about: '디자이너 소개 · 실무 역량 · 툴',
   works: '대표 포트폴리오 그리드',
-  services: '제공 서비스 및 작업 범위',
-  process: '작업 프로세스 · FAQ',
-  trust: '신뢰 지표 · 후기',
-  contact: '견적 문의 폼',
+  services: '핵심 실무 역량 (상세페이지 · 배너 · 숏폼)',
+  process: '업무 프로세스 (기획 → 디자인 → 제작 → 피드백)',
+  contact: '채용·면접 연락처',
 };
 
 /** 저장된 순서를 기본 순서에 병합해 항상 유효한 순서 배열을 만듭니다. */

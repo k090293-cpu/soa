@@ -25,15 +25,17 @@ export const Header: React.FC = () => {
   }, []);
 
   const navItems = (menuContent.navMenus && menuContent.navMenus.length > 0
-    ? menuContent.navMenus.filter((m) => m.enabled !== false)
+    ? menuContent.navMenus
     : [
         { id: '1', label: 'HOME', page: 'home' as const, enabled: true },
         { id: '2', label: 'ABOUT', page: 'about' as const, enabled: true },
         { id: '3', label: 'WORKS', page: 'works' as const, enabled: true },
-        { id: '4', label: 'SERVICE', page: 'service' as const, enabled: true },
-        { id: '5', label: 'CONTACT', page: 'contact' as const, enabled: true },
+        { id: '4', label: 'CONTACT', page: 'contact' as const, enabled: true },
       ]
-  );
+  )
+    /* 회사 면접용 포트폴리오: HOME · ABOUT · WORKS · CONTACT 로 정리합니다.
+       (예전 저장본에 남아 있는 SERVICE(견적 안내) 메뉴는 보이지 않게 걸러냅니다) */
+    .filter((m) => m.enabled !== false && m.page !== 'service');
 
   const handleNavClick = (page: 'home' | 'about' | 'works' | 'service' | 'contact') => {
     setMobileMenuOpen(false);
@@ -134,7 +136,7 @@ export const Header: React.FC = () => {
               onClick={() => handleNavClick('contact')}
               className="px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 rounded-lg transition-all duration-150 flex items-center gap-1.5 shadow-md shadow-blue-600/20 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>프로젝트 문의</span>
+              <span>연락하기</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
 

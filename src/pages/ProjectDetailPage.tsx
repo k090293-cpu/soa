@@ -3,7 +3,6 @@ import { MediaItem, Project } from '../types';
 import { useStudio } from '../context/StudioContext';
 import {
   ArrowLeft,
-  ArrowUpRight,
   ArrowRight,
   Calendar,
   CheckCircle2,
@@ -45,8 +44,7 @@ interface ProjectDetailPageProps {
 }
 
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project }) => {
-  const { closeProjectDetail, navigateTo, setActiveProjectDetail, setSelectedInquiryCategory, projects } =
-    useStudio();
+  const { closeProjectDetail, navigateTo, setActiveProjectDetail, projects } = useStudio();
 
   /* ── 보여 줄 미디어 목록 ───────────────────────────────────────────────
      갤러리가 있으면 그것을, 없으면 대표 이미지(+영상 미리보기)로 채웁니다. */
@@ -165,15 +163,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
     return parseVideoUrl(m.url)?.thumbnail ?? null;
   };
 
-  /** 이 스타일로 문의 — 카테고리에 맞는 견적 항목을 골라 문의 페이지로 */
-  const handleInquireThisStyle = () => {
-    let cat = '상세페이지';
-    if (project.category === 'promotion') cat = '프로모션 배너';
-    if (project.category === 'video') cat = '숏폼 영상';
-    setSelectedInquiryCategory(cat);
-    navigateTo('contact');
-  };
-
   /* 하단에 보여 줄 다른 작업물 — 같은 카테고리를 먼저 */
   const relatedProjects = useMemo(() => {
     const others = projects.filter((p) => p.id !== project.id);
@@ -186,7 +175,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
   return (
     <div className="animate-in fade-in duration-200 pb-20">
-      {/* ── 상단 고정 바: 목록으로 / 현재 작업물 / 문의 ───────────────────── */}
+      {/* ── 상단 고정 바: 목록으로 / 현재 작업물 ────────────────────────── */}
       <div className="sticky top-16 md:top-20 z-30 w-full border-b border-zinc-800 bg-[var(--app-surface-glass)] backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           <button
@@ -198,19 +187,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             <span>작업물 목록</span>
           </button>
 
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="hidden md:block text-xs text-zinc-400 truncate max-w-[280px]">
-              {project.title}
-            </span>
-            <button
-              type="button"
-              onClick={handleInquireThisStyle}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span>이 스타일로 문의</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <span className="text-xs text-zinc-400 truncate max-w-[280px]">{project.title}</span>
         </div>
       </div>
 
@@ -221,7 +198,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             HOME
           </button>
           <span className="text-zinc-600">/</span>
-          <button onClick={() => navigateTo('works')} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => setActiveProjectDetail(null)} className="hover:text-white transition-colors cursor-pointer">
             WORKS
           </button>
           <span className="text-zinc-600">/</span>
@@ -260,7 +237,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           <dl className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400 pt-3 border-t border-zinc-850">
             <div className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-zinc-500" />
-              <dt className="text-zinc-500">클라이언트</dt>
+              <dt className="text-zinc-500">브랜드</dt>
               <dd className="font-semibold text-zinc-200">{project.client}</dd>
             </div>
             <span className="text-zinc-700 hidden sm:inline">·</span>
@@ -574,7 +551,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             <div className="space-y-4">
               <h2 className="text-sm font-bold text-white flex items-center gap-2">
                 <Layers className="w-4 h-4 text-blue-400" />
-                <span>제공 작업 범위 & 최종 산출물</span>
+                <span>작업 내용</span>
               </h2>
               <ul className="space-y-2">
                 {project.deliverables.map((d, i) => (
@@ -605,23 +582,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           </div>
         </section>
 
-        {/* 문의 전환 */}
-        <section className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-blue-950/60 to-zinc-900 border border-blue-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <h2 className="text-lg font-bold text-white">이 프로젝트와 비슷한 작업이 필요하신가요?</h2>
-            <p className="text-sm text-zinc-400 mt-1">
-              상세페이지, 배너, 숏폼 영상까지 브랜드 목표에 맞춰 맞춤 제안을 드립니다.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleInquireThisStyle}
-            className="px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-lg shadow-blue-600/30"
-          >
-            <span>이 스타일로 견적 문의</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </section>
+        {/* 문의 전환 CTA 는 두지 않습니다 — 면접용 포트폴리오에서는 아래 '다른 작업물'로 이어집니다. */}
       </div>
 
       {/* ── 다른 작업물 ─────────────────────────────────────────────────── */}

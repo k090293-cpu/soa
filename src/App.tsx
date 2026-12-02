@@ -3,7 +3,6 @@ import { StudioProvider, useStudio } from './context/StudioContext';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { WorksPage } from './pages/WorksPage';
-import { ServicePage } from './pages/ServicePage';
 import { ContactPage } from './pages/ContactPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { Header } from './components/Header';
@@ -35,8 +34,6 @@ const AppContent: React.FC = () => {
         return <AboutPage />;
       case 'works':
         return <WorksPage />;
-      case 'service':
-        return <ServicePage />;
       case 'contact':
         return <ContactPage />;
       case 'home':

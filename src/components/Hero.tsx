@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { ArrowDown, ArrowUpRight, CheckCircle2, TrendingUp } from 'lucide-react';
-import { TRUST_STATS } from '../data/servicesData';
+import { HERO } from '../data/interviewContent';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 import { SiteImage } from './editable/SiteImage';
@@ -9,8 +9,14 @@ import { HomeBlockShell } from './editable/HomeBlockShell';
 import { useBlockDrag } from '../hooks/useBlockDrag';
 import { HOME_BLOCK_LABELS } from '../utils/homeBlocks';
 
-const CAPABILITY_FALLBACK = ['01. WEB DESIGN', '02. PROMOTION DESIGN', '03. VIDEO & SHORT-FORM'];
-const HERO_TRUST_FALLBACK = ['마감 일정 100% 엄수', '기획부터 영상까지 올인원', '세금계산서 발행 가능'];
+/**
+ * 메인(히어로) 화면.
+ *
+ * [회사 면접용으로 바꾸면서]
+ *  · "66 작업물 / 45 상세·배너 / 21 숏폼" 같은 작업물 개수 KPI 블록은 화면에서 없앴습니다.
+ *    (관리자 저장본에 숫자가 남아 있어도 렌더하지 않습니다)
+ *  · 버튼은 견적 문의가 아니라 "포트폴리오 보기 / 경력·소개 보기" 로 바꿨습니다.
+ */
 
 export const Hero: React.FC = () => {
   const {
@@ -19,7 +25,6 @@ export const Hero: React.FC = () => {
     projects,
     menuContent,
     updateHomeContent,
-    addHomeKpi,
     isHomeInlineEditMode,
     hiddenHomeBlocks,
     homeBlockOrder,
@@ -27,16 +32,12 @@ export const Hero: React.FC = () => {
     restoreHomeBlock,
     moveHomeBlock,
     setHomeBlockOrder,
-    moveHomeKpi,
     undoHomeEdit,
     canUndo,
-    siteText,
-    setSiteText,
   } = useStudio();
 
   const featuredProject = projects[0];
   const homeData = menuContent.home;
-  const kpiList = homeData.kpis && homeData.kpis.length > 0 ? homeData.kpis : TRUST_STATS;
   const mediaPos: 'right' | 'bottom' = homeData.heroMediaPosition === 'bottom' ? 'bottom' : 'right';
 
   const isHidden = (key: string) => hiddenHomeBlocks.includes(key);
@@ -60,34 +61,6 @@ export const Hero: React.FC = () => {
   );
 
   const heroDrag = useBlockDrag(handleHeroDrop);
-
-  // KPI 카드 드래그 (data-home-block="kpi-N" 키를 인덱스로 변환)
-  const handleKpiDrop = useCallback(
-    (fromKey: string, toKey: string) => {
-      const from = Number(fromKey.replace('kpi-', ''));
-      const to = Number(toKey.replace('kpi-', ''));
-      if (Number.isNaN(from) || Number.isNaN(to)) return;
-      moveHomeKpi(from, to);
-    },
-    [moveHomeKpi]
-  );
-
-  const kpiDrag = useBlockDrag(handleKpiDrop);
-
-  const updateKpi = (idx: number, field: 'value' | 'label' | 'sub', v: string) => {
-    const next = kpiList.map((k, i) => (i === idx ? { ...k, [field]: v } : k));
-    updateHomeContent({
-      kpis: next.map((k) => ({ value: k.value, label: k.label, sub: k.sub })),
-    });
-  };
-
-  const removeKpi = (idx: number) => {
-    updateHomeContent({
-      kpis: kpiList
-        .filter((_, i) => i !== idx)
-        .map((k) => ({ value: k.value, label: k.label, sub: k.sub })),
-    });
-  };
 
   // 편집 모드에서는 링크 이동을 막습니다 (문구 수정 클릭이 페이지 이동으로 이어지지 않도록)
   const guardNav = (fn: () => void) => () => {
@@ -125,7 +98,7 @@ export const Hero: React.FC = () => {
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <EditableText
-                value={homeData.heroKicker || 'PORTFOLIO_SO.A / WEB & MOTION STUDIO'}
+                value={homeData.heroKicker || HERO.kicker}
                 onSave={(v) => updateHomeContent({ heroKicker: v })}
                 label="상단 킥커"
               />
@@ -141,7 +114,7 @@ export const Hero: React.FC = () => {
               style={{ textWrap: 'balance' }}
             >
               <EditableText
-                value={homeData.heroHeadline}
+                value={homeData.heroHeadline || HERO.headline}
                 onSave={(v) => updateHomeContent({ heroHeadline: v })}
                 label="메인 헤드라인"
                 multiline
@@ -155,7 +128,7 @@ export const Hero: React.FC = () => {
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-2xl whitespace-pre-line">
               <EditableText
-                value={homeData.heroSubheadline}
+                value={homeData.heroSubheadline || HERO.subheadline}
                 onSave={(v) => updateHomeContent({ heroSubheadline: v })}
                 label="서브 카피"
                 multiline
@@ -170,7 +143,7 @@ export const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-y-2 gap-x-3 text-xs text-zinc-400 pt-1">
               {(homeData.capabilities && homeData.capabilities.length > 0
                 ? homeData.capabilities
-                : CAPABILITY_FALLBACK
+                : HERO.capabilities
               ).map((cap, i, arr) => (
                 <React.Fragment key={`cap-${i}`}>
                   <SiteText
@@ -191,26 +164,18 @@ export const Hero: React.FC = () => {
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <button
-                onClick={guardNav(() => navigateTo('contact'))}
+                onClick={guardNav(() => navigateTo('works'))}
                 className="px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 rounded-xl transition-all duration-150 flex items-center gap-2 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/35 cursor-pointer whitespace-nowrap"
               >
-                <SiteText
-                  tkey="hero.cta.primary"
-                  fallback="프로젝트 의뢰하기"
-                  label="주요 CTA 문구"
-                />
+                <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
               <button
-                onClick={guardNav(() => navigateTo('works'))}
+                onClick={guardNav(() => navigateTo('about'))}
                 className="px-5 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition-all duration-150 flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <SiteText
-                  tkey="hero.cta.secondary"
-                  fallback="포트폴리오 전체보기"
-                  label="보조 CTA 문구"
-                />
+                <SiteText tkey="hero.cta.secondary" fallback={HERO.ctaSecondary} label="보조 CTA 문구" />
                 <ArrowDown className="w-4 h-4 text-zinc-400" />
               </button>
             </div>
@@ -221,7 +186,7 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-zinc-400">
-              {HERO_TRUST_FALLBACK.map((t, i) => (
+              {HERO.trust.map((t, i) => (
                 <div key={`trust-${i}`} className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
                   <SiteText tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
@@ -283,13 +248,13 @@ export const Hero: React.FC = () => {
           <div className="flex items-center justify-between text-xs text-zinc-300">
             <SiteText
               tkey="hero.media.title"
-              fallback="PORTFOLIO_SO.A WORKSPACE"
+              fallback={HERO.mediaTitle}
               label="카드 제목"
               className="font-semibold text-white"
             />
             <SiteText
               tkey="hero.media.est"
-              fallback="EST. 2026"
+              fallback={HERO.mediaEst}
               label="카드 연도"
               className="text-blue-400 text-[11px] font-mono"
             />
@@ -297,7 +262,7 @@ export const Hero: React.FC = () => {
           <p className="text-xs text-zinc-300 line-clamp-2">
             <SiteText
               tkey="hero.media.desc"
-              fallback="기획자 없이도 마케팅 목적에 부합하는 웹디자인과 고관여 숏폼 영상을 유기적으로 완성합니다."
+              fallback={HERO.mediaDesc}
               label="카드 설명"
               multiline
             />
@@ -308,29 +273,28 @@ export const Hero: React.FC = () => {
               onClick={guardNav(() => setActiveProjectDetail(featuredProject))}
               className="w-full mt-2 py-2 px-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-lg text-xs font-medium text-white flex items-center justify-between transition-colors cursor-pointer"
             >
-              <SiteText
-                tkey="hero.media.cta"
-                fallback="대표 프로젝트 케이스 스터디 열람"
-                label="카드 버튼 문구"
-              />
+              <SiteText tkey="hero.media.cta" fallback={HERO.mediaCta} label="카드 버튼 문구" />
               <ArrowUpRight className="w-3.5 h-3.5 text-blue-400" />
             </button>
           )}
         </div>
 
-        {/* Floating conversion badge */}
+        {/* Floating badge — 작업 분야 표시 */}
         <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md border border-zinc-700/80 rounded-lg px-3 py-1.5 shadow-lg flex items-center gap-2">
           <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
           <SiteText
             tkey="hero.media.badge"
-            fallback="평균 전환율 +148%"
-            label="전환율 배지"
+            fallback={HERO.mediaBadge}
+            label="분야 배지"
             className="text-xs font-semibold text-white"
           />
         </div>
       </div>
     </HomeBlockShell>
   ) : null;
+
+  /* 복원 바에 보여 줄 블록 — KPI 는 화면에서 쓰지 않으므로 제외 */
+  const restorableBlocks = hiddenHomeBlocks.filter((k) => k !== 'kpis');
 
   return (
     <section id="hero" className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
@@ -355,89 +319,13 @@ export const Hero: React.FC = () => {
           <div className="mt-12 max-w-4xl mx-auto">{mediaCard}</div>
         )}
 
-        {/* Full-Width Quantitative Trust & KPI Strip below the hero split */}
-        {!isHidden('kpis') && (
-          <div className="mt-14 pt-10 border-t border-zinc-800/80">
-            <HomeBlockShell
-              blockKey="kpis"
-              group="kpis"
-              label={HOME_BLOCK_LABELS.kpis}
-              deletable
-              movable={false}
-              onDelete={() => deleteHomeBlock('kpis')}
-              className="block"
-            >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-                {kpiList.map((stat, idx) => (
-                  <HomeBlockShell
-                    key={idx}
-                    blockKey={`kpi-${idx}`}
-                    group="kpi-card"
-                    label={`KPI ${idx + 1}`}
-                    compact
-                    movable
-                    isFirst={idx === 0}
-                    isLast={idx === kpiList.length - 1}
-                    isDragOver={kpiDrag.overKey === `kpi-${idx}`}
-                    isDragging={kpiDrag.draggingKey === `kpi-${idx}`}
-                    onDelete={() => removeKpi(idx)}
-                    onMoveUp={() => moveHomeKpi(idx, idx - 1)}
-                    onMoveDown={() => moveHomeKpi(idx, idx + 1)}
-                    onGripPointerDown={(e) => kpiDrag.start(e, `kpi-${idx}`)}
-                    onGripPointerMove={kpiDrag.move}
-                    onGripPointerUp={kpiDrag.end}
-                    className="space-y-1"
-                  >
-                    <div className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
-                      <EditableText
-                        value={stat.value}
-                        onSave={(v) => updateKpi(idx, 'value', v)}
-                        label={`KPI ${idx + 1} 수치`}
-                      />
-                    </div>
-                    <div className="text-xs sm:text-sm font-semibold text-zinc-300">
-                      <EditableText
-                        value={stat.label}
-                        onSave={(v) => updateKpi(idx, 'label', v)}
-                        label={`KPI ${idx + 1} 제목`}
-                      />
-                    </div>
-                    <div className="text-xs text-zinc-500">
-                      <EditableText
-                        value={stat.sub}
-                        onSave={(v) => updateKpi(idx, 'sub', v)}
-                        label={`KPI ${idx + 1} 설명`}
-                      />
-                    </div>
-                  </HomeBlockShell>
-                ))}
-              </div>
-
-              {/* KPI 추가 — 편집 모드에서만 노출 */}
-              {isHomeInlineEditMode && (
-                <div className="pt-6">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      addHomeKpi({ value: '{VALUE}', label: '새 지표', sub: '설명을 입력하세요' })
-                    }
-                    className="px-4 py-2 rounded-xl border border-dashed border-blue-500/60 text-blue-300 hover:text-white hover:bg-blue-600/20 text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    + KPI 지표 추가
-                  </button>
-                </div>
-              )}
-            </HomeBlockShell>
-          </div>
-        )}
-
         {/* 삭제된 블록 복원 바 (편집 모드에서만) */}
-        {isHomeInlineEditMode && hiddenHomeBlocks.length > 0 && (
+        {isHomeInlineEditMode && restorableBlocks.length > 0 && (
           <div className="mt-8 p-3 rounded-xl border border-amber-500/40 bg-amber-950/30 flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-bold text-amber-300">
-              삭제된 블록 {hiddenHomeBlocks.length}개
+              삭제된 블록 {restorableBlocks.length}개
             </span>
-            {hiddenHomeBlocks.map((key) => (
+            {restorableBlocks.map((key) => (
               <button
                 key={key}
                 type="button"

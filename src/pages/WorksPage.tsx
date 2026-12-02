@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 export const WorksPage: React.FC = () => {
-  const { projects, setActiveProjectDetail, navigateTo, setSelectedInquiryCategory, menuContent } = useStudio();
+  const { projects, setActiveProjectDetail, navigateTo, menuContent } = useStudio();
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -38,11 +38,6 @@ export const WorksPage: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const handleInquireFromWorks = (catName?: string) => {
-    if (catName) setSelectedInquiryCategory(catName);
-    navigateTo('contact');
-  };
-
   return (
     <div className="py-12 md:py-20 animate-in fade-in duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -59,12 +54,13 @@ export const WorksPage: React.FC = () => {
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
             PORTFOLIO & <br />
             <span className="bg-gradient-to-r from-blue-500 via-blue-400 to-blue-200 bg-clip-text text-transparent">
-              CASE STUDIES.
+              SELECTED WORKS.
             </span>
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal pt-2">
-            단순한 비주얼 나열을 넘어, 실제 매출 전환과 브랜드 인지도를 견인한 웹디자인, 프로모션, 영상 콘텐츠 프로젝트 아카이브입니다.
+            가구 브랜드 (주)더캐슬과 아동복 브랜드 MOAMO에서 직접 만든 상세페이지, 이벤트 배너·팝업,
+            시즌 프로모션, 숏폼 영상 작업 아카이브입니다.
           </p>
         </div>
 
@@ -225,21 +221,29 @@ export const WorksPage: React.FC = () => {
           </div>
         )}
 
-        {/* Bottom Conversion CTA Strip */}
+        {/* Bottom CTA Strip */}
         <div className="p-8 md:p-12 rounded-3xl bg-zinc-950 border border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <h3 className="text-2xl font-bold text-white">마음에 드는 프로젝트 스타일을 발견하셨나요?</h3>
+            <h3 className="text-2xl font-bold text-white"> 작업 방식이나 경력이 궁금하신가요?</h3>
             <p className="text-xs sm:text-sm text-zinc-400">
-              원하시는 프로젝트의 링크나 스타일을 문의란에 남겨주시면 동일한 높은 퀄리티로 제작해 드립니다.
+              실무 경력과 작업 프로세스는 ABOUT에 정리해 두었습니다. 채용·면접 관련 연락은 CONTACT로 주세요.
             </p>
           </div>
-          <button
-            onClick={() => handleInquireFromWorks()}
-            className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
-          >
-            <span>이 스타일로 제작 문의하기</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => navigateTo('about')}
+              className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
+            >
+              <span>경력·소개 보기</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => navigateTo('contact')}
+              className="px-5 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>연락처 보기</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,17 +1,23 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
-import { Layout, Video, Zap, CheckCircle2, Shield, Layers, Award } from 'lucide-react';
+import { Layout, Video, Zap, CheckCircle2, Shield, Layers, Award, ArrowRight } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
+import { ABOUT_COPY, CAREER_STRENGTHS } from '../data/interviewContent';
 
+/**
+ * 홈 화면의 ABOUT 요약 섹션 — 디자이너 소개와 실무 역량.
+ *  견적·클라이언트 신뢰를 앞세우던 문구를, 실제 근무 경력에서 나온 역량 중심으로 바꿨습니다.
+ */
 export const About: React.FC = () => {
-  const { menuContent } = useStudio();
+  const { menuContent, navigateTo, isHomeInlineEditMode } = useStudio();
   const aboutData = menuContent.about;
 
   const icons = [Layout, Video, Layers, Zap, Shield, Award];
 
-  const strengthsList = (aboutData.strengths && aboutData.strengths.length > 0)
-    ? aboutData.strengths
-    : [];
+  const strengthsList =
+    aboutData.strengths && aboutData.strengths.length > 0
+      ? aboutData.strengths
+      : CAREER_STRENGTHS;
 
   /* 실제로 쓰는 툴만 — 3D(Cinema 4D)는 사용하지 않아 제외 */
   const tools = [
@@ -30,13 +36,16 @@ export const About: React.FC = () => {
         <div className="max-w-3xl space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <SiteText tkey="about.kicker" fallback="02. ABOUT STUDIO" label="ABOUT 킥커" />
+            <SiteText tkey="about.kicker" fallback="02. ABOUT" label="ABOUT 킥커" />
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight whitespace-pre-line" style={{ textWrap: 'balance' }}>
+          <h2
+            className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight whitespace-pre-line"
+            style={{ textWrap: 'balance' }}
+          >
             <SiteText
               tkey="about.headerTitle"
-              fallback={aboutData.headerTitle}
+              fallback={aboutData.headerTitle || ABOUT_COPY.headerTitle}
               label="ABOUT 제목"
               multiline
             />
@@ -45,7 +54,7 @@ export const About: React.FC = () => {
           <p className="text-zinc-400 text-base leading-relaxed whitespace-pre-line">
             <SiteText
               tkey="about.headerSubtitle"
-              fallback={aboutData.headerSubtitle}
+              fallback={aboutData.headerSubtitle || ABOUT_COPY.headerSubtitle}
               label="ABOUT 부제목"
               multiline
             />
@@ -84,21 +93,21 @@ export const About: React.FC = () => {
           })}
         </div>
 
-        {/* Tool Stack & Workflow Strip */}
+        {/* Tool Stack */}
         <div className="p-8 rounded-2xl bg-zinc-950 border border-zinc-850">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-zinc-800/80">
             <div>
               <h3 className="text-base font-bold text-white">
                 <SiteText
                   tkey="about.toolTitle"
-                  fallback="실무 전문 소프트웨어 & 워크플로우"
+                  fallback="작업에 쓰는 소프트웨어"
                   label="툴 섹션 제목"
                 />
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
                 <SiteText
                   tkey="about.toolDesc"
-                  fallback="업계 표준 툴을 활용한 정밀한 에셋 제작과 완벽한 호환성을 약속합니다."
+                  fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다."
                   label="툴 섹션 설명"
                   multiline
                 />
@@ -106,11 +115,7 @@ export const About: React.FC = () => {
             </div>
             <div className="flex items-center gap-2 text-xs text-blue-400 font-medium">
               <CheckCircle2 className="w-4 h-4 text-blue-500" />
-              <SiteText
-                tkey="about.toolPromise"
-                fallback="수정 가능한 원본 소스 (Figma / PSD / Pr) 전달"
-                label="원본 소스 안내"
-              />
+              <span>기획 · 디자인 · 영상 편집을 직접 진행</span>
             </div>
           </div>
 
@@ -126,6 +131,19 @@ export const About: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="pt-8 flex justify-end">
+          <button
+            onClick={() => {
+              if (isHomeInlineEditMode) return;
+              navigateTo('about');
+            }}
+            className="text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors cursor-pointer group"
+          >
+            <span>경력·학력 자세히 보기</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
       </div>
     </section>

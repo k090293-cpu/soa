@@ -64,7 +64,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
               <EditableText
-                value={menuContent.home.worksTitle || '실적으로 증명하는 대표 포트폴리오'}
+                value={menuContent.home.worksTitle || '선별한 작업물'}
                 onSave={(v) => updateHomeContent({ worksTitle: v })}
                 label="WORKS 제목"
                 multiline
@@ -74,7 +74,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               <EditableText
                 value={
                   menuContent.home.worksSubtitle ||
-                  '단순한 시각적 나열을 넘어, 실제 매출과 클릭 전환을 견인한 프로젝트 케이스 스터디입니다.'
+                  '가구·아동복 브랜드의 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상 중에서 대표 작업을 골랐습니다.'
                 }
                 onSave={(v) => updateHomeContent({ worksSubtitle: v })}
                 label="WORKS 설명"

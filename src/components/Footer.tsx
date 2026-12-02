@@ -16,20 +16,18 @@ export const Footer: React.FC = () => {
     fn();
   };
 
-  const NAV_ITEMS: { page: 'home' | 'about' | 'works' | 'service' | 'contact'; fallback: string }[] = [
+  const NAV_ITEMS: { page: 'home' | 'about' | 'works' | 'contact'; fallback: string }[] = [
     { page: 'home', fallback: 'HOME (메인)' },
     { page: 'about', fallback: 'ABOUT (소개·경력)' },
-    { page: 'works', fallback: 'WORKS (전체 포트폴리오)' },
-    { page: 'service', fallback: 'SERVICE (작업 범위·견적)' },
-    { page: 'contact', fallback: 'CONTACT (프로젝트 의뢰)' },
+    { page: 'works', fallback: 'WORKS (전체 작업물)' },
+    { page: 'contact', fallback: 'CONTACT (연락처)' },
   ];
 
   const SERVICE_ITEMS = [
-    '· 이커머스 상세페이지 기획 및 제작',
-    '· 디지털 디스플레이 및 SNS 광고 배너 세트',
-    '· 시즌 프로모션 및 이벤트 캠페인 키비주얼',
-    '· 릴스 / 쇼츠 / 틱톡 숏폼 영상 기획·편집',
-    '· 3D 모션 그래픽 및 브랜드 필름',
+    '· 상세페이지 · 기획전 랜딩',
+    '· 이벤트 배너 · 팜업',
+    '· 시즌 프로모션 키비주얼',
+    '· 쇼츠 · 릴스 숏폼 영상 편집',
   ];
 
   return (
@@ -46,21 +44,21 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
               <SiteText
                 tkey="footer.desc"
-                fallback="보이는 디자인을 넘어, 실제 성과와 매출을 만드는 크리에이티브 디자인 스튜디오. 웹디자인과 영상 콘텐츠를 하나의 통합된 브랜드 경험으로 완성합니다."
+                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 6년 5개월을 일했습니다."
                 label="브랜드 소개"
                 multiline
               />
             </p>
             <div className="text-[11px] text-zinc-500 font-mono space-y-0.5">
               <p>
-                <SiteText tkey="footer.bizNo" fallback="사업자 등록 번호: 120-88-10120 | 대표: SO.A" label="사업자 정보" />
+                <SiteText tkey="footer.bizNo" fallback="대표: 김소아" label="대표 정보" />
               </p>
               <p>
                 <SiteText tkey="footer.emailLabel" fallback="이메일:" label="이메일 라벨" /> {config.email}{' '}
                 <SiteText tkey="footer.phoneLabel" fallback="| 연락처:" label="연락처 라벨" /> {config.phone}
               </p>
               <p>
-                <SiteText tkey="footer.address" fallback="서울특별시 강남구 테헤란로 크리에이티브 빌딩 7층" label="주소" multiline />
+                <SiteText tkey="footer.address" fallback="제주특별자치도 제주시" label="주소" multiline />
               </p>
             </div>
           </div>
@@ -84,10 +82,10 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Services Quick Scope */}
+          {/* Fields Quick Scope */}
           <div className="md:col-span-4 space-y-3">
             <div className="text-xs font-bold text-white tracking-wider">
-              <SiteText tkey="footer.servicesTitle" fallback="CREATIVE SERVICES" label="서비스 제목" />
+              <SiteText tkey="footer.servicesTitle" fallback="FIELDS" label="분야 제목" />
             </div>
             <ul className="space-y-1.5 text-xs text-zinc-400">
               {SERVICE_ITEMS.map((item, idx) => (
