@@ -70,10 +70,10 @@ export const HomePage: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 -mt-10 flex justify-end">
               <button
                 onClick={() => navigateTo('works')}
-                className="text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors cursor-pointer group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-blue-500/40 bg-blue-500/10 text-xs sm:text-sm font-bold text-blue-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors cursor-pointer group shadow-sm"
               >
                 <span>전체 포트폴리오 & 케이스 스터디 아카이브 보기</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </>
