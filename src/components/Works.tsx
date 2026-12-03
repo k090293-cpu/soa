@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Project } from '../types';
-import { ArrowUpRight, TrendingUp, Sparkles, Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 
@@ -26,6 +26,11 @@ interface WorksProps {
   representativeLimit?: number;
 }
 
+/**
+ * 선별 작업물 섹션 — 에디토리얼 카드.
+ *  · 얼굴 없는(KPI 없는) 얇은 보더 카드 + 카테고리 번호 · 제목 · 클라이언트/태그
+ *  · 카드를 누르면 #works/<id> 상세 페이지로 이동합니다.
+ */
 export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
   const { projects, setActiveProjectDetail, menuContent, updateHomeContent } = useStudio();
   const [activeFilter, setActiveFilter] = useState<string>('all');
@@ -39,8 +44,10 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
       ];
 
   const filterTabs = [
-    { key: 'all', label: '전체 (ALL)' },
-    ...categoriesList.map((c) => ({ key: c.key, label: c.label })),
+    { key: 'all', label: 'ALL' },
+    { key: 'web', label: 'DETAIL' },
+    { key: 'promotion', label: 'PROMOTION' },
+    { key: 'video', label: 'VIDEO' },
   ];
 
   // 홈에서는 대표 프로젝트 목록 안에서만 카테고리를 좁혀 봅니다. (최대 representativeLimit 개)
@@ -52,17 +59,25 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
     ? representativeProjects
     : representativeProjects.filter((p) => p.category === activeFilter);
 
+  const categoryNumber = (project: Project): string => {
+    const idx = categoriesList.findIndex((c) => c.key === project.category);
+    return idx >= 0 ? String(idx + 1).padStart(2, '0') : '00';
+  };
+
   return (
-    <section id="works" className="py-20 md:py-28 border-t border-zinc-850">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="works" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <SiteText tkey="works.kicker" fallback="03. SELECTED PORTFOLIO" label="WORKS 상단 라벨" />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 md:mb-14">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2">
+              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">03</span>
+              <span className="ed-eyebrow">
+                <SiteText tkey="works.kicker" fallback="SELECTED PORTFOLIO" label="WORKS 상단 라벨" />
+              </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
               <EditableText
                 value={menuContent.home.worksTitle || '선별한 작업물'}
                 onSave={(v) => updateHomeContent({ worksTitle: v })}
@@ -70,7 +85,8 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 multiline
               />
             </h2>
-            <p className="text-zinc-400 text-sm max-w-xl">
+
+            <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-muted)] max-w-xl">
               <EditableText
                 value={
                   menuContent.home.worksSubtitle ||
@@ -83,16 +99,16 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
             </p>
           </div>
 
-          {/* Interactive Filter Tabs - Functional segmented buttons */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-zinc-900/80 border border-zinc-800 rounded-xl">
+          {/* Filter — 에디토리얼 텍스트 탭 */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ed-hair)] lg:border-t-0 pt-4 lg:pt-0">
             {filterTabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveFilter(tab.key)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                className={`ed-mono text-[10px] tracking-[0.14em] pb-1 border-b transition-colors cursor-pointer whitespace-nowrap ${
                   activeFilter === tab.key
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
+                    ? 'text-[var(--ed-ink)] border-[var(--ed-accent)]'
+                    : 'text-[var(--ed-muted)] border-transparent hover:text-[var(--ed-ink)]'
                 }`}
               >
                 <SiteText
@@ -107,8 +123,8 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
 
         {/* Projects Grid */}
         {filteredProjects.length === 0 && (
-          <div className="p-12 text-center rounded-2xl bg-zinc-950 border border-zinc-900">
-            <p className="text-zinc-400 text-sm">
+          <div className="p-12 text-center border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
+            <p className="text-[var(--ed-muted)] text-sm">
               <SiteText
                 tkey="works.homeEmpty"
                 fallback="이 카테고리의 대표 프로젝트를 준비 중입니다. 전체 작업물에서 더 많은 프로젝트를 볼 수 있습니다."
@@ -117,8 +133,9 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
             </p>
           </div>
         )}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project: Project) => (
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
+          {filteredProjects.map((project: Project, idx: number) => (
             <a
               key={project.id}
               href={`#works/${project.id}`}
@@ -127,92 +144,63 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 e.preventDefault();
                 setActiveProjectDetail(project);
               }}
-              className="group rounded-2xl overflow-hidden bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50"
+              className="group flex flex-col cursor-pointer"
             >
-              {/* Media Thumbnail Container */}
-              <div data-theme="dark" className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+              {/* Thumbnail */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--ed-hair)] bg-[var(--ed-paper-2)]">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   referrerPolicy="no-referrer"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-                {/* Top overlay badges */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-medium tracking-wide text-zinc-300 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md border border-zinc-800">
-                    {project.categoryLabel.split('.')[1]?.trim() || project.category.toUpperCase()}
+                <span className="absolute top-0 left-0 bg-[var(--ed-paper)] border-r border-b border-[var(--ed-hair)] px-2.5 py-1.5 ed-mono text-[10px] tracking-[0.1em] text-[var(--ed-ink)]">
+                  {categoryNumber(project)}
+                </span>
+
+                {project.gallery?.some((m) => m.type === 'video') && (
+                  <span className="absolute top-2.5 right-2.5 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-2 py-1 ed-mono text-[9px] tracking-[0.12em] flex items-center gap-1">
+                    <Play className="w-2.5 h-2.5 fill-current" />
+                    VIDEO
                   </span>
+                )}
 
-                  <div className="flex items-center gap-1.5">
-                    {project.gallery?.some((m) => m.type === 'video') && (
-                      <span className="text-[10px] font-mono text-blue-300 bg-black/75 backdrop-blur-md px-2 py-1 rounded-md border border-blue-800/70 flex items-center gap-1">
-                        <Play className="w-3 h-3 fill-current" />
-                        <span>VIDEO</span>
-                      </span>
-                    )}
-                    {project.gallery && project.gallery.length > 1 && (
-                      <span className="text-[10px] font-mono text-zinc-300 bg-black/70 backdrop-blur-md px-2 py-1 rounded-md border border-zinc-800 flex items-center gap-1">
-                        <SiteText
-                          tkey={`works.mediaCount.${project.id}`}
-                          fallback={`미디어 ${project.gallery.length}개`}
-                          label="미디어 개수 라벨"
-                        />
-                      </span>
-                    )}
-                    {project.beforeAfter && (
-                      <span className="text-[11px] font-medium text-blue-300 bg-blue-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-800/60 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-blue-400" />
-                        <SiteText tkey="works.beforeAfter" fallback="Before / After" label="비포애프터 라벨" />
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Bottom Impact Metric Tag on Image */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs">
-                  {project.impactMetric ? (
-                    <div className="flex items-center gap-1.5 text-blue-400 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-500/30">
-                      <TrendingUp className="w-3.5 h-3.5" />
-                      <span className="font-bold">{project.impactMetric.value}</span>
-                      <span className="text-zinc-400 text-[11px]">({project.impactMetric.label})</span>
-                    </div>
-                  ) : (
-                    <span />
-                  )}
-                  <span className="text-zinc-400 text-[11px] font-mono">{project.year}</span>
-                </div>
+                <span className="absolute bottom-2.5 right-2.5 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-2 py-0.5 ed-mono text-[9px] text-[var(--ed-muted)]">
+                  {project.year}
+                </span>
               </div>
 
-              {/* Card Meta Content */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="text-xs text-zinc-500 font-medium">{project.client}</div>
-                  <h3 className="font-display text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
-                    {project.summary || project.strategy}
-                  </p>
+              {/* Meta */}
+              <div className="pt-4 flex-1 flex flex-col">
+                <div className="flex items-center justify-between gap-3 ed-mono text-[9px] tracking-[0.12em] text-[var(--ed-muted)]">
+                  <span className="truncate">{project.client}</span>
+                  <span className="shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
                 </div>
 
-                {/* Card Footer: Tags & Detail CTA */}
-                <div className="pt-3 border-t border-zinc-800/60 flex items-center justify-between">
-                  {/* Clean unboxed tags with typographic separator */}
-                  <div className="flex items-center gap-2 text-[11px] text-zinc-400 overflow-hidden">
-                    <span>{project.tags[0]}</span>
+                <h3 className="mt-2 font-display text-[17px] sm:text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors">
+                  {project.title}
+                </h3>
+
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+                  {project.summary || project.strategy}
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5 text-[10px] text-[var(--ed-soft)] overflow-hidden">
+                    <span className="truncate">{project.tags[0]}</span>
                     {project.tags[1] && (
                       <>
-                        <span className="text-zinc-700">·</span>
+                        <span className="text-[var(--ed-hair)]">/</span>
                         <span className="truncate">{project.tags[1]}</span>
                       </>
                     )}
                   </div>
 
-                  <span className="text-xs font-bold text-blue-400 flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
-                    <SiteText tkey="works.detailCta" fallback="상세 보기" label="상세보기 버튼" />
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span className="ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-ink)] flex items-center gap-1 shrink-0 group-hover:text-[var(--ed-accent)] transition-colors">
+                    <SiteText tkey="works.detailCta" fallback="VIEW" label="상세보기 버튼" />
+                    <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
                 </div>
               </div>

@@ -46,50 +46,48 @@ export const Header: React.FC = () => {
     <>
       {/* Top Studio Status Announcement Bar */}
       {config.statusBanner && (
-        <aside aria-label="Studio status announcement" className="w-full bg-zinc-950/90 border-b border-zinc-800/80 text-[11px] md:text-xs text-zinc-300 py-1.5 px-4 text-center tracking-tight transition-all">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <span className="font-medium text-zinc-200">{config.statusBanner}</span>
+        <aside
+          aria-label="Studio status announcement"
+          className="w-full bg-[var(--ed-paper-2)] border-b border-[var(--ed-hair)] text-[10px] text-[var(--ed-soft)] py-1.5 px-4 text-center"
+        >
+          <div className="mx-auto max-w-[1440px] flex items-center justify-center gap-2">
+            <span className="inline-block w-1 h-1 rounded-full bg-[var(--ed-accent)]" />
+            <span className="ed-mono tracking-[0.08em]">{config.statusBanner}</span>
           </div>
         </aside>
       )}
 
       {/* Main Navigation Bar */}
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-          isScrolled
-            ? 'bg-[var(--app-header-bg)] backdrop-blur-md border-b border-zinc-800 shadow-lg shadow-black/20'
-            : 'bg-transparent border-b border-zinc-800/30'
+        className={`sticky top-0 z-40 w-full border-b border-[var(--ed-hair)] transition-all duration-200 ${
+          isScrolled ? 'bg-[var(--app-header-bg)] backdrop-blur-md' : 'bg-[var(--ed-paper)]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             onClick={() => handleNavClick('home')}
-            className="text-left font-display font-extrabold text-[15px] sm:text-base md:text-lg lg:text-xl tracking-tight text-white hover:text-blue-400 transition-colors whitespace-nowrap min-w-0 truncate flex items-center gap-1.5 cursor-pointer"
+            className="text-left font-display font-extrabold text-[15px] sm:text-base md:text-lg tracking-[-0.04em] text-[var(--ed-ink)] hover:text-[var(--ed-accent)] transition-colors whitespace-nowrap min-w-0 truncate flex items-center gap-1 cursor-pointer"
           >
             <span className="truncate">PORTFOLIO_SO.A</span>
-            <span className="text-blue-500 font-black shrink-0">.</span>
+            <span className="text-[var(--ed-accent)] font-black shrink-0">.</span>
           </button>
 
-          {/* Zone 2: Navigation Links for Each Dedicated Page */}
-          {/* 링크형 내비게이션은 lg 이상에서만 노출합니다.
-              md 구간(768~1023px)에서는 브랜드 + 액션 버튼과 함께 들어가지 않아
-              바깥으로 밀려나므로, 햄버거 메뉴로 통일합니다. */}
-          <nav className="hidden lg:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-wider">
+          {/* Zone 2: Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-7 text-[10px] font-semibold">
             {navItems.map((item) => {
               const isActive = currentPage === item.page;
               return (
                 <button
                   key={item.page}
                   onClick={() => handleNavClick(item.page)}
-                  className={`transition-colors cursor-pointer whitespace-nowrap shrink-0 relative py-1 group ${
-                    isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
+                  className={`transition-colors cursor-pointer whitespace-nowrap shrink-0 relative py-1 group ed-mono tracking-[0.16em] ${
+                    isActive ? 'text-[var(--ed-ink)]' : 'text-[var(--ed-muted)] hover:text-[var(--ed-ink)]'
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 h-0.5 bg-blue-500 transition-all duration-200 ${
+                    className={`absolute -bottom-0.5 left-0 h-px bg-[var(--ed-accent)] transition-all duration-200 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
@@ -99,51 +97,53 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Zone 3: Primary Action & Admin Lock */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Theme toggle (다크 / 화이트) — 좁은 화면에서는 햄버거 메뉴 안으로 이동 */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Theme toggle (다크 / 라이트) */}
             <button
               onClick={toggleTheme}
               title={theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'}
               aria-label={theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'}
-              className="hidden sm:flex p-2 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 text-xs items-center gap-1.5 transition-colors cursor-pointer"
+              className="hidden sm:flex h-8 px-2 items-center gap-1.5 border border-[var(--ed-hair)] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] hover:border-[var(--ed-ink)] transition-colors cursor-pointer"
             >
               {theme === 'dark' ? (
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <Sun className="w-3.5 h-3.5 text-[var(--ed-accent)]" />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-blue-400" />
+                <Moon className="w-3.5 h-3.5" />
               )}
-              <span className="hidden lg:inline text-[11px] font-medium">
-                {theme === 'dark' ? 'Light' : 'Dark'}
+              <span className="hidden lg:inline ed-mono text-[9px] tracking-[0.1em]">
+                {theme === 'dark' ? 'LIGHT' : 'DARK'}
               </span>
             </button>
 
-            {/* Admin entry trigger — 좁은 화면에서는 햄버거 메뉴 안으로 이동 */}
+            {/* Admin entry trigger */}
             <button
               onClick={() => setIsAdminModalOpen(true)}
               title={isAdminLoggedIn ? '관리자 대시보드 열기' : '관리자 로그인'}
-              className={`hidden sm:flex p-2 rounded-lg border text-xs items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`hidden sm:flex h-8 px-2 items-center gap-1.5 border text-xs transition-colors cursor-pointer ${
                 isAdminLoggedIn
-                  ? 'border-blue-500/50 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20'
-                  : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 text-zinc-400 hover:text-zinc-200'
+                  ? 'border-[var(--ed-accent)]/50 text-[var(--ed-accent)]'
+                  : 'border-[var(--ed-hair)] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] hover:border-[var(--ed-ink)]'
               }`}
             >
-              {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5 text-blue-400" /> : <Lock className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline text-[11px] font-medium">{isAdminLoggedIn ? '관리자' : 'Admin'}</span>
+              {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+              <span className="hidden lg:inline ed-mono text-[9px] tracking-[0.1em]">
+                {isAdminLoggedIn ? 'ADMIN' : 'ADMIN'}
+              </span>
             </button>
 
             {/* Primary Action Button */}
             <button
               onClick={() => handleNavClick('contact')}
-              className="px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 rounded-lg transition-all duration-150 flex items-center gap-1.5 shadow-md shadow-blue-600/20 whitespace-nowrap shrink-0 cursor-pointer"
+              className="group h-8 px-3 sm:px-4 text-[var(--ed-paper)] bg-[var(--ed-ink)] hover:bg-[var(--ed-accent)] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>연락하기</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <span className="ed-mono text-[9px] sm:text-[10px] tracking-[0.12em] uppercase">연락하기</span>
+              <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
 
-            {/* Mobile Hamburger Toggle (lg 미만에서는 항상 노출) */}
+            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 -mr-1 text-zinc-400 hover:text-white rounded-lg focus:outline-none shrink-0"
+              className="lg:hidden h-8 w-8 flex items-center justify-center text-[var(--ed-ink)] border border-transparent hover:border-[var(--ed-hair)] focus:outline-none shrink-0"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -154,36 +154,35 @@ export const Header: React.FC = () => {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-zinc-800 bg-[var(--app-surface-3)] px-6 py-5 space-y-3">
+          <div className="lg:hidden border-t border-[var(--ed-hair)] bg-[var(--ed-paper)] px-5 py-4 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.page}
                 onClick={() => handleNavClick(item.page)}
-                className={`block w-full text-left py-2 text-sm font-medium transition-colors cursor-pointer ${
-                  currentPage === item.page ? 'text-blue-400 font-bold' : 'text-zinc-300 hover:text-white'
+                className={`block w-full text-left py-2.5 border-b border-[var(--ed-hair)]/60 ed-mono text-[11px] tracking-[0.14em] transition-colors cursor-pointer ${
+                  currentPage === item.page ? 'text-[var(--ed-accent)]' : 'text-[var(--ed-soft)] hover:text-[var(--ed-ink)]'
                 }`}
               >
                 {item.label}
               </button>
             ))}
-            <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+            <div className="pt-3 flex items-center justify-between gap-3">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setIsAdminModalOpen(true);
                 }}
-                className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 cursor-pointer"
+                className="text-[10px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
               >
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-3 h-3" />
                 <span>관리자 로그인</span>
               </button>
-              {/* 좁은 화면에서 헤더에서 빠진 테마 전환을 여기서 제공합니다. */}
               <button
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'}
-                className="sm:hidden text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 cursor-pointer"
+                className="sm:hidden text-[10px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
               >
-                {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-blue-400" />}
+                {theme === 'dark' ? <Sun className="w-3 h-3 text-[var(--ed-accent)]" /> : <Moon className="w-3 h-3" />}
                 <span>{theme === 'dark' ? '화이트 모드' : '다크 모드'}</span>
               </button>
             </div>

@@ -1,61 +1,20 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { ArrowUpRight } from 'lucide-react';
+import {
+  CAREER_PRIMARY as careerMilestones,
+  CAREER_EARLIER as earlierCareer,
+  EDUCATION as education,
+  TOOLS as toolMatrix,
+} from '../data/profileFacts';
 
 export const AboutPage: React.FC = () => {
   const { navigateTo, menuContent } = useStudio();
   const aboutData = menuContent.about;
 
-  /* 실제 경력 — 크리에이터링크 소개 페이지의 경력표 그대로 (총 6년 5개월) */
-  const careerMilestones = [
-    {
-      period: '2022.05 — 2025.11',
-      duration: '3년 7개월',
-      company: '(주)더캐슬',
-      role: '디자인 · 웹/콘텐츠',
-      desc: '가구 브랜드 유캐슬·유씨엠에서 상세페이지, 이벤트 배너·팝업, 시즌 프로모션 페이지, 쇼츠 영상을 만들었습니다. 포트폴리오의 가구 상세페이지 13건과 프로모션 배너 대부분이 이 시기 작업입니다.',
-    },
-    {
-      period: '2020.09 — 2021.10',
-      duration: '1년 2개월',
-      company: 'MOAMO',
-      role: '디자인 · 콘텐츠 제작',
-      desc: '아동복 브랜드 MOAMO에서 시즌 프로모션 배너, 룩북, 앱 이벤트 이미지를 제작했습니다. 데님 룩북과 하트 플리스·아이스크림 트랙수트 프로모션이 이때 작업입니다.',
-    },
-  ];
-
-  const earlierCareer = [
-    { period: '2019.05 — 2019.12', duration: '8개월', company: 'B.H.TEX' },
-    { period: '2018.08 — 2019.04', duration: '9개월', company: '이안워크스컴퍼니' },
-    { period: '2018.04 — 2018.06', duration: '3개월', company: '원일' },
-  ];
-
-  const education = [
-    {
-      period: '2012.03 — 2014.02',
-      school: '용인송담대학교',
-      major: '시각디자인과 졸업',
-    },
-    {
-      period: '2012',
-      school: '경인여자고등학교',
-      major: '시각디자인 전공 졸업',
-    },
-  ];
-
   const coreStrengths = (aboutData.strengths && aboutData.strengths.length > 0)
     ? aboutData.strengths
     : [];
-
-  /* 실제로 쓰는 툴만 — 3D(Cinema 4D)는 사용하지 않아 제외 */
-  const toolMatrix = [
-    { name: 'Photoshop', level: 'IMAGE', desc: '제품 컷 보정·합성, 상세페이지 이미지 제작' },
-    { name: 'Illustrator', level: 'VECTOR', desc: '배너·팝업 벡터 그래픽, 로고·타이포그래피' },
-    { name: 'Premiere Pro', level: 'VIDEO', desc: '쇼츠·릴스 세로형 컷편집, 자막과 사운드 정리' },
-    { name: 'After Effects', level: 'MOTION', desc: '모션 그래픽, 키네틱 타이포그래피, GIF 배너' },
-    { name: 'Figma', level: 'LAYOUT', desc: '상세페이지 레이아웃 설계, 시안 공유와 피드백' },
-    { name: 'ChatGPT', level: 'AI', desc: '프롬프트 작성, AI 이미지·카피 초안 작업' },
-  ];
 
   return (
     <div className="py-12 md:py-20 animate-in fade-in duration-200">
@@ -115,15 +74,17 @@ export const AboutPage: React.FC = () => {
 
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 p-2 shadow-2xl">
-              <img
-                src="/images/hero_design_showcase_1794358690838.jpg"
-                alt="SO.A Design Studio"
-                className="w-full h-auto rounded-xl object-cover"
-                referrerPolicy="no-referrer"
-              />
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-zinc-900">
+                <img
+                  src="/profile-soa.jpg"
+                  alt="디자이너 김소아 프로필 사진"
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
               <div className="p-4 space-y-1">
-                <div className="text-xs font-bold text-white">DESIGN WORKSPACE</div>
-                <div className="text-[11px] text-zinc-500">기획 · 디자인 · 영상 편집을 한자리에서 진행하는 작업 공간</div>
+                <div className="text-xs font-bold text-white">KIM SOA — VISUAL &amp; VIDEO DESIGNER</div>
+                <div className="text-[11px] text-zinc-500">기획 · 디자인 · 영상 편집을 직접 진행하는 디자이너</div>
               </div>
             </div>
           </div>

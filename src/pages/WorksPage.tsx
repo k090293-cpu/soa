@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Project } from '../types';
 import {
@@ -10,9 +10,19 @@ import {
 } from 'lucide-react';
 
 export const WorksPage: React.FC = () => {
-  const { projects, setActiveProjectDetail, navigateTo, menuContent } = useStudio();
-  const [activeFilter, setActiveFilter] = useState<string>('all');
+  const { projects, setActiveProjectDetail, navigateTo, menuContent, worksCategoryFilter, setWorksCategoryFilter } = useStudio();
+  const [activeFilter, setActiveFilter] = useState<string>(worksCategoryFilter || 'all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // 홈 INDEX 행에서 넘어온 카테고리 필터를 반영합니다.
+  useEffect(() => {
+    setActiveFilter(worksCategoryFilter || 'all');
+  }, [worksCategoryFilter]);
+
+  const selectFilter = (key: string) => {
+    setActiveFilter(key);
+    setWorksCategoryFilter(key);
+  };
 
   const categoriesList = menuContent.worksCategories && menuContent.worksCategories.length > 0
     ? menuContent.worksCategories
@@ -72,7 +82,7 @@ export const WorksPage: React.FC = () => {
               {filterTabs.map((tab) => (
                 <button
                   key={tab.key}
-                  onClick={() => setActiveFilter(tab.key)}
+                  onClick={() => selectFilter(tab.key)}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     activeFilter === tab.key
                       ? 'bg-blue-600 text-white shadow-sm'
@@ -113,6 +123,7 @@ export const WorksPage: React.FC = () => {
             <button
               onClick={() => {
                 setActiveFilter('all');
+                setWorksCategoryFilter('all');
                 setSearchQuery('');
               }}
               className="text-xs text-blue-400 hover:underline"

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useStudio } from '../context/StudioContext';
-import { CheckCircle2, Copy, Check, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { CONTACT_COPY } from '../data/interviewContent';
 import { EditableText } from './editable/EditableText';
 
 /**
- * CONTACT 섹션 — 채용·면접 연락처.
+ * CONTACT 섹션 — 채용·면접 연락처. 에디토리얼 헤어라인 리스트.
  *
  * [변경 배경]
  *  예전에는 "PROJECT INQUIRY & CONSULTATION / 1:1 맞춤 견적"과 카카오톡 상담 채널이었습니다.
@@ -27,122 +27,105 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
   return (
     <section
       id="contact"
-      className={pageMode ? 'relative' : 'py-20 md:py-28 border-t border-zinc-850 relative'}
+      className={pageMode ? 'relative' : 'border-t border-[var(--ed-hair)] py-14 md:py-20 relative'}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4 mb-16">
-          <h2
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight whitespace-pre-line"
-            style={{ textWrap: 'balance' }}
-          >
-            <EditableText
-              value={contactData.headerTitle || CONTACT_COPY.title}
-              onSave={(v) => updateContactContent({ headerTitle: v })}
-              label="CONTACT 제목"
-              multiline
-            />
-          </h2>
-
-          <p className="text-base text-zinc-200 font-semibold">
-            <EditableText
-              value={contactData.headerSubtitle || CONTACT_COPY.subtitle}
-              onSave={(v) => updateContactContent({ headerSubtitle: v })}
-              label="CONTACT 부제목"
-            />
-          </p>
-
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-            <EditableText
-              value={contactData.introDescription || CONTACT_COPY.intro}
-              onSave={(v) => updateContactContent({ introDescription: v })}
-              label="CONTACT 설명"
-              multiline
-            />
-          </p>
-        </div>
-
-        {/* 연락 채널 — 이메일 · 전화 · 거주지 */}
-        <div className="max-w-3xl rounded-2xl bg-zinc-900/50 border border-zinc-800/80 p-8 space-y-5">
-          <div className="space-y-4">
-            {/* Email */}
-            <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-850 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-900/40 flex items-center justify-center text-blue-400 shrink-0">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] text-zinc-500">이메일</div>
-                  <a
-                    href={`mailto:${config.email}`}
-                    className="text-sm font-semibold text-zinc-200 break-all hover:text-blue-400 transition-colors"
-                  >
-                    {config.email}
-                  </a>
-                </div>
-              </div>
-              <button
-                onClick={handleCopyEmail}
-                className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs transition-colors cursor-pointer flex items-center gap-1 shrink-0"
-                title="이메일 복사"
-              >
-                {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-blue-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-                <span className="text-[11px]">{copiedEmail ? '복사됨' : '복사'}</span>
-              </button>
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          {/* Heading */}
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-2">
+              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">06</span>
+              <span className="ed-eyebrow">CONTACT</span>
             </div>
 
-            {/* Phone */}
-            <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-850 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-900/40 flex items-center justify-center text-blue-400 shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] text-zinc-500">전화</div>
-                  <a
-                    href={`tel:${config.phone.replace(/[^0-9+]/g, '')}`}
-                    className="text-sm font-semibold text-zinc-200 break-all hover:text-blue-400 transition-colors"
-                  >
-                    {config.phone}
-                  </a>
-                </div>
-              </div>
-              <span className="text-[11px] text-zinc-500 font-mono shrink-0">평일 09:00 – 18:00</span>
-            </div>
-
-            {/* Location */}
-            <div className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-850 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-900/40 flex items-center justify-center text-blue-400 shrink-0">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] text-zinc-500">{CONTACT_COPY.locationLabel}</div>
-                  <div className="text-sm font-semibold text-zinc-200">{CONTACT_COPY.locationValue}</div>
-                </div>
-              </div>
-              <span className="text-[11px] text-zinc-500 shrink-0">제주 기반</span>
-            </div>
-          </div>
-
-          {/* 회신 안내 */}
-          <div className="p-4 rounded-xl bg-blue-950/20 border border-blue-900/30 text-xs space-y-1.5 text-zinc-300">
-            <div className="flex items-center gap-1.5 font-bold text-blue-400">
-              <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
-              <span>{CONTACT_COPY.pledgeTitle}</span>
-            </div>
-            <p className="text-[11px] text-zinc-400 leading-relaxed whitespace-pre-line">
+            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(52px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em]">
               <EditableText
-                value={contactData.responsePledge || CONTACT_COPY.pledgeText}
-                onSave={(v) => updateContactContent({ responsePledge: v })}
-                label="회신 안내"
+                value={contactData.headerTitle || CONTACT_COPY.title}
+                onSave={(v) => updateContactContent({ headerTitle: v })}
+                label="CONTACT 제목"
+                multiline
+              />
+            </h2>
+
+            <p className="mt-5 text-[15px] font-semibold text-[var(--ed-ink)]">
+              <EditableText
+                value={contactData.headerSubtitle || CONTACT_COPY.subtitle}
+                onSave={(v) => updateContactContent({ headerSubtitle: v })}
+                label="CONTACT 부제목"
+              />
+            </p>
+
+            <p className="mt-2 text-[13px] leading-[1.9] text-[var(--ed-muted)] whitespace-pre-line max-w-lg">
+              <EditableText
+                value={contactData.introDescription || CONTACT_COPY.intro}
+                onSave={(v) => updateContactContent({ introDescription: v })}
+                label="CONTACT 설명"
                 multiline
               />
             </p>
+          </div>
+
+          {/* 연락 채널 */}
+          <div className="lg:col-span-6">
+            <div className="border-t-2 border-[var(--ed-ink)]">
+              {/* Email */}
+              <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">EMAIL</span>
+                <a
+                  href={`mailto:${config.email}`}
+                  className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
+                >
+                  {config.email}
+                </a>
+                <button
+                  onClick={handleCopyEmail}
+                  className="shrink-0 flex items-center gap-1 border border-[var(--ed-hair)] px-2 py-1 ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-soft)] hover:border-[var(--ed-ink)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
+                  title="이메일 복사"
+                >
+                  {copiedEmail ? <Check className="w-3 h-3 text-[var(--ed-accent)]" /> : <Copy className="w-3 h-3" />}
+                  {copiedEmail ? 'COPIED' : 'COPY'}
+                </button>
+              </div>
+
+              {/* Phone */}
+              <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">PHONE</span>
+                <a
+                  href={`tel:${config.phone.replace(/[^0-9+]/g, '')}`}
+                  className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
+                >
+                  {config.phone}
+                </a>
+                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">평일 09:00 — 18:00</span>
+              </div>
+
+              {/* Location */}
+              <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">BASE</span>
+                <span className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate">
+                  {CONTACT_COPY.locationValue}
+                </span>
+                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">{CONTACT_COPY.locationLabel} · 제주 기반</span>
+              </div>
+            </div>
+
+            {/* 회신 안내 */}
+            <div className="mt-6 border border-[var(--ed-hair)] bg-[var(--ed-panel)] p-4">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] shrink-0" />
+                <span className="ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-accent)]">
+                  {CONTACT_COPY.pledgeTitle}
+                </span>
+              </div>
+              <p className="mt-2 text-[11px] leading-[1.8] text-[var(--ed-muted)] whitespace-pre-line">
+                <EditableText
+                  value={contactData.responsePledge || CONTACT_COPY.pledgeText}
+                  onSave={(v) => updateContactContent({ responsePledge: v })}
+                  label="회신 안내"
+                  multiline
+                />
+              </p>
+            </div>
           </div>
         </div>
       </div>

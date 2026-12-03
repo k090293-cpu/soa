@@ -127,6 +127,9 @@ interface StudioContextType {
   currentPage: NavPage;
   setCurrentPage: (page: NavPage) => void;
   navigateTo: (page: NavPage, targetSectionId?: string) => void;
+  /** 홈 Index 행에서 고른 작업물 카테고리 필터 (works 페이지가 이어받습니다) */
+  worksCategoryFilter: string;
+  setWorksCategoryFilter: (key: string) => void;
   isAdminLoggedIn: boolean;
   isAdminModalOpen: boolean;
   setIsAdminModalOpen: (open: boolean) => void;
@@ -390,6 +393,9 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  // 홈 Index 행에서 고른 카테고리를 works 페이지 필터로 넘깁니다.
+  const [worksCategoryFilter, setWorksCategoryFilter] = useState<string>('all');
 
   // Admin Auth State
   // 예전에는 sessionStorage 플래그만 봤기 때문에 누구나 개발자 도구로 우회할 수 있었습니다.
@@ -776,7 +782,7 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
-    root.style.backgroundColor = theme === 'light' ? '#eef0f4' : '#0b0c10';
+    root.style.backgroundColor = theme === 'light' ? '#F2F2EF' : '#0b0c10';
   }, [theme]);
 
   const setTheme = (next: ThemeMode) => {
@@ -1594,6 +1600,8 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         currentPage,
         setCurrentPage,
         navigateTo,
+        worksCategoryFilter,
+        setWorksCategoryFilter,
         isAdminLoggedIn,
         isAdminModalOpen,
         setIsAdminModalOpen,

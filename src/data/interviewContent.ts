@@ -20,7 +20,7 @@ export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 6년 5개
 
 /** 히어로(메인 첫 화면) 문구 */
 export const HERO = {
-  kicker: 'DESIGNER KIM SOA / PORTFOLIO',
+  kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER',
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
     '가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 5개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
@@ -208,7 +208,9 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
     // 작업물 개수 KPI 는 더 이상 홈에 올리지 않습니다.
     kpis: [],
     heroKicker:
-      !home.heroKicker || /STUDIO|AGENCY/i.test(home.heroKicker)
+      !home.heroKicker ||
+      /STUDIO|AGENCY/i.test(home.heroKicker) ||
+      /DESIGNER KIM SOA \/ PORTFOLIO/i.test(home.heroKicker)
         ? HERO.kicker
         : home.heroKicker,
     heroHeadline:

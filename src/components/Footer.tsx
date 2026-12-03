@@ -31,17 +31,21 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="border-t border-zinc-850 bg-[var(--app-surface-2)] text-zinc-400 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Main Footer Row */}
+    <footer className="border-t border-[var(--ed-hair)] bg-[var(--ed-paper-2)] text-[var(--ed-soft)]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 py-12 md:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand info */}
           <div className="md:col-span-5 space-y-4">
-            <div className="font-display font-extrabold text-xl text-white tracking-tight flex items-center gap-1.5">
+            <div className="ed-display text-[var(--ed-ink)] text-[30px] sm:text-[36px] leading-none tracking-[-0.055em] flex items-baseline gap-0.5">
               <SiteText tkey="footer.brand" fallback="PORTFOLIO_SO.A" label="브랜드명" />
-              <span className="text-blue-500">.</span>
+              <span className="text-[var(--ed-accent)]">.</span>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
+
+            <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">
+              VISUAL &amp; VIDEO DESIGNER — JEJU, KR
+            </div>
+
+            <p className="text-[11px] leading-[1.9] text-[var(--ed-muted)] max-w-sm">
               <SiteText
                 tkey="footer.desc"
                 fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 6년 5개월을 일했습니다."
@@ -49,7 +53,8 @@ export const Footer: React.FC = () => {
                 multiline
               />
             </p>
-            <div className="text-[11px] text-zinc-500 font-mono space-y-0.5">
+
+            <div className="ed-mono text-[9px] leading-[1.9] tracking-[0.04em] text-[var(--ed-muted)] space-y-1">
               <p>
                 <SiteText tkey="footer.bizNo" fallback="대표: 김소아" label="대표 정보" />
               </p>
@@ -64,16 +69,16 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Links */}
-          <div className="md:col-span-3 space-y-3">
-            <div className="text-xs font-bold text-white tracking-wider">
+          <div className="md:col-span-3 md:border-l border-[var(--ed-hair)] md:pl-8 space-y-3">
+            <div className="ed-eyebrow">
               <SiteText tkey="footer.navTitle" fallback="NAVIGATION" label="네비 제목" />
             </div>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2">
               {NAV_ITEMS.map((item) => (
                 <li key={item.page}>
                   <button
                     onClick={guardNav(() => navigateTo(item.page))}
-                    className="hover:text-white transition-colors cursor-pointer"
+                    className="text-[11px] text-[var(--ed-soft)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
                   >
                     <SiteText tkey={`footer.nav.${item.page}`} fallback={item.fallback} label={`푸터 ${item.page}`} />
                   </button>
@@ -83,13 +88,13 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Fields Quick Scope */}
-          <div className="md:col-span-4 space-y-3">
-            <div className="text-xs font-bold text-white tracking-wider">
+          <div className="md:col-span-4 md:border-l border-[var(--ed-hair)] md:pl-8 space-y-3">
+            <div className="ed-eyebrow">
               <SiteText tkey="footer.servicesTitle" fallback="FIELDS" label="분야 제목" />
             </div>
-            <ul className="space-y-1.5 text-xs text-zinc-400">
+            <ul className="space-y-1.5">
               {SERVICE_ITEMS.map((item, idx) => (
-                <li key={idx}>
+                <li key={idx} className="ed-mono text-[10px] leading-relaxed tracking-[0.01em] text-[var(--ed-muted)]">
                   <SiteText tkey={`footer.service.${idx}`} fallback={item} label={`푸터 서비스${idx + 1}`} multiline />
                 </li>
               ))}
@@ -98,7 +103,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Strip */}
-        <div className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="mt-10 pt-5 border-t border-[var(--ed-hair)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-muted)]">
           <div>
             <SiteText
               tkey="footer.copyright"
@@ -107,13 +112,13 @@ export const Footer: React.FC = () => {
             />
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5">
             {/* Admin entry trigger */}
             <button
               onClick={() => setIsAdminModalOpen(true)}
-              className="flex items-center gap-1.5 text-[11px] text-zinc-500 hover:text-blue-400 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
-              {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5 text-blue-400" /> : <Lock className="w-3 h-3" />}
+              {isAdminLoggedIn ? <ShieldCheck className="w-3 h-3 text-[var(--ed-accent)]" /> : <Lock className="w-3 h-3" />}
               <span>
                 {isAdminLoggedIn ? (
                   <SiteText tkey="footer.adminLoggedIn" fallback="관리자 대시보드" label="관리자 버튼" />
@@ -125,7 +130,7 @@ export const Footer: React.FC = () => {
 
             <button
               onClick={handleScrollTop}
-              className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
               <SiteText tkey="footer.toTop" fallback="맨 위로" label="맨위로 버튼" />
               <ArrowUp className="w-3 h-3" />

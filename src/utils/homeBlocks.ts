@@ -17,6 +17,7 @@ export const HERO_BLOCK_ORDER_DEFAULT = [
 export const HOME_SECTION_ORDER_DEFAULT = [
   'hero',
   'about',
+  'index',
   'works',
   'services',
   'process',
@@ -37,6 +38,7 @@ export const HOME_BLOCK_LABELS: Record<string, string> = {
   hero: '01. HERO',
   about: '02. ABOUT',
   works: '03. WORKS',
+  index: 'INDEX (카테고리)',
   services: '04. 핵심 실무 역량',
   process: '05. 업무 프로세스',
   contact: '06. CONTACT',
@@ -47,6 +49,7 @@ export const HOME_SECTION_HINTS: Record<string, string> = {
   hero: '메인 소개 · 헤드라인 · 대표 이미지',
   about: '디자이너 소개 · 실무 역량 · 툴',
   works: '대표 포트폴리오 그리드',
+  index: '상세페이지 · 프로모션 · 숏폼 카테고리 인덱스',
   services: '핵심 실무 역량 (상세페이지 · 배너 · 숏폼)',
   process: '업무 프로세스 (기획 → 디자인 → 제작 → 피드백)',
   contact: '채용·면접 연락처',

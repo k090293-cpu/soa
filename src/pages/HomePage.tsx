@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { Hero } from '../components/Hero';
 import { About } from '../components/About';
+import { SectionIndex } from '../components/SectionIndex';
 import { Works } from '../components/Works';
 import { Expertise } from '../components/Expertise';
 import { Process } from '../components/Process';
@@ -48,18 +49,21 @@ export const HomePage: React.FC = () => {
       case 'about':
         return <About />;
 
+      case 'index':
+        return <SectionIndex />;
+
       case 'works':
         return (
           <>
             {/* 홈에서는 대표 프로젝트 6개만 — 전체는 아래 버튼/#works 페이지에서 */}
             <Works representativeLimit={6} />
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 -mt-14 flex justify-end">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pb-10 -mt-2 flex justify-end border-t border-[var(--ed-hair)] pt-5">
               <button
                 onClick={() => navigateTo('works')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-blue-500/40 bg-blue-500/10 text-xs sm:text-sm font-bold text-blue-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors cursor-pointer group shadow-sm"
+                className="group inline-flex items-center gap-2 ed-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
               >
                 <span>전체 작업물 보기</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </>

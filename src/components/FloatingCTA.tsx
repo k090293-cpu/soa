@@ -18,14 +18,14 @@ export const FloatingCTA: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-30 animate-in fade-in slide-in-from-bottom-4 duration-200">
+    <div className="fixed bottom-5 right-5 z-30 animate-in fade-in slide-in-from-bottom-4 duration-200">
       <button
         onClick={() => navigateTo('contact')}
-        className="group px-4 py-3 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white rounded-full shadow-2xl shadow-blue-600/40 border border-blue-400/30 flex items-center gap-2 text-xs font-bold transition-all duration-150 hover:scale-105 cursor-pointer"
+        className="group flex items-center gap-2 bg-[var(--ed-ink)] text-[var(--ed-paper)] border border-[var(--ed-ink)] px-4 py-3 hover:bg-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
         aria-label="채용·면접 관련 연락하기"
       >
-        <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-        <span>연락하기</span>
+        <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] group-hover:bg-[var(--ed-paper)] transition-colors" />
+        <span className="ed-mono text-[10px] tracking-[0.14em] uppercase">연락하기</span>
         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </button>
     </div>

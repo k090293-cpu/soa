@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react';
 import { useStudio } from '../context/StudioContext';
-import { ArrowDown, ArrowUpRight, CheckCircle2, TrendingUp } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { HERO } from '../data/interviewContent';
+import { HERO_FACTS } from '../data/profileFacts';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 import { SiteImage } from './editable/SiteImage';
@@ -10,13 +11,18 @@ import { useBlockDrag } from '../hooks/useBlockDrag';
 import { HOME_BLOCK_LABELS } from '../utils/homeBlocks';
 
 /**
- * 메인(히어로) 화면.
+ * 메인(히어로) 화면 — 스위스/에디토리얼 그리드 버전.
  *
- * [회사 면접용으로 바꾸면서]
- *  · "66 작업물 / 45 상세·배너 / 21 숏폼" 같은 작업물 개수 KPI 블록은 화면에서 없앴습니다.
- *    (관리자 저장본에 숫자가 남아 있어도 렌더하지 않습니다)
- *  · 버튼은 견적 문의가 아니라 "포트폴리오 보기 / 경력·소개 보기" 로 바꿨습니다.
+ *  · 웜 라이트그레이 종이(#F2F2EF) + 차콜 잉크 + 1px 헤어라인
+ *  · 화면 폭을 채우는 초대형 `portfolio` 타이포와 그 위를 가로지르는 레드 이탤릭 악센트
+ *  · 하단 4칸 메타 바(이름 · 경력 · 분야 · 거주지) + 포트폴리오/연락 CTA
+ *
+ * [그대로 유지한 것]
+ *  · 관리자 인라인 편집(EditableText/SiteText) · 블록 숨김/순서 변경 · 대표 이미지 위치 전환
+ *  · 작업물 개수 KPI 는 렌더하지 않습니다 (면접용 기조).
  */
+
+const COLUMN_KEYS = ['heroHeadline', 'heroSubheadline', 'capabilities'];
 
 export const Hero: React.FC = () => {
   const {
@@ -42,7 +48,7 @@ export const Hero: React.FC = () => {
 
   const isHidden = (key: string) => hiddenHomeBlocks.includes(key);
 
-  // 히어로 좌측 블록들만 드래그 순서 변경 대상
+  // 히어로 블록들만 드래그 순서 변경 대상 (KPI 제외)
   const heroKeys = homeBlockOrder.filter((k) => k !== 'heroMedia' && k !== 'kpis');
   const getHeroIndex = (key: string) => heroKeys.indexOf(key);
 
@@ -95,12 +101,13 @@ export const Hero: React.FC = () => {
       case 'heroKicker':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+            <div className="flex items-center gap-2 ed-eyebrow text-[var(--ed-ink)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)] shrink-0" />
               <EditableText
                 value={homeData.heroKicker || HERO.kicker}
                 onSave={(v) => updateHomeContent({ heroKicker: v })}
                 label="상단 킥커"
+                className="ed-mono"
               />
             </div>
           </HomeBlockShell>
@@ -110,7 +117,7 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <h1
-              className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] leading-[1.08] tracking-tight text-white whitespace-pre-line"
+              className="font-display text-[1.65rem] sm:text-[2rem] md:text-[2.4rem] leading-[1.32] tracking-[-0.035em] font-bold text-[var(--ed-ink)] whitespace-pre-line"
               style={{ textWrap: 'balance', wordBreak: 'keep-all' }}
             >
               <EditableText
@@ -126,7 +133,7 @@ export const Hero: React.FC = () => {
       case 'heroSubheadline':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-2xl whitespace-pre-line">
+            <p className="text-[13px] sm:text-sm text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line">
               <EditableText
                 value={homeData.heroSubheadline || HERO.subheadline}
                 onSave={(v) => updateHomeContent({ heroSubheadline: v })}
@@ -140,7 +147,7 @@ export const Hero: React.FC = () => {
       case 'capabilities':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="flex flex-wrap items-center gap-y-2 gap-x-3 text-xs text-zinc-400 pt-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
               {(homeData.capabilities && homeData.capabilities.length > 0
                 ? homeData.capabilities
                 : HERO.capabilities
@@ -150,9 +157,9 @@ export const Hero: React.FC = () => {
                     tkey={`hero.capability.${i}`}
                     fallback={cap}
                     label={`역량 칩 ${i + 1}`}
-                    className="text-zinc-200 font-medium"
+                    className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-ink)] border-b border-[var(--ed-hair)] pb-0.5"
                   />
-                  {i < arr.length - 1 && <span className="text-zinc-600">·</span>}
+                  {i < arr.length - 1 && <span className="text-[var(--ed-hair)] text-[10px]">/</span>}
                 </React.Fragment>
               ))}
             </div>
@@ -161,22 +168,26 @@ export const Hero: React.FC = () => {
 
       case 'heroActions':
         return (
-          <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="flex flex-wrap items-center gap-3 pt-3">
+          <HomeBlockShell key={key} {...shellPropsFor(key)} compact className="block">
+            <div className="flex flex-col items-start gap-2.5">
               <button
                 onClick={guardNav(() => navigateTo('works'))}
-                className="px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 rounded-xl transition-all duration-150 flex items-center gap-2 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/35 cursor-pointer whitespace-nowrap"
+                className="group inline-flex w-full items-center justify-between gap-3 bg-[var(--ed-ink)] px-4 py-3 text-[var(--ed-paper)] transition-colors hover:bg-[var(--ed-accent)] cursor-pointer"
               >
-                <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
-                <ArrowUpRight className="w-4 h-4" />
+                <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
+                  <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
               <button
-                onClick={guardNav(() => navigateTo('about'))}
-                className="px-5 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition-all duration-150 flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                onClick={guardNav(() => navigateTo('contact'))}
+                className="group inline-flex w-full items-center justify-between gap-3 border border-[var(--ed-hair)] px-4 py-3 text-[var(--ed-ink)] transition-colors hover:border-[var(--ed-ink)] cursor-pointer"
               >
-                <SiteText tkey="hero.cta.secondary" fallback={HERO.ctaSecondary} label="보조 CTA 문구" />
-                <ArrowDown className="w-4 h-4 text-zinc-400" />
+                <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
+                  <SiteText tkey="hero.cta.secondary" fallback="연락하기" label="보조 CTA 문구" />
+                </span>
+                <ArrowDown className="w-3.5 h-3.5 shrink-0 text-[var(--ed-muted)]" />
               </button>
             </div>
           </HomeBlockShell>
@@ -185,12 +196,9 @@ export const Hero: React.FC = () => {
       case 'heroTrust':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-muted)]">
               {HERO.trust.map((t, i) => (
-                <div key={`trust-${i}`} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
-                  <SiteText tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
-                </div>
+                <SiteText key={`trust-${i}`} tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
               ))}
             </div>
           </HomeBlockShell>
@@ -201,7 +209,7 @@ export const Hero: React.FC = () => {
     }
   };
 
-  // 대표 이미지 카드 (우측 / 하단 배치 공용)
+  /* 대표 이미지 카드 (우측 / 하단 배치 공용) — 에디토리얼 프레임 */
   const mediaCard = !isHidden('heroMedia') ? (
     <HomeBlockShell
       blockKey="heroMedia"
@@ -227,97 +235,144 @@ export const Hero: React.FC = () => {
       }
       className="block"
     >
-      <div
-        data-theme="dark"
-        className="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900/60 shadow-2xl group"
-      >
-        {/* Studio Desk / Multi-Monitor Image */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden">
+      <figure className="border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--ed-paper-2)]">
           <SiteImage
             ikey="hero.media.image"
             fallback="/images/hero_design_showcase_1794358690838.jpg"
             label="히어로 이미지"
             alt="Creative Design Studio Workspace"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            className="w-full h-full object-cover grayscale-[0.15] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+          <span className="absolute top-3 left-3 bg-[var(--ed-paper)] px-2 py-1 ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-ink)]">
+            <SiteText tkey="hero.media.badge" fallback={HERO.mediaBadge} label="분야 배지" />
+          </span>
         </div>
 
-        {/* Overlaid Information Banner inside the card */}
-        <div className="absolute bottom-0 inset-x-0 p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-zinc-300">
-            <SiteText
-              tkey="hero.media.title"
-              fallback={HERO.mediaTitle}
-              label="카드 제목"
-              className="font-semibold text-white"
-            />
-            <SiteText
-              tkey="hero.media.est"
-              fallback={HERO.mediaEst}
-              label="카드 연도"
-              className="text-blue-400 text-[11px] font-mono"
-            />
+        <figcaption className="border-t border-[var(--ed-hair)] px-4 py-3.5">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-ink)]">
+              <SiteText tkey="hero.media.title" fallback={HERO.mediaTitle} label="카드 제목" />
+            </span>
+            <span className="ed-mono text-[9px] text-[var(--ed-muted)]">
+              <SiteText tkey="hero.media.est" fallback={HERO.mediaEst} label="카드 연도" />
+            </span>
           </div>
-          <p className="text-xs text-zinc-300 line-clamp-2">
-            <SiteText
-              tkey="hero.media.desc"
-              fallback={HERO.mediaDesc}
-              label="카드 설명"
-              multiline
-            />
+          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+            <SiteText tkey="hero.media.desc" fallback={HERO.mediaDesc} label="카드 설명" multiline />
           </p>
 
           {featuredProject && (
             <button
               onClick={guardNav(() => setActiveProjectDetail(featuredProject))}
-              className="w-full mt-2 py-2 px-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-lg text-xs font-medium text-white flex items-center justify-between transition-colors cursor-pointer"
+              className="mt-3 w-full flex items-center justify-between gap-2 border-t border-[var(--ed-hair)] pt-3 ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-accent)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
             >
               <SiteText tkey="hero.media.cta" fallback={HERO.mediaCta} label="카드 버튼 문구" />
-              <ArrowUpRight className="w-3.5 h-3.5 text-blue-400" />
+              <ArrowRight className="w-3 h-3" />
             </button>
           )}
-        </div>
-
-        {/* Floating badge — 작업 분야 표시 */}
-        <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md border border-zinc-700/80 rounded-lg px-3 py-1.5 shadow-lg flex items-center gap-2">
-          <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-          <SiteText
-            tkey="hero.media.badge"
-            fallback={HERO.mediaBadge}
-            label="분야 배지"
-            className="text-xs font-semibold text-white"
-          />
-        </div>
-      </div>
+        </figcaption>
+      </figure>
     </HomeBlockShell>
   ) : null;
 
   /* 복원 바에 보여 줄 블록 — KPI 는 화면에서 쓰지 않으므로 제외 */
   const restorableBlocks = hiddenHomeBlocks.filter((k) => k !== 'kpis');
 
-  return (
-    <section id="hero" className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+  const columnBlocks = homeBlockOrder
+    .filter((k) => COLUMN_KEYS.includes(k))
+    .map((key) => renderHeroBlock(key));
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column — 블록 순서/삭제 적용 */}
-          <div className={`${mediaPos === 'bottom' ? 'lg:col-span-12' : 'lg:col-span-7'} space-y-6`}>
-            {homeBlockOrder
-              .filter((k) => k !== 'heroMedia' && k !== 'kpis')
-              .map((key) => renderHeroBlock(key))}
+  const hasActions = !isHidden('heroActions');
+
+  return (
+    <section id="hero" className="relative pt-0 pb-0">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO */}
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--ed-hair)] py-3.5">
+          {renderHeroBlock('heroKicker')}
+          <div className="flex items-center gap-2 ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
+            <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO" label="상단 연도 라벨" />
+            <span className="w-1 h-1 rounded-full bg-[var(--ed-accent)]" />
+          </div>
+        </div>
+
+        {/* 초대형 워드마크 + 레드 이탤릭 악센트 */}
+        <div className="relative select-none pt-6 sm:pt-9 md:pt-12 pb-2 md:pb-4 overflow-hidden">
+          <div
+            aria-label="portfolio"
+            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.76] text-[clamp(52px,16.2vw,222px)]"
+          >
+            <SiteText tkey="hero.wordmark" fallback="portfolio" label="히어로 대형 타이포" />
+            <span className="text-[var(--ed-accent)]">.</span>
           </div>
 
-          {/* Right Column: 미디어 카드 (우측 배치일 때만) */}
+          <span
+            aria-hidden
+            className="ed-script absolute left-[34%] sm:left-[38%] top-[26%] sm:top-[24%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(26px,5.4vw,74px)] leading-none"
+          >
+            Kim Soa
+          </span>
+
+          <span
+            aria-hidden
+            className="hidden sm:block absolute right-0 bottom-[6%] ed-mono text-[10px] leading-[1.7] tracking-[0.2em] text-[var(--ed-muted)] text-right"
+          >
+            VISUAL &amp; VIDEO
+            <br />
+            DESIGNER
+            <br />
+            JEJU, KR
+          </span>
+        </div>
+
+        {/* 소개 + 대표 이미지 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-t border-[var(--ed-hair)] pt-8 md:pt-10">
+          <div className={`${mediaPos === 'right' ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-5`}>
+            {columnBlocks}
+          </div>
+
           {mediaPos === 'right' && <div className="lg:col-span-5 relative">{mediaCard}</div>}
         </div>
 
-        {/* 하단 배치일 때 미디어 카드 */}
-        {mediaPos === 'bottom' && mediaCard && (
-          <div className="mt-12 max-w-4xl mx-auto">{mediaCard}</div>
+        {/* 하단 배치일 때 대표 이미지 */}
+        {mediaPos === 'bottom' && mediaCard && <div className="mt-10 max-w-3xl">{mediaCard}</div>}
+
+        {/* 신뢰 포인트 */}
+        {!isHidden('heroTrust') && (
+          <div className="mt-8 flex justify-end">{renderHeroBlock('heroTrust')}</div>
         )}
+
+        {/* 4칸 메타 바 + CTA */}
+        <div className="mt-6 border-y border-[var(--ed-hair)]">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+            {HERO_FACTS.map((fact, idx) => (
+              <div
+                key={fact.label}
+                className={`px-3 sm:px-5 py-4 border-[var(--ed-hair)] ${
+                  idx % 2 === 1 ? 'border-l' : ''
+                } ${idx >= 2 ? 'border-t md:border-t-0' : ''} ${idx > 0 ? 'md:border-l' : ''}`}
+              >
+                <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">{fact.label}</div>
+                <div className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--ed-ink)]">{fact.value}</div>
+                <div className="mt-0.5 ed-mono text-[9px] tracking-[0.08em] text-[var(--ed-muted)] truncate">{fact.sub}</div>
+              </div>
+            ))}
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 border-t md:border-t-0 border-[var(--ed-hair)] md:border-l px-3 sm:px-5 py-4">
+              {hasActions ? (
+                renderHeroBlock('heroActions')
+              ) : (
+                <button
+                  onClick={guardNav(() => navigateTo('works'))}
+                  className="w-full flex items-center justify-between bg-[var(--ed-ink)] text-[var(--ed-paper)] px-4 py-3 ed-mono text-[10px] tracking-[0.16em]"
+                >
+                  {HERO.ctaPrimary}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
 
         {/* 삭제된 블록 복원 바 (편집 모드에서만) */}
         {isHomeInlineEditMode && restorableBlocks.length > 0 && (
