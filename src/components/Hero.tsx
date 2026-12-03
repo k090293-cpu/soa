@@ -196,9 +196,12 @@ export const Hero: React.FC = () => {
       case 'heroTrust':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-muted)]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-muted)]">
               {HERO.trust.map((t, i) => (
-                <SiteText key={`trust-${i}`} tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
+                <React.Fragment key={`trust-${i}`}>
+                  <SiteText tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
+                  {i < HERO.trust.length - 1 && <span className="text-[var(--ed-hair)]">/</span>}
+                </React.Fragment>
               ))}
             </div>
           </HomeBlockShell>
@@ -236,7 +239,7 @@ export const Hero: React.FC = () => {
       className="block"
     >
       <figure className="border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--ed-paper-2)]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--ed-paper-2)]">
           <SiteImage
             ikey="hero.media.image"
             fallback="/images/hero_design_showcase_1794358690838.jpg"
@@ -301,7 +304,7 @@ export const Hero: React.FC = () => {
         <div className="relative select-none pt-6 sm:pt-9 md:pt-12 pb-2 md:pb-4 overflow-hidden">
           <div
             aria-label="portfolio"
-            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.76] text-[clamp(52px,16.2vw,222px)]"
+            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.76] text-[clamp(50px,15.6vw,222px)]"
           >
             <SiteText tkey="hero.wordmark" fallback="portfolio" label="히어로 대형 타이포" />
             <span className="text-[var(--ed-accent)]">.</span>
@@ -330,6 +333,11 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-t border-[var(--ed-hair)] pt-8 md:pt-10">
           <div className={`${mediaPos === 'right' ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-5`}>
             {columnBlocks}
+
+            {/* 신뢰 포인트 — 텍스트 흐름 끝에 모노 라벨로 */}
+            {!isHidden('heroTrust') && (
+              <div className="pt-2">{renderHeroBlock('heroTrust')}</div>
+            )}
           </div>
 
           {mediaPos === 'right' && <div className="lg:col-span-5 relative">{mediaCard}</div>}
@@ -337,11 +345,6 @@ export const Hero: React.FC = () => {
 
         {/* 하단 배치일 때 대표 이미지 */}
         {mediaPos === 'bottom' && mediaCard && <div className="mt-10 max-w-3xl">{mediaCard}</div>}
-
-        {/* 신뢰 포인트 */}
-        {!isHidden('heroTrust') && (
-          <div className="mt-8 flex justify-end">{renderHeroBlock('heroTrust')}</div>
-        )}
 
         {/* 4칸 메타 바 + CTA */}
         <div className="mt-6 border-y border-[var(--ed-hair)]">

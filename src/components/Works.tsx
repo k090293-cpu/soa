@@ -111,11 +111,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                     : 'text-[var(--ed-muted)] border-transparent hover:text-[var(--ed-ink)]'
                 }`}
               >
-                <SiteText
-                  tkey={`works.filter.${tab.key}`}
-                  fallback={tab.label}
-                  label={`${tab.label} 탭`}
-                />
+                {tab.label}
               </button>
             ))}
           </div>

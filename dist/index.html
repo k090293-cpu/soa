@@ -17,13 +17,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <!-- 에디토리얼 디자인용 서체: 대형 디스플레이(Archivo), 레드 이탤릭 악센트(Instrument Serif), 메타 라벨(IBM Plex Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..900;1,300..900&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap"
-    />
+    <!-- 에디토리얼 디자인용 서체(자체 호스팅): 대형 디스플레이(Archivo), 레드 이탤릭 악센트(Instrument Serif), 메타 라벨(IBM Plex Mono) -->
+    <link rel="preload" href="/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // 테마 깜빡임(FOUC) 방지: React 마운트 전에 저장된 테마를 먼저 적용합니다.
       (function () {
@@ -45,8 +42,8 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-SijXc0Bp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-EbXD7O3L.css">
+    <script type="module" crossorigin src="/assets/index-C9uruG2x.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-lSHAm_cV.css">
   </head>
   <body class="bg-[var(--app-bg)] text-[var(--app-fg)] selection:bg-blue-600 selection:text-white antialiased font-sans">
     <div id="root"></div>
