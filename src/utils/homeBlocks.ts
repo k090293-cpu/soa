@@ -20,6 +20,7 @@ export const HOME_SECTION_ORDER_DEFAULT = [
   'index',
   'works',
   'services',
+  'ai',
   'process',
   'contact',
 ] as const;
@@ -40,8 +41,9 @@ export const HOME_BLOCK_LABELS: Record<string, string> = {
   works: '03. WORKS',
   index: 'INDEX (카테고리)',
   services: '04. 핵심 실무 역량',
-  process: '05. 업무 프로세스',
-  contact: '06. CONTACT',
+  ai: '05. AI 제작 방식',
+  process: '06. 업무 프로세스',
+  contact: '07. CONTACT',
 };
 
 /** 섹션 키 → 설명 (편집 툴팁용) */
@@ -50,7 +52,8 @@ export const HOME_SECTION_HINTS: Record<string, string> = {
   about: '디자이너 소개 · 실무 역량 · 툴',
   works: '대표 포트폴리오 그리드',
   index: '상세페이지 · 프로모션 · 숏폼 카테고리 인덱스',
-  services: '핵심 실무 역량 (상세페이지 · 배너 · 숏폼)',
+  services: '핵심 실무 역량 (상세페이지 · 배너 · 숏폼 · AI)',
+  ai: '생성형 AI를 붙인 제작 흐름 (시안 → 에셋 → 최종 편집)',
   process: '업무 프로세스 (기획 → 디자인 → 제작 → 피드백)',
   contact: '채용·면접 연락처',
 };

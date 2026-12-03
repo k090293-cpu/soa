@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Contact } from '../components/Contact';
+import { SiteText } from '../components/editable/SiteText';
 
 /**
  * CONTACT 페이지 — 채용·면접 연락처.
@@ -15,11 +16,20 @@ export const ContactPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
-          <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
-            HOME
-          </button>
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('home');
+            }}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            <SiteText tkey="breadcrumb.home" fallback="HOME" label="브레드크럼 홈" />
+          </a>
           <span className="text-zinc-600">/</span>
-          <span className="text-blue-400">CONTACT</span>
+          <span className="text-blue-400">
+            <SiteText tkey="breadcrumb.contact" fallback="CONTACT" label="브레드크럼 연락처" />
+          </span>
         </div>
 
         <div className="mt-10 border-t border-zinc-850 pt-10">

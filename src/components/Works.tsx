@@ -71,7 +71,9 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 md:mb-14">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">03</span>
+              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+                <SiteText tkey="works.number" fallback="03" label="WORKS 섹션 번호" />
+              </span>
               <span className="ed-eyebrow">
                 <SiteText tkey="works.kicker" fallback="SELECTED PORTFOLIO" label="WORKS 상단 라벨" />
               </span>
@@ -102,17 +104,25 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
           {/* Filter — 에디토리얼 텍스트 탭 */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ed-hair)] lg:border-t-0 pt-4 lg:pt-0">
             {filterTabs.map((tab) => (
-              <button
+              <a
                 key={tab.key}
-                onClick={() => setActiveFilter(tab.key)}
+                href="#works"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveFilter(tab.key);
+                }}
                 className={`ed-mono text-[10px] tracking-[0.14em] pb-1 border-b transition-colors cursor-pointer whitespace-nowrap ${
                   activeFilter === tab.key
                     ? 'text-[var(--ed-ink)] border-[var(--ed-accent)]'
                     : 'text-[var(--ed-muted)] border-transparent hover:text-[var(--ed-ink)]'
                 }`}
               >
-                {tab.label}
-              </button>
+                <SiteText
+                  tkey={`works.tab.${tab.key}`}
+                  fallback={tab.label}
+                  label={`작업물 필터 ${tab.label}`}
+                />
+              </a>
             ))}
           </div>
         </div>

@@ -144,7 +144,17 @@ export const EditableText: React.FC<EditableTextProps> = ({
       suppressContentEditableWarning
       // 방문자 화면에는 편집 흔적을 남기지 않습니다.
       {...(isHomeInlineEditMode ? { 'data-editable': `home:${label}` } : {})}
-      onClick={isHomeInlineEditMode && !isEditing ? startEditing : undefined}
+      onClick={
+        isHomeInlineEditMode
+          ? (e: React.MouseEvent<HTMLElement>) => {
+              // 버튼·링크 안에 들어 있는 문구도 편집 모드에서는 이동하지 않고 편집만 되게 합니다.
+              // (편집 중에 커서를 옮기려고 클릭해도 부모 링크로 클릭이 전달되지 않도록 항상 전파를 막습니다)
+              e.preventDefault();
+              e.stopPropagation();
+              if (!isEditing) startEditing();
+            }
+          : undefined
+      }
       onBlur={isEditing ? commit : undefined}
       onKeyDown={
         isEditing

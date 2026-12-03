@@ -7,12 +7,23 @@ import {
   EDUCATION as education,
   TOOLS as toolMatrix,
 } from '../data/profileFacts';
+import { EditableText } from '../components/editable/EditableText';
+import { SiteText } from '../components/editable/SiteText';
+import { SiteImage } from '../components/editable/SiteImage';
 
+/**
+ * ABOUT 페이지 — 경력·학력·역량·툴을 한 번에 보는 상세 화면.
+ *
+ * 편집 규칙(관리자 "화면에서 편집" 모드):
+ *  · 데이터 필드가 있는 값(제목·소개문·철학·역량 카드) → EditableText 로 그 필드를 직접 수정
+ *  · 코드 기본값만 있는 값(라벨·경력 행·학력·툴) → SiteText
+ *  · 홈 ABOUT 섹션과 같은 저장 키를 쓰므로 한쪽에서 고치면 양쪽에 함께 반영됩니다.
+ */
 export const AboutPage: React.FC = () => {
-  const { navigateTo, menuContent } = useStudio();
+  const { navigateTo, menuContent, updateAboutContent, updateAboutStrength } = useStudio();
   const aboutData = menuContent.about;
 
-  const coreStrengths = (aboutData.strengths && aboutData.strengths.length > 0)
+  const coreStrengths = aboutData.strengths && aboutData.strengths.length > 0
     ? aboutData.strengths
     : [];
 
@@ -22,19 +33,38 @@ export const AboutPage: React.FC = () => {
         {/* Breadcrumb & Page Header */}
         <div className="space-y-4 max-w-4xl">
           <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
-            <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
-              HOME
-            </button>
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('home');
+              }}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              <SiteText tkey="breadcrumb.home" fallback="HOME" label="브레드크럼 홈" />
+            </a>
             <span className="text-zinc-600">/</span>
-            <span className="text-blue-400">ABOUT ME</span>
+            <span className="text-blue-400">
+              <SiteText tkey="breadcrumb.about" fallback="ABOUT ME" label="브레드크럼 소개" />
+            </span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] whitespace-pre-line">
-            {aboutData.headerTitle}
+            <EditableText
+              value={aboutData.headerTitle || '디자이너 김소아'}
+              onSave={(v) => updateAboutContent({ headerTitle: v })}
+              label="ABOUT 페이지 제목"
+              multiline
+            />
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal pt-2 whitespace-pre-line">
-            {aboutData.introNarrative}
+            <EditableText
+              value={aboutData.introNarrative || ''}
+              onSave={(v) => updateAboutContent({ introNarrative: v })}
+              label="ABOUT 페이지 소개문"
+              multiline
+            />
           </p>
         </div>
 
@@ -43,31 +73,87 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span>PHILOSOPHY & VISION</span>
+              <span>
+                <SiteText
+                  tkey="aboutPage.philosophy.eyebrow"
+                  fallback="PHILOSOPHY & VISION"
+                  label="철학 영문 라벨"
+                />
+              </span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight whitespace-pre-line">
-              {aboutData.philosophyTitle}
+              <EditableText
+                value={aboutData.philosophyTitle || ''}
+                onSave={(v) => updateAboutContent({ philosophyTitle: v })}
+                label="철학 제목"
+                multiline
+              />
             </h2>
 
             <div className="space-y-4 text-sm text-zinc-400 leading-relaxed whitespace-pre-line">
-              <p>{aboutData.philosophyText1}</p>
-              <p>{aboutData.philosophyText2}</p>
-              <p>{aboutData.philosophyText3}</p>
+              <p>
+                <EditableText
+                  value={aboutData.philosophyText1 || ''}
+                  onSave={(v) => updateAboutContent({ philosophyText1: v })}
+                  label="철학 문단 1"
+                  multiline
+                />
+              </p>
+              <p>
+                <EditableText
+                  value={aboutData.philosophyText2 || ''}
+                  onSave={(v) => updateAboutContent({ philosophyText2: v })}
+                  label="철학 문단 2"
+                  multiline
+                />
+              </p>
+              <p>
+                <EditableText
+                  value={aboutData.philosophyText3 || ''}
+                  onSave={(v) => updateAboutContent({ philosophyText3: v })}
+                  label="철학 문단 3"
+                  multiline
+                />
+              </p>
             </div>
 
             <div className="pt-2 flex flex-wrap gap-4 text-xs">
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-white text-base font-display">6년 5개월</div>
-                <div className="text-zinc-400 text-xs mt-0.5">브랜드 사내 디자인 실무</div>
+                <div className="font-bold text-white text-base font-display">
+                  <SiteText tkey="aboutPage.stat.0.value" fallback="6년 5개월" label="통계 1 값" />
+                </div>
+                <div className="text-zinc-400 text-xs mt-0.5">
+                  <SiteText
+                    tkey="aboutPage.stat.0.label"
+                    fallback="브랜드 사내 디자인 실무"
+                    label="통계 1 설명"
+                  />
+                </div>
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-white text-base font-display">5개사</div>
-                <div className="text-zinc-400 text-xs mt-0.5">거쳐온 브랜드 사내 디자인</div>
+                <div className="font-bold text-white text-base font-display">
+                  <SiteText tkey="aboutPage.stat.1.value" fallback="5개사" label="통계 2 값" />
+                </div>
+                <div className="text-zinc-400 text-xs mt-0.5">
+                  <SiteText
+                    tkey="aboutPage.stat.1.label"
+                    fallback="거쳐온 브랜드 사내 디자인"
+                    label="통계 2 설명"
+                  />
+                </div>
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-                <div className="font-bold text-white text-base font-display">3개 분야</div>
-                <div className="text-zinc-400 text-xs mt-0.5">상세페이지 · 배너 · 숏폼 영상</div>
+                <div className="font-bold text-white text-base font-display">
+                  <SiteText tkey="aboutPage.stat.2.value" fallback="3개 분야" label="통계 3 값" />
+                </div>
+                <div className="text-zinc-400 text-xs mt-0.5">
+                  <SiteText
+                    tkey="aboutPage.stat.2.label"
+                    fallback="상세페이지 · 배너 · 숏폼 영상"
+                    label="통계 3 설명"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -75,16 +161,30 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 p-2 shadow-2xl">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-zinc-900">
-                <img
-                  src="/profile-soa.jpg"
+                <SiteImage
+                  ikey="about.photo"
+                  fallback="/profile-soa.jpg"
+                  label="프로필 사진 교체"
                   alt="디자이너 김소아 프로필 사진"
                   className="w-full h-full object-cover object-top"
-                  referrerPolicy="no-referrer"
                 />
               </div>
               <div className="p-4 space-y-1">
-                <div className="text-xs font-bold text-white">KIM SOA — VISUAL &amp; VIDEO DESIGNER</div>
-                <div className="text-[11px] text-zinc-500">기획 · 디자인 · 영상 편집을 직접 진행하는 디자이너</div>
+                <div className="text-xs font-bold text-white">
+                  <SiteText
+                    tkey="aboutPage.photo.name"
+                    fallback="KIM SOA — VISUAL & VIDEO DESIGNER"
+                    label="사진 이름 라벨"
+                  />
+                </div>
+                <div className="text-[11px] text-zinc-500">
+                  <SiteText
+                    tkey="aboutPage.photo.desc"
+                    fallback="기획 · 디자인 · 영상 편집을 직접 진행하고, 생성형 AI로 시안·에셋 제작을 앞당기는 디자이너"
+                    label="사진 설명"
+                    multiline
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -95,11 +195,28 @@ export const AboutPage: React.FC = () => {
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span>EXPERIENCE ROADMAP</span>
+              <span>
+                <SiteText
+                  tkey="aboutPage.career.eyebrow"
+                  fallback="EXPERIENCE ROADMAP"
+                  label="경력 영문 라벨"
+                />
+              </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">실무 경력 6년 5개월</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <SiteText
+                tkey="aboutPage.career.title"
+                fallback="실무 경력 6년 5개월"
+                label="경력 제목"
+              />
+            </h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              가구와 아동복 브랜드의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼 영상을 직접 만들어 왔습니다.
+              <SiteText
+                tkey="aboutPage.career.desc"
+                fallback="가구와 아동복 브랜드의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼 영상을 직접 만들어 왔습니다."
+                label="경력 설명"
+                multiline
+              />
             </p>
           </div>
 
@@ -110,16 +227,43 @@ export const AboutPage: React.FC = () => {
                 className="p-6 md:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-colors flex flex-col md:flex-row md:items-start justify-between gap-6"
               >
                 <div className="md:w-1/4 space-y-1 shrink-0">
-                  <span className="font-mono text-xs font-bold text-blue-400 block">{item.period}</span>
-                  <strong className="text-sm font-bold text-white block">{item.company}</strong>
-                  <span className="text-xs text-zinc-400 block">{item.role}</span>
+                  <span className="font-mono text-xs font-bold text-blue-400 block">
+                    <SiteText
+                      tkey={`about.career.${idx}.period`}
+                      fallback={item.period}
+                      label={`경력 ${idx + 1} 기간`}
+                    />
+                  </span>
+                  <strong className="text-sm font-bold text-white block">
+                    <SiteText
+                      tkey={`about.career.${idx}.company`}
+                      fallback={item.company}
+                      label={`경력 ${idx + 1} 회사`}
+                    />
+                  </strong>
+                  <span className="text-xs text-zinc-400 block">
+                    <SiteText
+                      tkey={`about.career.${idx}.role`}
+                      fallback={item.role}
+                      label={`경력 ${idx + 1} 역할`}
+                    />
+                  </span>
                   <span className="inline-block mt-1 text-[11px] font-mono text-zinc-500 border border-zinc-800 rounded px-1.5 py-0.5">
-                    {item.duration}
+                    <SiteText
+                      tkey={`about.career.${idx}.duration`}
+                      fallback={item.duration}
+                      label={`경력 ${idx + 1} 개월`}
+                    />
                   </span>
                 </div>
                 <div className="md:w-3/4">
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    {item.desc}
+                    <SiteText
+                      tkey={`about.career.${idx}.desc`}
+                      fallback={item.desc}
+                      label={`경력 ${idx + 1} 설명`}
+                      multiline
+                    />
                   </p>
                 </div>
               </div>
@@ -129,17 +273,35 @@ export const AboutPage: React.FC = () => {
           {/* 이전 경력 — 기간·회사만 간단히 */}
           <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
             <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
-              이전 경력
+              <SiteText tkey="aboutPage.earlier.title" fallback="이전 경력" label="이전 경력 제목" />
             </div>
             <ul className="divide-y divide-zinc-800/60">
-              {earlierCareer.map((item) => (
+              {earlierCareer.map((item, idx) => (
                 <li
                   key={item.company}
                   className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
                 >
-                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">{item.period}</span>
-                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">{item.company}</span>
-                  <span className="font-mono text-[11px] text-zinc-500">{item.duration}</span>
+                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">
+                    <SiteText
+                      tkey={`about.earlier.${idx}.period`}
+                      fallback={item.period}
+                      label={`이전 경력 ${idx + 1} 기간`}
+                    />
+                  </span>
+                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
+                    <SiteText
+                      tkey={`about.earlier.${idx}.company`}
+                      fallback={item.company}
+                      label={`이전 경력 ${idx + 1} 회사`}
+                    />
+                  </span>
+                  <span className="font-mono text-[11px] text-zinc-500">
+                    <SiteText
+                      tkey={`about.earlier.${idx}.duration`}
+                      fallback={item.duration}
+                      label={`이전 경력 ${idx + 1} 개월`}
+                    />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -148,47 +310,100 @@ export const AboutPage: React.FC = () => {
           {/* 학력 */}
           <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
             <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
-              학력
+              <SiteText tkey="aboutPage.edu.title" fallback="학력" label="학력 제목" />
             </div>
             <ul className="divide-y divide-zinc-800/60">
-              {education.map((item) => (
+              {education.map((item, idx) => (
                 <li
                   key={item.school}
                   className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
                 >
-                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">{item.period}</span>
-                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">{item.school}</span>
-                  <span className="text-[11px] text-zinc-500">{item.major}</span>
+                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">
+                    <SiteText
+                      tkey={`about.edu.${idx}.period`}
+                      fallback={item.period}
+                      label={`학력 ${idx + 1} 기간`}
+                    />
+                  </span>
+                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
+                    <SiteText
+                      tkey={`about.edu.${idx}.school`}
+                      fallback={item.school}
+                      label={`학력 ${idx + 1} 학교`}
+                    />
+                  </span>
+                  <span className="text-[11px] text-zinc-500">
+                    <SiteText
+                      tkey={`about.edu.${idx}.major`}
+                      fallback={item.major}
+                      label={`학력 ${idx + 1} 전공`}
+                    />
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* 6 Core Strengths Grid */}
+        {/* Core Strengths Grid */}
         <div className="space-y-8 border-t border-zinc-850 pt-16">
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span>CORE CAPABILITIES</span>
+              <span>
+                <SiteText
+                  tkey="aboutPage.strengths.eyebrow"
+                  fallback="CORE CAPABILITIES"
+                  label="역량 영문 라벨"
+                />
+              </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">실무에서 다뤄 온 6가지</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <SiteText
+                tkey="aboutPage.strengths.title"
+                fallback="실무에서 다뤄 온 6가지"
+                label="역량 제목"
+              />
+            </h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다.
+              <SiteText
+                tkey="aboutPage.strengths.desc"
+                fallback="브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다. 여기에 생성형 AI를 붙여 시안과 에셋 제작 속도를 더했습니다."
+                label="역량 설명"
+                multiline
+              />
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {coreStrengths.map((item, idx) => (
+            {coreStrengths.map((item) => (
               <div
-                key={idx}
+                key={item.id}
                 className="p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-3"
               >
                 <span className="font-mono text-xs font-bold text-blue-400 block">
-                  {item.number}.
+                  <EditableText
+                    value={item.number}
+                    onSave={(v) => updateAboutStrength(item.id, { number: v })}
+                    label="역량 번호"
+                  />
+                  .
                 </span>
-                <h3 className="text-base font-bold text-white">{item.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                <h3 className="text-base font-bold text-white">
+                  <EditableText
+                    value={item.title}
+                    onSave={(v) => updateAboutStrength(item.id, { title: v })}
+                    label="역량 제목"
+                  />
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  <EditableText
+                    value={item.desc}
+                    onSave={(v) => updateAboutStrength(item.id, { desc: v })}
+                    label="역량 설명"
+                    multiline
+                  />
+                </p>
               </div>
             ))}
           </div>
@@ -199,11 +414,28 @@ export const AboutPage: React.FC = () => {
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span>TOOL STACK & EXPERTISE</span>
+              <span>
+                <SiteText
+                  tkey="aboutPage.tools.eyebrow"
+                  fallback="TOOL STACK & EXPERTISE"
+                  label="툴 영문 라벨"
+                />
+              </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">작업에 쓰는 소프트웨어</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <SiteText
+                tkey="aboutPage.tools.title"
+                fallback="작업에 쓰는 소프트웨어"
+                label="툴 제목"
+              />
+            </h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다.
+              <SiteText
+                tkey="aboutPage.tools.desc"
+                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 생성형 AI로 시안·영상 에셋을 먼저 만들고, 최종 편집은 직접 합니다."
+                label="툴 설명"
+                multiline
+              />
             </p>
           </div>
 
@@ -211,12 +443,29 @@ export const AboutPage: React.FC = () => {
             {toolMatrix.map((tool, idx) => (
               <div key={idx} className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-white">{tool.name}</h4>
+                  <h4 className="text-sm font-bold text-white">
+                    <SiteText
+                      tkey={`about.tool.${idx}.name`}
+                      fallback={tool.name}
+                      label={`툴 ${idx + 1} 이름`}
+                    />
+                  </h4>
                   <span className="text-[11px] font-mono font-semibold text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-900/50">
-                    {tool.level}
+                    <SiteText
+                      tkey={`about.tool.${idx}.level`}
+                      fallback={tool.level}
+                      label={`툴 ${idx + 1} 분류`}
+                    />
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">{tool.desc}</p>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  <SiteText
+                    tkey={`about.tool.${idx}.desc`}
+                    fallback={tool.desc}
+                    label={`툴 ${idx + 1} 설명`}
+                    multiline
+                  />
+                </p>
               </div>
             ))}
           </div>
@@ -225,25 +474,44 @@ export const AboutPage: React.FC = () => {
         {/* Bottom CTA Banner */}
         <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-blue-950/60 via-zinc-900 to-zinc-950 border border-blue-900/50 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <h3 className="text-2xl font-bold text-white">작업물과 경력을 함께 보실 수 있습니다</h3>
+            <h3 className="text-2xl font-bold text-white">
+              <SiteText
+                tkey="aboutPage.cta.title"
+                fallback="작업물과 경력을 함께 보실 수 있습니다"
+                label="ABOUT 하단 CTA 제목"
+              />
+            </h3>
             <p className="text-xs sm:text-sm text-zinc-400">
-              채용·면접 관련 연락은 CONTACT에 있는 이메일이나 전화로 주시면 확인 후 회신드립니다.
+              <SiteText
+                tkey="aboutPage.cta.desc"
+                fallback="채용·면접 관련 연락은 CONTACT에 있는 이메일이나 전화로 주시면 확인 후 회신드립니다."
+                label="ABOUT 하단 CTA 설명"
+                multiline
+              />
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => navigateTo('works')}
+            <a
+              href="#works"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('works');
+              }}
               className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
             >
-              <span>포트폴리오 보기</span>
+              <SiteText tkey="aboutPage.cta.primary" fallback="포트폴리오 보기" label="ABOUT CTA 버튼" />
               <ArrowUpRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => navigateTo('contact')}
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('contact');
+              }}
               className="px-5 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>연락처 보기</span>
-            </button>
+              <SiteText tkey="aboutPage.cta.secondary" fallback="연락처 보기" label="ABOUT 보조 버튼" />
+            </a>
           </div>
         </div>
       </div>

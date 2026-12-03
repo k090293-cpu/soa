@@ -3,6 +3,7 @@ import { useStudio } from '../context/StudioContext';
 import { Check, Copy } from 'lucide-react';
 import { CONTACT_COPY } from '../data/interviewContent';
 import { EditableText } from './editable/EditableText';
+import { SiteText } from './editable/SiteText';
 
 /**
  * CONTACT 섹션 — 채용·면접 연락처. 에디토리얼 헤어라인 리스트.
@@ -34,8 +35,12 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
           {/* Heading */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">06</span>
-              <span className="ed-eyebrow">CONTACT</span>
+              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+                <SiteText tkey="contact.number" fallback="07" label="CONTACT 섹션 번호" />
+              </span>
+              <span className="ed-eyebrow">
+                <SiteText tkey="contact.kicker" fallback="CONTACT" label="CONTACT 킥커" />
+              </span>
             </div>
 
             <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(52px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em]">
@@ -70,7 +75,9 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
             <div className="border-t-2 border-[var(--ed-ink)]">
               {/* Email */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">EMAIL</span>
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                  <SiteText tkey="contact.label.email" fallback="EMAIL" label="이메일 라벨" />
+                </span>
                 <a
                   href={`mailto:${config.email}`}
                   className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
@@ -89,23 +96,43 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
 
               {/* Phone */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">PHONE</span>
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                  <SiteText tkey="contact.label.phone" fallback="PHONE" label="전화 라벨" />
+                </span>
                 <a
                   href={`tel:${config.phone.replace(/[^0-9+]/g, '')}`}
                   className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
                 >
                   {config.phone}
                 </a>
-                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">평일 09:00 — 18:00</span>
+                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">
+                  <SiteText
+                    tkey="contact.phoneHours"
+                    fallback="평일 09:00 — 18:00"
+                    label="전화 가능 시간"
+                  />
+                </span>
               </div>
 
               {/* Location */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">BASE</span>
-                <span className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate">
-                  {CONTACT_COPY.locationValue}
+                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                  <SiteText tkey="contact.label.base" fallback="BASE" label="거주지 라벨" />
                 </span>
-                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">{CONTACT_COPY.locationLabel} · 제주 기반</span>
+                <span className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate">
+                  <SiteText
+                    tkey="contact.locationValue"
+                    fallback={CONTACT_COPY.locationValue}
+                    label="거주지 값"
+                  />
+                </span>
+                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">
+                  <SiteText
+                    tkey="contact.locationNote"
+                    fallback={`${CONTACT_COPY.locationLabel} · 제주 기반`}
+                    label="거주지 설명"
+                  />
+                </span>
               </div>
             </div>
 
@@ -114,7 +141,11 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] shrink-0" />
                 <span className="ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-accent)]">
-                  {CONTACT_COPY.pledgeTitle}
+                  <SiteText
+                    tkey="contact.pledgeTitle"
+                    fallback={CONTACT_COPY.pledgeTitle}
+                    label="회신 안내 제목"
+                  />
                 </span>
               </div>
               <p className="mt-2 text-[11px] leading-[1.8] text-[var(--ed-muted)] whitespace-pre-line">

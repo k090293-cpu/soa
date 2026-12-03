@@ -153,9 +153,13 @@ export const Hero: React.FC = () => {
                 : HERO.capabilities
               ).map((cap, i, arr) => (
                 <React.Fragment key={`cap-${i}`}>
-                  <SiteText
-                    tkey={`hero.capability.${i}`}
-                    fallback={cap}
+                  <EditableText
+                    value={cap}
+                    onSave={(v) => {
+                      const next = [...arr];
+                      next[i] = v;
+                      updateHomeContent({ capabilities: next });
+                    }}
                     label={`역량 칩 ${i + 1}`}
                     className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-ink)] border-b border-[var(--ed-hair)] pb-0.5"
                   />
@@ -170,25 +174,33 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)} compact className="block">
             <div className="flex flex-col items-start gap-2.5">
-              <button
-                onClick={guardNav(() => navigateTo('works'))}
+              <a
+                href="#works"
+                onClick={(e) => {
+                  e.preventDefault();
+                  guardNav(() => navigateTo('works'))();
+                }}
                 className="group inline-flex w-full items-center justify-between gap-3 bg-[var(--ed-ink)] px-4 py-3 text-[var(--ed-paper)] transition-colors hover:bg-[var(--ed-accent)] cursor-pointer"
               >
                 <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
                   <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
+              </a>
 
-              <button
-                onClick={guardNav(() => navigateTo('contact'))}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  guardNav(() => navigateTo('contact'))();
+                }}
                 className="group inline-flex w-full items-center justify-between gap-3 border border-[var(--ed-hair)] px-4 py-3 text-[var(--ed-ink)] transition-colors hover:border-[var(--ed-ink)] cursor-pointer"
               >
                 <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
                   <SiteText tkey="hero.cta.secondary" fallback="연락하기" label="보조 CTA 문구" />
                 </span>
                 <ArrowDown className="w-3.5 h-3.5 shrink-0 text-[var(--ed-muted)]" />
-              </button>
+              </a>
             </div>
           </HomeBlockShell>
         );
@@ -270,13 +282,17 @@ export const Hero: React.FC = () => {
           </p>
 
           {featuredProject && (
-            <button
-              onClick={guardNav(() => setActiveProjectDetail(featuredProject))}
+            <a
+              href={`#works/${featuredProject.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                guardNav(() => setActiveProjectDetail(featuredProject))();
+              }}
               className="mt-3 w-full flex items-center justify-between gap-2 border-t border-[var(--ed-hair)] pt-3 ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-accent)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
             >
               <SiteText tkey="hero.media.cta" fallback={HERO.mediaCta} label="카드 버튼 문구" />
               <ArrowRight className="w-3 h-3" />
-            </button>
+            </a>
           )}
         </figcaption>
       </figure>
@@ -318,7 +334,7 @@ export const Hero: React.FC = () => {
             aria-hidden
             className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(26px,7.4vw,108px)] leading-none"
           >
-            Kim Soa
+            <SiteText tkey="hero.script" fallback="Kim Soa" label="레드 이텔릭 이름" />
           </span>
         </div>
 
@@ -349,22 +365,45 @@ export const Hero: React.FC = () => {
                   idx % 2 === 1 ? 'border-l' : ''
                 } ${idx >= 2 ? 'border-t md:border-t-0' : ''} ${idx > 0 ? 'md:border-l' : ''}`}
               >
-                <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">{fact.label}</div>
-                <div className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--ed-ink)]">{fact.value}</div>
-                <div className="mt-0.5 ed-mono text-[9px] tracking-[0.08em] text-[var(--ed-muted)] truncate">{fact.sub}</div>
+                <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">
+                  <SiteText
+                    tkey={`hero.fact.${idx}.label`}
+                    fallback={fact.label}
+                    label={`메타 ${idx + 1} 라벨`}
+                  />
+                </div>
+                <div className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--ed-ink)]">
+                  <SiteText
+                    tkey={`hero.fact.${idx}.value`}
+                    fallback={fact.value}
+                    label={`메타 ${idx + 1} 값`}
+                    multiline
+                  />
+                </div>
+                <div className="mt-0.5 ed-mono text-[9px] tracking-[0.08em] text-[var(--ed-muted)] truncate">
+                  <SiteText
+                    tkey={`hero.fact.${idx}.sub`}
+                    fallback={fact.sub}
+                    label={`메타 ${idx + 1} 영문`}
+                  />
+                </div>
               </div>
             ))}
             <div className="col-span-2 md:col-span-4 lg:col-span-1 border-t md:border-t-0 border-[var(--ed-hair)] md:border-l px-3 sm:px-5 py-4">
               {hasActions ? (
                 renderHeroBlock('heroActions')
               ) : (
-                <button
-                  onClick={guardNav(() => navigateTo('works'))}
+                <a
+                  href="#works"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    guardNav(() => navigateTo('works'))();
+                  }}
                   className="w-full flex items-center justify-between bg-[var(--ed-ink)] text-[var(--ed-paper)] px-4 py-3 ed-mono text-[10px] tracking-[0.16em]"
                 >
-                  {HERO.ctaPrimary}
+                  <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               )}
             </div>
           </div>

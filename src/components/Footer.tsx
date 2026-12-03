@@ -28,6 +28,7 @@ export const Footer: React.FC = () => {
     '· 이벤트 배너 · 팝업',
     '· 시즌 프로모션 키비주얼',
     '· 쇼츠 · 릴스 숏폼 영상 편집',
+    '· 생성형 AI 이미지 · 영상 시안 제작',
   ];
 
   return (
@@ -42,7 +43,11 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">
-              VISUAL &amp; VIDEO DESIGNER — JEJU, KR
+              <SiteText
+                tkey="footer.role"
+                fallback="VISUAL & VIDEO DESIGNER — JEJU, KR"
+                label="푸터 역할 라벨"
+              />
             </div>
 
             <p className="text-[11px] leading-[1.9] text-[var(--ed-muted)] max-w-sm">
@@ -76,12 +81,16 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2">
               {NAV_ITEMS.map((item) => (
                 <li key={item.page}>
-                  <button
-                    onClick={guardNav(() => navigateTo(item.page))}
+                  <a
+                    href={`#${item.page}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      guardNav(() => navigateTo(item.page))();
+                    }}
                     className="text-[11px] text-[var(--ed-soft)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
                   >
                     <SiteText tkey={`footer.nav.${item.page}`} fallback={item.fallback} label={`푸터 ${item.page}`} />
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -114,8 +123,16 @@ export const Footer: React.FC = () => {
 
           <div className="flex items-center gap-5">
             {/* Admin entry trigger */}
-            <button
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => setIsAdminModalOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsAdminModalOpen(true);
+                }
+              }}
               className="flex items-center gap-1.5 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
               {isAdminLoggedIn ? <ShieldCheck className="w-3 h-3 text-[var(--ed-accent)]" /> : <Lock className="w-3 h-3" />}
@@ -126,15 +143,23 @@ export const Footer: React.FC = () => {
                   <SiteText tkey="footer.adminLoggedOut" fallback="포트폴리오 관리자" label="관리자 버튼" />
                 )}
               </span>
-            </button>
+            </div>
 
-            <button
+            <div
+              role="button"
+              tabIndex={0}
               onClick={handleScrollTop}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleScrollTop();
+                }
+              }}
               className="flex items-center gap-1 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
               <SiteText tkey="footer.toTop" fallback="맨 위로" label="맨위로 버튼" />
               <ArrowUp className="w-3 h-3" />
-            </button>
+            </div>
           </div>
         </div>
       </div>

@@ -2,18 +2,23 @@ import React from 'react';
 import { useStudio } from '../context/StudioContext';
 import { ArrowRight } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
+import { SiteImage } from './editable/SiteImage';
+import { EditableText } from './editable/EditableText';
 import { ABOUT_COPY } from '../data/interviewContent';
 import { CAREER_PRIMARY, CAREER_EARLIER, EDUCATION, TOOLS } from '../data/profileFacts';
 
 /**
  * 홈 화면의 ABOUT 요약 — 에디토리얼 2단 헤어라인 그리드.
  *
- *  · 인용구 + 경력 / 학력 / 사용 툴 배지
- *  · 프로필 사진이 없으므로 가짜 인물 사진 대신 타이포그래피 모노그램 카드를 씁니다.
- *  · 문구는 기존처럼 관리자 인라인 편집 대상입니다.
+ *  · 인용구 + 경력 / 학력 / 사용 툴 배지 + AI 제작 방식
+ *  · 프로필 사진은 SiteImage 로 연결해 편집 모드에서 교체할 수 있습니다.
+ *  · 문구는 모두 관리자 인라인 편집 대상입니다.
+ *    · 데이터 필드가 있는 값(제목·소개문)은 그 필드를 직접 고칩니다.
+ *    · 코드 기본값만 있는 값(경력 행·학력·툴·라벨)은 SiteText 로 저장합니다.
+ *  · ABOUT 페이지와 같은 저장 키를 쓰기 때문에 한 번 고치면 두 화면에 함께 반영됩니다.
  */
 export const About: React.FC = () => {
-  const { menuContent, navigateTo, isHomeInlineEditMode } = useStudio();
+  const { menuContent, navigateTo, isHomeInlineEditMode, updateAboutContent } = useStudio();
   const aboutData = menuContent.about;
 
   return (
@@ -23,7 +28,9 @@ export const About: React.FC = () => {
           {/* 왼쪽 — 섹션 라벨 · 이름 · 모노그램 카드 */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">02</span>
+              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+                <SiteText tkey="about.number" fallback="02" label="ABOUT 섹션 번호" />
+              </span>
               <span className="ed-eyebrow">
                 <SiteText tkey="about.kicker" fallback="ABOUT ME" label="ABOUT 킥커" />
               </span>
@@ -33,18 +40,18 @@ export const About: React.FC = () => {
               className="mt-4 font-display text-3xl sm:text-4xl font-bold leading-[1.25] tracking-[-0.035em] text-[var(--ed-ink)] whitespace-pre-line"
               style={{ textWrap: 'balance' }}
             >
-              <SiteText
-                tkey="about.headerTitle"
-                fallback={aboutData.headerTitle || ABOUT_COPY.headerTitle}
+              <EditableText
+                value={aboutData.headerTitle || ABOUT_COPY.headerTitle}
+                onSave={(v) => updateAboutContent({ headerTitle: v })}
                 label="ABOUT 제목"
                 multiline
               />
             </h2>
 
             <p className="mt-2 text-[13px] leading-relaxed text-[var(--ed-muted)] whitespace-pre-line">
-              <SiteText
-                tkey="about.headerSubtitle"
-                fallback={aboutData.headerSubtitle || ABOUT_COPY.headerSubtitle}
+              <EditableText
+                value={aboutData.headerSubtitle || ABOUT_COPY.headerSubtitle}
+                onSave={(v) => updateAboutContent({ headerSubtitle: v })}
                 label="ABOUT 부제목"
                 multiline
               />
@@ -53,26 +60,33 @@ export const About: React.FC = () => {
             {/* 프로필 사진 — object-top 으로 얼굴·어깨가 잘리지 않게 */}
             <figure className="mt-7 border border-[var(--ed-hair)] bg-[var(--ed-panel)] max-w-[320px]">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--ed-paper-2)]">
-                <img
-                  src="/profile-soa.jpg"
+                <SiteImage
+                  ikey="about.photo"
+                  fallback="/profile-soa.jpg"
+                  label="프로필 사진 교체"
                   alt="디자이너 김소아 프로필 사진"
                   className="w-full h-full object-cover object-top"
-                  referrerPolicy="no-referrer"
                 />
                 <span className="absolute top-3 left-3 bg-[var(--ed-paper)] px-2 py-1 ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-ink)]">
-                  KIM SOA
+                  <SiteText tkey="about.photo.badge" fallback="KIM SOA" label="사진 배지" />
                 </span>
               </div>
               <figcaption className="border-t border-[var(--ed-hair)] px-4 py-3 flex items-end justify-between gap-2 ed-mono text-[9px] leading-[1.6] tracking-[0.12em] text-[var(--ed-muted)]">
                 <span>
-                  VISUAL &amp; VIDEO
-                  <br />
-                  DESIGNER
+                  <SiteText
+                    tkey="about.photo.captionLeft"
+                    fallback={'VISUAL & VIDEO\nDESIGNER'}
+                    label="사진 캡션 왼쪽"
+                    multiline
+                  />
                 </span>
                 <span className="text-right">
-                  JEJU, KR
-                  <br />
-                  2018 — 2026
+                  <SiteText
+                    tkey="about.photo.captionRight"
+                    fallback={'JEJU, KR\n2018 — 2026'}
+                    label="사진 캡션 오른쪽"
+                    multiline
+                  />
                 </span>
               </figcaption>
             </figure>
@@ -85,14 +99,21 @@ export const About: React.FC = () => {
               <blockquote className="-mt-3 font-display text-lg sm:text-[1.45rem] leading-[1.65] tracking-[-0.02em] text-[var(--ed-ink)] whitespace-pre-line">
                 <SiteText
                   tkey="about.quote"
-                  fallback="제품의 가치를 시각적으로 설계하는 디자이너 김소아입니다."
+                  fallback="제품의 가치를 시각적으로 설계하고, 생성형 AI로 그 과정을 더 빠르게 만드는 디자이너 김소아입니다."
                   label="ABOUT 인용구"
                   multiline
                 />
               </blockquote>
-              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-soft)] max-w-2xl">
-                {aboutData.introNarrative ||
-                  '가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 5개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.'}
+              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-soft)] max-w-2xl whitespace-pre-line">
+                <EditableText
+                  value={
+                    aboutData.introNarrative ||
+                    '가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 5개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.'
+                  }
+                  onSave={(v) => updateAboutContent({ introNarrative: v })}
+                  label="ABOUT 소개문"
+                  multiline
+                />
               </p>
             </div>
 
@@ -100,29 +121,83 @@ export const About: React.FC = () => {
               {/* 경력 */}
               <div className="py-6 md:pr-8 md:border-r border-[var(--ed-hair)] border-b md:border-b-0">
                 <div className="flex items-center justify-between">
-                  <span className="ed-eyebrow">CAREER</span>
-                  <span className="ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-muted)]">총 6년 5개월</span>
+                  <span className="ed-eyebrow">
+                    <SiteText tkey="about.label.career" fallback="CAREER" label="경력 라벨" />
+                  </span>
+                  <span className="ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-muted)]">
+                    <SiteText
+                      tkey="about.career.total"
+                      fallback="총 6년 5개월"
+                      label="총 경력"
+                    />
+                  </span>
                 </div>
 
                 <ul className="mt-4 space-y-4">
-                  {CAREER_PRIMARY.map((job) => (
-                    <li key={job.company} className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
-                      <span className="text-[13px] font-semibold text-[var(--ed-ink)]">{job.company}</span>
-                      <span className="ed-mono text-[9px] text-[var(--ed-muted)] text-right pt-0.5">{job.duration}</span>
-                      <span className="text-[11px] text-[var(--ed-soft)]">{job.role}</span>
-                      <span className="ed-mono text-[9px] text-[var(--ed-muted)] text-right">{job.period}</span>
+                  {CAREER_PRIMARY.map((job, jobIdx) => (
+                    <li
+                      key={job.company}
+                      className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1"
+                    >
+                      <span className="text-[13px] font-semibold text-[var(--ed-ink)]">
+                        <SiteText
+                          tkey={`about.career.${jobIdx}.company`}
+                          fallback={job.company}
+                          label={`경력 ${jobIdx + 1} 회사`}
+                        />
+                      </span>
+                      <span className="ed-mono text-[9px] text-[var(--ed-muted)] text-right pt-0.5">
+                        <SiteText
+                          tkey={`about.career.${jobIdx}.duration`}
+                          fallback={job.duration}
+                          label={`경력 ${jobIdx + 1} 기간`}
+                        />
+                      </span>
+                      <span className="text-[11px] text-[var(--ed-soft)]">
+                        <SiteText
+                          tkey={`about.career.${jobIdx}.role`}
+                          fallback={job.role}
+                          label={`경력 ${jobIdx + 1} 역할`}
+                        />
+                      </span>
+                      <span className="ed-mono text-[9px] text-[var(--ed-muted)] text-right">
+                        <SiteText
+                          tkey={`about.career.${jobIdx}.period`}
+                          fallback={job.period}
+                          label={`경력 ${jobIdx + 1} 재직기간`}
+                        />
+                      </span>
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-4 pt-3 border-t border-[var(--ed-hair)]">
-                  <div className="ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-muted)]">EARLIER</div>
+                  <div className="ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-muted)]">
+                    <SiteText tkey="about.label.earlier" fallback="EARLIER" label="이전 경력 라벨" />
+                  </div>
                   <ul className="mt-2 space-y-1">
-                    {CAREER_EARLIER.map((job) => (
-                      <li key={job.company} className="flex items-baseline justify-between gap-3 text-[11px] text-[var(--ed-soft)]">
-                        <span>{job.company}</span>
-                        <span className="ed-mono text-[9px] text-[var(--ed-muted)]">
-                          {job.period} · {job.duration}
+                    {CAREER_EARLIER.map((job, jobIdx) => (
+                      <li
+                        key={job.company}
+                        className="flex items-baseline justify-between gap-3 text-[11px] text-[var(--ed-soft)]"
+                      >
+                        <SiteText
+                          tkey={`about.earlier.${jobIdx}.company`}
+                          fallback={job.company}
+                          label={`이전 경력 ${jobIdx + 1} 회사`}
+                        />
+                        <span className="ed-mono text-[9px] text-[var(--ed-muted)] whitespace-nowrap">
+                          <SiteText
+                            tkey={`about.earlier.${jobIdx}.period`}
+                            fallback={job.period}
+                            label={`이전 경력 ${jobIdx + 1} 기간`}
+                          />{' '}
+                          ·{' '}
+                          <SiteText
+                            tkey={`about.earlier.${jobIdx}.duration`}
+                            fallback={job.duration}
+                            label={`이전 경력 ${jobIdx + 1} 개월`}
+                          />
                         </span>
                       </li>
                     ))}
@@ -132,21 +207,43 @@ export const About: React.FC = () => {
 
               {/* 학력 + 툴 */}
               <div className="py-6 md:pl-8">
-                <span className="ed-eyebrow">EDUCATION</span>
+                <span className="ed-eyebrow">
+                  <SiteText tkey="about.label.education" fallback="EDUCATION" label="학력 라벨" />
+                </span>
                 <ul className="mt-4 space-y-3">
-                  {EDUCATION.map((edu) => (
+                  {EDUCATION.map((edu, eduIdx) => (
                     <li key={edu.school}>
                       <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-[13px] font-semibold text-[var(--ed-ink)]">{edu.school}</span>
-                        <span className="ed-mono text-[9px] text-[var(--ed-muted)] shrink-0">{edu.period}</span>
+                        <span className="text-[13px] font-semibold text-[var(--ed-ink)]">
+                          <SiteText
+                            tkey={`about.edu.${eduIdx}.school`}
+                            fallback={edu.school}
+                            label={`학력 ${eduIdx + 1} 학교`}
+                          />
+                        </span>
+                        <span className="ed-mono text-[9px] text-[var(--ed-muted)] shrink-0">
+                          <SiteText
+                            tkey={`about.edu.${eduIdx}.period`}
+                            fallback={edu.period}
+                            label={`학력 ${eduIdx + 1} 기간`}
+                          />
+                        </span>
                       </div>
-                      <div className="text-[11px] text-[var(--ed-soft)]">{edu.major}</div>
+                      <div className="text-[11px] text-[var(--ed-soft)]">
+                        <SiteText
+                          tkey={`about.edu.${eduIdx}.major`}
+                          fallback={edu.major}
+                          label={`학력 ${eduIdx + 1} 전공`}
+                        />
+                      </div>
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-6 pt-4 border-t border-[var(--ed-hair)]">
-                  <span className="ed-eyebrow">TOOLS</span>
+                  <span className="ed-eyebrow">
+                    <SiteText tkey="about.label.tools" fallback="TOOLS" label="툴 라벨" />
+                  </span>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {TOOLS.map((tool, idx) => (
                       <span
@@ -167,17 +264,45 @@ export const About: React.FC = () => {
               </div>
             </div>
 
+            {/* AI 제작 방식 — 툴 나열이 아니라 일하는 방식으로 보여 줍니다 */}
+            <div className="mt-5 border border-[var(--ed-hair)] bg-[var(--ed-panel)] p-4 md:p-5">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] shrink-0" />
+                <span className="ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-accent)]">
+                  <SiteText
+                    tkey="about.ai.title"
+                    fallback="AI PRODUCTION"
+                    label="ABOUT AI 라벨"
+                  />
+                </span>
+              </div>
+              <p className="mt-2 text-[11px] leading-[1.9] text-[var(--ed-soft)]">
+                <SiteText
+                  tkey="about.ai.desc"
+                  fallback="생성형 AI(영상·이미지·카피)를 기획 단계부터 붙여 시안 후보를 빠르게 만들고, 채택한 안은 직접 리터치·편집해 상세페이지·배너·숏폼 최종 파일까지 마무리합니다."
+                  label="ABOUT AI 설명"
+                  multiline
+                />
+              </p>
+            </div>
+
             <div className="mt-4 flex justify-end">
-              <button
-                onClick={() => {
+              <a
+                href="#about"
+                onClick={(e) => {
+                  e.preventDefault();
                   if (isHomeInlineEditMode) return;
                   navigateTo('about');
                 }}
                 className="group inline-flex items-center gap-2 ed-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
               >
-                <span>경력 · 학력 자세히 보기</span>
+                <SiteText
+                  tkey="about.cta"
+                  fallback="경력 · 학력 자세히 보기"
+                  label="ABOUT 상세 버튼"
+                />
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
             </div>
           </div>
         </div>

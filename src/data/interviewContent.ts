@@ -11,6 +11,14 @@ import { SiteMenuContent, AboutStrengthItem } from '../types';
  *   · 이후 관리자가 고친 내용은 그대로 존중합니다.
  */
 
+/**
+ * 문구 마이그레이션 버전.
+ *  · 저장본의 migrationVersion 이 이 값과 같거나 크면 아래 자동 치환을 아예 건너뜁니다.
+ *  · 즉, 관리자가 화면에서 고쳐 저장한 문구는 다시 기본값으로 덮어쓰지 않습니다.
+ *  · 기본 문구 자체를 바꿔서 모든 방문자에게 새로 보여야 할 때만 이 숫자를 올립니다.
+ */
+export const CONTENT_MIGRATION_VERSION = 2;
+
 /** 외주·견적 사이트에서 쓰던 표현인지 판별 (이런 값은 면접용 문구로 교체합니다) */
 export const isLegacyAgencyText = (value?: string): boolean =>
   !!value && /견적|외주|세금계산서|착수금|계약서|의뢰|프로젝트 문의|문의 접수/.test(value);
@@ -24,7 +32,12 @@ export const HERO = {
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
     '가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 5개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
-  capabilities: ['01. DETAIL PAGE', '02. EVENT BANNER', '03. SHORT-FORM VIDEO'],
+  capabilities: [
+    '01. DETAIL PAGE',
+    '02. EVENT BANNER',
+    '03. SHORT-FORM VIDEO',
+    '04. AI VIDEO & VISUAL',
+  ],
   trust: ['상세페이지·배너 실무 6년 5개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
   ctaPrimary: '포트폴리오 보기',
   ctaSecondary: '경력·소개 보기',
@@ -79,7 +92,58 @@ export const EXPERTISE: ExpertiseItem[] = [
       '제품·매장 홍보 영상',
     ],
   },
+  {
+    number: '04',
+    englishTitle: 'AI VIDEO & VISUAL PRODUCTION',
+    title: 'AI 영상 · 비주얼 제작',
+    tagline:
+      '생성형 AI를 실무 제작 파이프라인에 직접 붙여, 기획부터 시안·영상 제작·최종 편집까지 한 흐름으로 마무리합니다.',
+    points: [
+      '숏폼·모션·비주얼 에셋을 AI로 빠르게 확보',
+      '커머스 상세페이지·광고 크리에이티브 적용',
+      '최종 편집·색보정·규격 정리는 직접 마무리',
+    ],
+  },
 ];
+
+/**
+ * AI 제작 방식 블록 — 메인 화면의 전용 AI WORKFLOW 섹션.
+ *  · 외주·견적·가짜 수치 없이 "어떻게 일하는지"만 보여 줍니다.
+ */
+export const AI_PRODUCTION = {
+  number: '05',
+  eyebrow: 'AI PRODUCTION',
+  label: 'AI VIDEO & VISUAL PRODUCTION',
+  title: '생성형 AI를 실무 제작 흐름에 붙입니다',
+  desc: '툴 사용법을 나열하는 대신, 기획 → 시안 → 제작 → 편집 순서 안에 생성형 AI(영상·이미지·카피)를 넣어 같은 기간에 더 많은 후보를 만들고, 최종 품질은 직접 손으로 마무리합니다.',
+  steps: [
+    {
+      no: '01',
+      en: 'PROMPT PLANNING',
+      title: 'AI 브리프 설계',
+      desc: '상품의 소구점과 브랜드 톤을 프롬프트·레퍼런스로 먼저 정리해, 결과물이 엉뚱한 방향으로 흔들리지 않게 잡습니다.',
+    },
+    {
+      no: '02',
+      en: 'VISUAL CANDIDATES',
+      title: '시안 후보 생성',
+      desc: '이미지·카피 후보를 빠르게 뽑아 방향을 좁히고, 채택한 안만 정교하게 다듬어 시안으로 완성합니다.',
+    },
+    {
+      no: '03',
+      en: 'VIDEO ASSETS',
+      title: '영상 에셋 제작',
+      desc: '숏폼용 컷과 모션 소스를 생성형 AI로 확보하고, 브랜드 톤에 맞게 컷·자막·사운드를 다시 엮습니다.',
+    },
+    {
+      no: '04',
+      en: 'FINAL CRAFT',
+      title: '최종 편집 · 검수',
+      desc: '색보정과 디테일은 직접 마무리하고, 상세페이지·배너·숏폼 규격에 맞춰 최종 파일을 정리합니다.',
+    },
+  ],
+  note: '생성형 AI 기반 숏폼·모션·비주얼 에셋 제작 · 커머스 상세페이지·광고 크리에이티브 실무 적용',
+};
 
 /** 업무 프로세스 (기획 → 디자인 → 제작 → 피드백) */
 export interface ProcessPhase {
@@ -105,16 +169,26 @@ export const WORK_PROCESS: ProcessPhase[] = [
     englishTitle: 'DESIGN',
     title: '디자인 시안',
     duration: '1차 시안',
-    desc: '브랜드의 톤에 맞춰 레이아웃과 카피 초안을 잡고 먼저 공유드립니다.',
-    details: ['레이아웃·카피 초안 작성', '컬러·타이포 기준 정리', '1차 시안 공유와 방향 확인'],
+    desc: '브랜드의 톤에 맞춰 레이아웃과 카피 초안을 잡고 먼저 공유드립니다. AI로 무드·카피 후보를 빠르게 비교해 방향을 좁힙니다.',
+    details: [
+      '레이아웃·카피 초안 작성',
+      '컬러·타이포 기준 정리',
+      '1차 시안 공유와 방향 확인',
+      'AI로 무드·카피 후보 비교',
+    ],
   },
   {
     step: '03',
     englishTitle: 'PRODUCTION',
     title: '제작 · 편집',
     duration: '본 작업',
-    desc: '확정된 방향으로 상세페이지, 배너 세트, 영상을 끝까지 만듭니다.',
-    details: ['세로형 상세페이지 이미지 제작', '채널 규격별 배너·팝업 세트', '영상 컷편집·자막·사운드'],
+    desc: '확정된 방향으로 상세페이지, 배너 세트, 영상을 끝까지 만듭니다. AI로 만든 에셋은 직접 리터치해 최종 품질을 맞춥니다.',
+    details: [
+      '세로형 상세페이지 이미지 제작',
+      '채널 규격별 배너·팝업 세트',
+      '영상 컷편집·자막·사운드',
+      'AI 생성 에셋 리터치·합성',
+    ],
   },
   {
     step: '04',
@@ -199,6 +273,12 @@ const LEGACY_STRENGTH_TITLES = [
  *  · KPI(작업물 개수)는 메인 화면에서 쓰지 않으므로 항상 비웁니다.
  */
 export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuContent => {
+  /*
+   * 이미 한 번 정리된 저장본이면 아무것도 건드리지 않습니다.
+   * 관리자가 화면에서 고친 문구(빈 값으로 지운 문구 포함)를 기본값으로 되돌리지 않기 위한 장치입니다.
+   */
+  if ((content.migrationVersion ?? 0) >= CONTENT_MIGRATION_VERSION) return content;
+
   const home = content.home || ({} as SiteMenuContent['home']);
   const about = content.about || ({} as SiteMenuContent['about']);
   const contact = content.contact || ({} as SiteMenuContent['contact']);
@@ -278,5 +358,6 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
     home: nextHome,
     about: nextAbout,
     contact: nextContact,
+    migrationVersion: CONTENT_MIGRATION_VERSION,
   };
 };

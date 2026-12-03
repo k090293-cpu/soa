@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { ArrowUpRight, Lock, Menu, X, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { SiteText } from './editable/SiteText';
+import { EditableText } from './editable/EditableText';
 
 export const Header: React.FC = () => {
   const {
@@ -12,6 +14,7 @@ export const Header: React.FC = () => {
     menuContent,
     theme,
     toggleTheme,
+    updateNavMenu,
   } = useStudio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,33 +68,49 @@ export const Header: React.FC = () => {
       >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           {/* Zone 1: Brand Wordmark */}
-          <button
-            onClick={() => handleNavClick('home')}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('home');
+            }}
             className="text-left font-display font-extrabold text-[15px] sm:text-base md:text-lg tracking-[-0.04em] text-[var(--ed-ink)] hover:text-[var(--ed-accent)] transition-colors whitespace-nowrap min-w-0 truncate flex items-center gap-1 cursor-pointer"
           >
-            <span className="truncate">PORTFOLIO_SO.A</span>
+            <span className="truncate">
+              <SiteText tkey="header.brand" fallback="PORTFOLIO_SO.A" label="상단 브랜드명" />
+            </span>
             <span className="text-[var(--ed-accent)] font-black shrink-0">.</span>
-          </button>
+          </a>
 
           {/* Zone 2: Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7 text-[10px] font-semibold">
             {navItems.map((item) => {
               const isActive = currentPage === item.page;
               return (
-                <button
+                <a
                   key={item.page}
-                  onClick={() => handleNavClick(item.page)}
+                  href={`#${item.page}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.page);
+                  }}
                   className={`transition-colors cursor-pointer whitespace-nowrap shrink-0 relative py-1 group ed-mono tracking-[0.16em] ${
                     isActive ? 'text-[var(--ed-ink)]' : 'text-[var(--ed-muted)] hover:text-[var(--ed-ink)]'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span>
+                    <EditableText
+                      value={item.label}
+                      onSave={(v) => updateNavMenu(item.id, { label: v })}
+                      label={`메뉴 ${item.label}`}
+                    />
+                  </span>
                   <span
                     className={`absolute -bottom-0.5 left-0 h-px bg-[var(--ed-accent)] transition-all duration-200 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -115,9 +134,17 @@ export const Header: React.FC = () => {
               </span>
             </button>
 
-            {/* Admin entry trigger */}
-            <button
+            {/* Admin entry trigger — 편집 모드에서 라벨을 고칠 수 있도록 div 로 둡니다 */}
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => setIsAdminModalOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsAdminModalOpen(true);
+                }
+              }}
               title={isAdminLoggedIn ? '관리자 대시보드 열기' : '관리자 로그인'}
               className={`hidden sm:flex h-8 px-2 items-center gap-1.5 border text-xs transition-colors cursor-pointer ${
                 isAdminLoggedIn
@@ -127,18 +154,24 @@ export const Header: React.FC = () => {
             >
               {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
               <span className="hidden lg:inline ed-mono text-[9px] tracking-[0.1em]">
-                {isAdminLoggedIn ? 'ADMIN' : 'ADMIN'}
+                <SiteText tkey="header.admin" fallback="ADMIN" label="관리자 라벨" />
               </span>
-            </button>
+            </div>
 
-            {/* Primary Action Button */}
-            <button
-              onClick={() => handleNavClick('contact')}
+            {/* Primary Action — 연락처로 이동 */}
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('contact');
+              }}
               className="group h-8 px-3 sm:px-4 text-[var(--ed-paper)] bg-[var(--ed-ink)] hover:bg-[var(--ed-accent)] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="ed-mono text-[9px] sm:text-[10px] tracking-[0.12em] uppercase">연락하기</span>
+              <span className="ed-mono text-[9px] sm:text-[10px] tracking-[0.12em] uppercase">
+                <SiteText tkey="header.contact" fallback="연락하기" label="헤더 연락 버튼" />
+              </span>
               <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
+            </a>
 
             {/* Mobile Hamburger Toggle */}
             <button
@@ -167,16 +200,27 @@ export const Header: React.FC = () => {
               </button>
             ))}
             <div className="pt-3 flex items-center justify-between gap-3">
-              <button
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setIsAdminModalOpen(true);
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    setIsAdminModalOpen(true);
+                  }
+                }}
                 className="text-[10px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
               >
                 <Lock className="w-3 h-3" />
-                <span>관리자 로그인</span>
-              </button>
+                <span>
+                  <SiteText tkey="header.adminLogin" fallback="관리자 로그인" label="관리자 로그인 라벨" />
+                </span>
+              </div>
               <button
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'}

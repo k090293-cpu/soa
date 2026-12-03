@@ -8,6 +8,10 @@ import { SiteText } from './editable/SiteText';
  *
  * 레퍼런스처럼 왼쪽에 큰 Index 타이틀과 아스테리스크, 오른쪽에 1px 헤어라인으로 나뉜 행.
  * 각 행을 누르면 #works 페이지가 해당 카테고리로 필터된 채 열립니다.
+ *
+ * 숫자(01/02/03) · 행 제목 · 영문 · 설명 · "VIEW WORKS" 까지 모두 SiteText 로 연결되어
+ * 관리자 편집 모드에서 한 글자씩 고칠 수 있습니다.
+ * (행의 key 값은 works 카테고리 필터와 연결되므로 화면에서 바꾸지 않습니다)
  */
 
 const INDEX_ROWS = [
@@ -60,20 +64,29 @@ export const SectionIndex: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)]" />
-                <span className="ed-eyebrow">CATEGORY INDEX</span>
+                <span className="ed-eyebrow">
+                  <SiteText
+                    tkey="index.kicker"
+                    fallback="CATEGORY INDEX"
+                    label="INDEX 킥커"
+                  />
+                </span>
               </div>
 
               <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(56px,9vw,112px)] leading-[0.82] tracking-[-0.05em]">
-                Index
+                <SiteText tkey="index.title" fallback="Index" label="INDEX 대형 제목" />
               </h2>
             </div>
 
             <div className="mt-8 flex items-end justify-between">
               <Asterisk className="w-12 h-12 md:w-16 md:h-16 text-[var(--ed-accent)]" />
-              <span className="ed-mono text-[10px] tracking-[0.16em] text-[var(--ed-muted)]">
-                SELECTED CATEGORIES
-                <br />
-                01 — 03
+              <span className="ed-mono text-[10px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
+                <SiteText
+                  tkey="index.sub"
+                  fallback={'SELECTED CATEGORIES\n01 — 03'}
+                  label="INDEX 하단 라벨"
+                  multiline
+                />
               </span>
             </div>
           </div>
@@ -82,14 +95,21 @@ export const SectionIndex: React.FC = () => {
           <div className="lg:col-span-8">
             <div className="border-b border-[var(--ed-hair)]">
               {INDEX_ROWS.map((row) => (
-                <button
+                <a
                   key={row.key}
-                  type="button"
-                  onClick={() => goCategory(row.key)}
+                  href="#works"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goCategory(row.key);
+                  }}
                   className="group w-full grid grid-cols-[34px_1fr_auto] md:grid-cols-[52px_1fr_auto] items-center gap-3 md:gap-6 border-t border-[var(--ed-hair)] py-5 md:py-7 px-2 md:px-4 text-left transition-colors duration-200 hover:bg-[var(--ed-ink)] cursor-pointer"
                 >
                   <span className="ed-mono text-[10px] md:text-[11px] tracking-[0.12em] text-[var(--ed-accent)] group-hover:text-[var(--ed-paper)] transition-colors">
-                    {row.no}
+                    <SiteText
+                      tkey={`index.${row.key}.no`}
+                      fallback={row.no}
+                      label={`INDEX ${row.no} 번호`}
+                    />
                   </span>
 
                   <span className="min-w-0">
@@ -102,15 +122,21 @@ export const SectionIndex: React.FC = () => {
                       </span>
                     </span>
                     <span className="mt-1 block text-[11px] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/60 transition-colors">
-                      {row.note}
+                      <SiteText
+                        tkey={`index.${row.key}.note`}
+                        fallback={row.note}
+                        label={`INDEX ${row.no} 설명`}
+                      />
                     </span>
                   </span>
 
                   <span className="flex items-center gap-2 ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)] transition-colors shrink-0">
-                    <span className="hidden sm:inline">VIEW WORKS</span>
+                    <span className="hidden sm:inline">
+                      <SiteText tkey="index.view" fallback="VIEW WORKS" label="INDEX 행 버튼" />
+                    </span>
                     <ArrowUpRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           </div>

@@ -4,9 +4,11 @@ import { About } from '../components/About';
 import { SectionIndex } from '../components/SectionIndex';
 import { Works } from '../components/Works';
 import { Expertise } from '../components/Expertise';
+import { AiProduction } from '../components/AiProduction';
 import { Process } from '../components/Process';
 import { Contact } from '../components/Contact';
 import { useStudio } from '../context/StudioContext';
+import { SiteText } from '../components/editable/SiteText';
 import { HomeLayersOverlay } from '../components/editable/HomeLayersOverlay';
 import { HomeBlockShell } from '../components/editable/HomeBlockShell';
 import { useBlockDrag } from '../hooks/useBlockDrag';
@@ -58,19 +60,26 @@ export const HomePage: React.FC = () => {
             {/* 홈에서는 대표 프로젝트 6개만 — 전체는 아래 버튼/#works 페이지에서 */}
             <Works representativeLimit={6} />
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pb-10 -mt-2 flex justify-end border-t border-[var(--ed-hair)] pt-5">
-              <button
-                onClick={() => navigateTo('works')}
+              <a
+                href="#works"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('works');
+                }}
                 className="group inline-flex items-center gap-2 ed-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
               >
-                <span>전체 작업물 보기</span>
+                <SiteText tkey="home.allWorks" fallback="전체 작업물 보기" label="전체 작업물 버튼" />
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
             </div>
           </>
         );
 
       case 'services':
         return <Expertise />;
+
+      case 'ai':
+        return <AiProduction />;
 
       case 'process':
         return <Process />;

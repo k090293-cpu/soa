@@ -57,12 +57,18 @@ export const TOOLS = [
   { name: 'After Effects', level: 'MOTION', role: '모션 그래픽 & 키네틱 타이포', desc: '모션 그래픽, 키네틱 타이포그래피, GIF 배너' },
   { name: 'Figma', level: 'LAYOUT', role: '상세페이지 레이아웃 & 시안 공유', desc: '상세페이지 레이아웃 설계, 시안 공유와 피드백' },
   { name: 'ChatGPT', level: 'AI', role: '프롬프트·AI 이미지·카피 초안', desc: '프롬프트 작성, AI 이미지·카피 초안 작업' },
+  {
+    name: 'Generative AI',
+    level: 'AI',
+    role: '생성형 AI 이미지·영상 시안 제작',
+    desc: '생성형 AI로 이미지·영상 시안과 모션 에셋 제작',
+  },
 ];
 
 /** 홈 히어로 하단 메타 바 — 이름 · 경력 · 주요 분야 · 거주지 */
 export const HERO_FACTS = [
   { label: 'NAME', value: '김소아', sub: 'KIM SOA' },
   { label: 'EXPERIENCE', value: '6년 5개월', sub: 'SINCE 2018' },
-  { label: 'FIELDS', value: '상세페이지 · 배너 · 숏폼', sub: 'DETAIL / PROMOTION / VIDEO' },
+  { label: 'FIELDS', value: '상세페이지 · 배너 · 숏폼 · AI', sub: 'DETAIL / PROMOTION / VIDEO / AI' },
   { label: 'BASE', value: '제주시', sub: 'JEJU, KR' },
 ];

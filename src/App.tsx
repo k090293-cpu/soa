@@ -9,9 +9,10 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingCTA } from './components/FloatingCTA';
 import { AdminModal } from './components/admin/AdminModal';
+import { SiteEditBar } from './components/admin/SiteEditBar';
 
 const AppContent: React.FC = () => {
-  const { currentPage, activeProjectDetail, isHydrated } = useStudio();
+  const { currentPage, activeProjectDetail, isHydrated, isScreenEditMode } = useStudio();
 
   // 저장본에 IndexedDB 미디어 참조(idb-media://)가 남아 있으면, 실제 이미지로 복원되기 전에
   // <img src="idb-media://..."> 가 렌더되어 브라우저가 알 수 없는 스킴 오류를 냅니다.
@@ -43,7 +44,11 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-fg)] selection:bg-blue-600 selection:text-white flex flex-col font-sans">
+    <div
+      className={`min-h-screen bg-[var(--app-bg)] text-[var(--app-fg)] selection:bg-blue-600 selection:text-white flex flex-col font-sans ${
+        isScreenEditMode ? 'pb-20' : ''
+      }`}
+    >
       {/* Top Header with Menu Navigation */}
       <Header />
 
@@ -60,6 +65,9 @@ const AppContent: React.FC = () => {
 
       {/* Conversion Floating Button */}
       <FloatingCTA />
+
+      {/* 화면에서 편집 바 — 관리자만, 편집 모드일 때만 보입니다 */}
+      <SiteEditBar />
 
       {/* Admin Panel Modal */}
       <AdminModal />

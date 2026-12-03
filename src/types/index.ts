@@ -259,5 +259,11 @@ export interface SiteMenuContent {
   textOverrides?: Record<string, string>;
   /** 홈 화면 이미지 오버라이드. key → 이미지 URL(또는 업로드된 Data URL) */
   imageOverrides?: Record<string, string>;
+  /**
+   * 문구 마이그레이션 버전.
+   *  · 저장본에 이 값이 현재 버전과 같으면 interviewContent.ts 의 자동 치환을 건너뜁니다.
+   *  · 그래서 관리자가 한 번 고쳐 저장한 문구가 다시 기본값으로 덮어써지지 않습니다.
+   */
+  migrationVersion?: number;
 }
 

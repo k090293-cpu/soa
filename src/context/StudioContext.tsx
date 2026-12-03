@@ -118,6 +118,14 @@ interface StudioContextType {
   /** 홈 위에서 직접 글자를 수정할 수 있는 편집 모드 여부 */
   isHomeInlineEditMode: boolean;
   setIsHomeInlineEditMode: (on: boolean) => void;
+  /**
+   * 사이트 전체를 보면서 편집하는 모드 (관리자 전용).
+   *  · 관리자 패널을 닫고 실제 사이트 화면을 그대로 띄운 뒤, 하단 편집 바만 붙습니다.
+   *  · 헤더·푸터·메인·ABOUT·CONTACT 어디든 보이는 글자를 클릭해 고칠 수 있고,
+   *    편집 바의 페이지 탭으로 화면을 옮겨 다니며 편집합니다.
+   */
+  isScreenEditMode: boolean;
+  setIsScreenEditMode: (on: boolean) => void;
   /** 현재 선택된 레이어 id */
   selectedHomeLayerId: string | null;
   setSelectedHomeLayerId: (id: string | null) => void;
@@ -239,7 +247,8 @@ const loadMenuContentFromStorage = (): SiteMenuContent => {
           ...INITIAL_MENU_CONTENT.home,
           ...(parsed.home || {}),
           capabilities: parsed.home?.capabilities || INITIAL_MENU_CONTENT.home.capabilities,
-          kpis: [],
+          // KPI 는 홈에 올리지 않습니다. 다만 저장본에 값이 있으면 지우지 않고 그대로 둡니다.
+          kpis: Array.isArray(parsed.home?.kpis) ? parsed.home.kpis : [],
         },
         about: {
           ...INITIAL_MENU_CONTENT.about,
@@ -324,6 +333,7 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   // 홈 위 직접 편집 모드 & 선택된 레이어
   const [isHomeInlineEditMode, setIsHomeInlineEditMode] = useState(false);
+  const [isScreenEditMode, setIsScreenEditModeState] = useState(false);
   const [selectedHomeLayerId, setSelectedHomeLayerId] = useState<string | null>(null);
 
   /*
@@ -838,6 +848,7 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const logoutAdmin = async (): Promise<void> => {
     setIsAdminLoggedIn(false);
     // 편집 모드가 켜진 채 남아 방문자가 글자를 수정할 수 있는 문제를 방지합니다.
+    setIsScreenEditModeState(false);
     setIsHomeInlineEditMode(false);
     setSelectedHomeLayerId(null);
     setIsSplitEditorOpen(false);
@@ -846,16 +857,40 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     await api.logout();
   };
 
-  // 관리자 권한이 없어지거나 모달이 닫히면 편집 모드를 반드시 해제합니다.
+  /**
+   * 사이트 전체를 보면서 편집하는 모드 시작/종료.
+   *  · 켜면 관리자 패널을 닫고 실제 화면만 남깁니다(하단 편집 바 표시).
+   *  · 헤더·푸터·모든 페이지의 문구가 이때 클릭 편집 대상이 됩니다.
+   */
+  const setIsScreenEditMode = useCallback(
+    (on: boolean) => {
+      if (on && !isAdminLoggedIn) return;
+      setIsScreenEditModeState(on);
+      setIsHomeInlineEditMode(on);
+      setSelectedHomeLayerId(null);
+      if (on) {
+        setIsAdminModalOpen(false);
+        setIsSplitEditorOpen(false);
+      }
+    },
+    [isAdminLoggedIn]
+  );
+
+  // 관리자 권한이 없어지거나 편집 화면을 닫으면 편집 모드를 반드시 해제합니다.
   useEffect(() => {
-    if (!isAdminLoggedIn || !isAdminModalOpen) {
+    if (!isAdminLoggedIn) {
+      setIsScreenEditModeState(false);
+      setIsHomeInlineEditMode(false);
+      setSelectedHomeLayerId(null);
+      setIsSplitEditorOpen(false);
+      return;
+    }
+    // 관리자 패널도 닫혔고 화면 편집 모드도 아니면 인라인 편집을 끕니다.
+    if (!isAdminModalOpen && !isScreenEditMode) {
       setIsHomeInlineEditMode(false);
       setSelectedHomeLayerId(null);
     }
-    if (!isAdminLoggedIn) {
-      setIsSplitEditorOpen(false);
-    }
-  }, [isAdminLoggedIn, isAdminModalOpen]);
+  }, [isAdminLoggedIn, isAdminModalOpen, isScreenEditMode]);
 
   // CRUD for Projects
   const addProject = (projectData: Omit<Project, 'id'>) => {
@@ -1593,6 +1628,8 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         undoDepth,
         isHomeInlineEditMode,
         setIsHomeInlineEditMode,
+        isScreenEditMode,
+        setIsScreenEditMode,
         selectedHomeLayerId,
         setSelectedHomeLayerId,
         isSplitEditorOpen,
