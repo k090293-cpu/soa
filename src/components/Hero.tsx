@@ -133,7 +133,10 @@ export const Hero: React.FC = () => {
       case 'heroSubheadline':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <p className="text-[13px] sm:text-sm text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line">
+            <p
+              className="text-[13px] sm:text-sm text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line"
+              style={{ wordBreak: 'keep-all' }}
+            >
               <EditableText
                 value={homeData.heroSubheadline || HERO.subheadline}
                 onSave={(v) => updateHomeContent({ heroSubheadline: v })}

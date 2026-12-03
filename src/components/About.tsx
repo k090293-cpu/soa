@@ -104,7 +104,10 @@ export const About: React.FC = () => {
                   multiline
                 />
               </blockquote>
-              <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-soft)] max-w-2xl whitespace-pre-line">
+              <p
+                className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-soft)] max-w-2xl whitespace-pre-line"
+                style={{ wordBreak: 'keep-all' }}
+              >
                 <EditableText
                   value={
                     aboutData.introNarrative ||

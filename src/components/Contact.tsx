@@ -60,7 +60,10 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
               />
             </p>
 
-            <p className="mt-2 text-[13px] leading-[1.9] text-[var(--ed-muted)] whitespace-pre-line max-w-lg">
+            <p
+              className="mt-2 text-[13px] leading-[1.9] text-[var(--ed-muted)] whitespace-pre-line max-w-lg"
+              style={{ wordBreak: 'keep-all' }}
+            >
               <EditableText
                 value={contactData.introDescription || CONTACT_COPY.intro}
                 onSave={(v) => updateContactContent({ introDescription: v })}
