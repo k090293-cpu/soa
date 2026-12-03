@@ -15,6 +15,7 @@ export const Header: React.FC = () => {
     theme,
     toggleTheme,
     updateNavMenu,
+    setWorksCategoryFilter,
   } = useStudio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,6 +43,9 @@ export const Header: React.FC = () => {
 
   const handleNavClick = (page: 'home' | 'about' | 'works' | 'service' | 'contact') => {
     setMobileMenuOpen(false);
+    // WORKS 메뉴로 들어올 때는 이전 화면(INDEX 행 등)에서 남은 카테고리 필터를 초기화해
+    // 항상 전체 작업물이 보이도록 합니다.
+    if (page === 'works') setWorksCategoryFilter('all');
     navigateTo(page);
   };
 

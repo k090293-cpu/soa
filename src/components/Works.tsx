@@ -27,12 +27,33 @@ interface WorksProps {
 }
 
 /**
+ * 화면에 보여 줄 작업물을 고릅니다.
+ *  · 홈(representativeLimit 지정): 'ALL' 이면 대표 프로젝트만, 카테고리를 고르면 전체 작업물에서 해당 카테고리를 모두.
+ *  · #works 페이지(미지정): 항상 전체 작업물에서 고릅니다.
+ */
+export const selectWorksProjects = (
+  projects: Project[],
+  activeFilter: string,
+  representativeLimit?: number
+): Project[] => {
+  const base = representativeLimit ? pickRepresentativeProjects(projects, representativeLimit) : projects;
+  return activeFilter === 'all' ? base : projects.filter((p) => p.category === activeFilter);
+};
+
+/**
  * 선별 작업물 섹션 — 에디토리얼 카드.
  *  · 얼굴 없는(KPI 없는) 얇은 보더 카드 + 카테고리 번호 · 제목 · 클라이언트/태그
  *  · 카드를 누르면 #works/<id> 상세 페이지로 이동합니다.
  */
 export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
-  const { projects, setActiveProjectDetail, menuContent, updateHomeContent } = useStudio();
+  const {
+    projects,
+    setActiveProjectDetail,
+    menuContent,
+    updateHomeContent,
+    navigateTo,
+    setWorksCategoryFilter,
+  } = useStudio();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const categoriesList = menuContent.worksCategories && menuContent.worksCategories.length > 0
@@ -50,14 +71,14 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
     { key: 'video', label: 'VIDEO' },
   ];
 
-  // 홈에서는 대표 프로젝트 목록 안에서만 카테고리를 좁혀 봅니다. (최대 representativeLimit 개)
-  const representativeProjects = representativeLimit
-    ? pickRepresentativeProjects(projects, representativeLimit)
-    : projects;
+  // 홈에서는 'ALL' 일 때만 대표 프로젝트(최대 representativeLimit 개)를 보여 주고,
+  // 카테고리(DETAIL·PROMOTION·VIDEO)를 고르면 전체 작업물에서 해당 카테고리를 모두 보여 줍니다.
+  const filteredProjects = selectWorksProjects(projects, activeFilter, representativeLimit);
 
-  const filteredProjects = activeFilter === 'all'
-    ? representativeProjects
-    : representativeProjects.filter((p) => p.category === activeFilter);
+  const categoryWorksCount = (key: string) => projects.filter((p) => p.category === key).length;
+
+  // 홈에서 카테고리를 골랐을 때는 대표 6개가 아니라 전체 작업물을 보고 있다는 것을 알려 줍니다.
+  const isShowingAllOfCategory = Boolean(representativeLimit) && activeFilter !== 'all';
 
   const categoryNumber = (project: Project): string => {
     const idx = categoriesList.findIndex((c) => c.key === project.category);
@@ -127,13 +148,40 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
           </div>
         </div>
 
+        {/* 홈에서 카테고리를 골랐을 때: 대표 6개가 아닌 카테고리 전체가 나온다는 안내 */}
+        {isShowingAllOfCategory && (
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 -mt-4 pb-3 border-b border-[var(--ed-hair)]">
+            <span className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-muted)]">
+              {filterTabs.find((t) => t.key === activeFilter)?.label || activeFilter.toUpperCase()}
+              <span className="text-[var(--ed-accent)]"> · </span>
+              {categoryWorksCount(activeFilter)} WORKS
+            </span>
+            <a
+              href="#works"
+              onClick={(e) => {
+                e.preventDefault();
+                setWorksCategoryFilter(activeFilter);
+                navigateTo('works');
+              }}
+              className="group inline-flex items-center gap-1.5 ed-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ed-ink)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
+            >
+              <SiteText
+                tkey="works.gotoAllInCategory"
+                fallback="WORKS 전체에서 보기"
+                label="카테고리 전체 보기 링크"
+              />
+              <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
+        )}
+
         {/* Projects Grid */}
         {filteredProjects.length === 0 && (
           <div className="p-12 text-center border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
             <p className="text-[var(--ed-muted)] text-sm">
               <SiteText
                 tkey="works.homeEmpty"
-                fallback="이 카테고리의 대표 프로젝트를 준비 중입니다. 전체 작업물에서 더 많은 프로젝트를 볼 수 있습니다."
+                fallback="이 카테고리의 작업물을 준비 중입니다. 전체 작업물에서 다른 프로젝트를 볼 수 있습니다."
                 label="홈 카테고리 빈 상태 문구"
               />
             </p>

@@ -27,6 +27,7 @@ export const HomePage: React.FC = () => {
     moveHomeSection,
     undoHomeEdit,
     canUndo,
+    setWorksCategoryFilter,
   } = useStudio();
 
   const isHidden = (key: string) => hiddenHomeBlocks.includes(key);
@@ -64,6 +65,8 @@ export const HomePage: React.FC = () => {
                 href="#works"
                 onClick={(e) => {
                   e.preventDefault();
+                  // 홈에서 카테고리를 골라 둔 상태라도 전체 작업물 페이지는 항상 'ALL' 로 엽니다.
+                  setWorksCategoryFilter('all');
                   navigateTo('works');
                 }}
                 className="group inline-flex items-center gap-2 ed-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
