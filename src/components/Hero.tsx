@@ -236,10 +236,14 @@ export const Hero: React.FC = () => {
           {mediaPos === 'right' ? '하단으로' : '우측으로'}
         </button>
       }
-      className="block"
+      className="block h-full"
     >
-      <figure className="border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--ed-paper-2)]">
+      <figure className={`border border-[var(--ed-hair)] bg-[var(--ed-panel)] ${mediaPos === 'right' ? 'h-full flex flex-col' : ''}`}>
+        <div
+          className={`relative w-full overflow-hidden bg-[var(--ed-paper-2)] ${
+            mediaPos === 'right' ? 'aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[240px]' : 'aspect-[16/10]'
+          }`}
+        >
           <SiteImage
             ikey="hero.media.image"
             fallback="/images/hero_design_showcase_1794358690838.jpg"
@@ -304,7 +308,7 @@ export const Hero: React.FC = () => {
         <div className="relative select-none pt-6 sm:pt-9 md:pt-12 pb-2 md:pb-4 overflow-hidden">
           <div
             aria-label="portfolio"
-            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.76] text-[clamp(50px,15.6vw,222px)]"
+            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.78] text-[clamp(60px,23vw,352px)]"
           >
             <SiteText tkey="hero.wordmark" fallback="portfolio" label="히어로 대형 타이포" />
             <span className="text-[var(--ed-accent)]">.</span>
@@ -312,20 +316,9 @@ export const Hero: React.FC = () => {
 
           <span
             aria-hidden
-            className="ed-script absolute left-[34%] sm:left-[38%] top-[26%] sm:top-[24%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(26px,5.4vw,74px)] leading-none"
+            className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(26px,7.4vw,108px)] leading-none"
           >
             Kim Soa
-          </span>
-
-          <span
-            aria-hidden
-            className="hidden sm:block absolute right-0 bottom-[6%] ed-mono text-[10px] leading-[1.7] tracking-[0.2em] text-[var(--ed-muted)] text-right"
-          >
-            VISUAL &amp; VIDEO
-            <br />
-            DESIGNER
-            <br />
-            JEJU, KR
           </span>
         </div>
 
