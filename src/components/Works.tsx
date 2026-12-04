@@ -70,12 +70,22 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
         { id: '3', key: 'video', label: '03. VIDEO DESIGN' },
       ];
 
-  const filterTabs = [
+  // 홈 필터 탭 — 기본 4개(ALL·DETAIL·PROMOTION·VIDEO) 뒤에
+  // 메뉴에서 새로 추가한 카테고리(예: `04. AI DESIGN`)를 자동으로 붙입니다.
+  const baseTabs = [
     { key: 'all', label: 'ALL' },
     { key: 'web', label: 'DETAIL' },
     { key: 'promotion', label: 'PROMOTION' },
     { key: 'video', label: 'VIDEO' },
   ];
+  const extraTabs = categoriesList
+    .filter((c) => !baseTabs.some((t) => t.key === c.key))
+    .map((c) => ({
+      key: c.key,
+      label: c.label.replace(/^\d+\.\s*/, '').replace(/\s*DESIGN$/, '').trim() || c.key.toUpperCase(),
+    }));
+
+  const filterTabs = [...baseTabs, ...extraTabs];
 
   // 홈에서는 'ALL' 일 때만 대표 프로젝트(최대 representativeLimit 개)를 보여 주고,
   // 카테고리(DETAIL·PROMOTION·VIDEO)를 고르면 전체 작업물에서 해당 카테고리를 모두 보여 줍니다.

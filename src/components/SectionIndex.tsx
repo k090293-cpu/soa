@@ -4,12 +4,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
 
 /**
- * INDEX 섹션 — 01 상세페이지 / 02 프로모션·배너 / 03 숏폼·영상.
+ * INDEX 섹션 — 01 상세페이지 / 02 프로모션·배너 / 03 숏폼·영상 / 04 AI 디자인.
  *
  * 레퍼런스처럼 왼쪽에 큰 Index 타이틀과 아스테리스크, 오른쪽에 1px 헤어라인으로 나뉜 행.
  * 각 행을 누르면 #works 페이지가 해당 카테고리로 필터된 채 열립니다.
  *
- * 숫자(01/02/03) · 행 제목 · 영문 · 설명 · "VIEW WORKS" 까지 모두 SiteText 로 연결되어
+ * 숫자(01~04) · 행 제목 · 영문 · 설명 · "VIEW WORKS" 까지 모두 SiteText 로 연결되어
  * 관리자 편집 모드에서 한 글자씩 고칠 수 있습니다.
  * (행의 key 값은 works 카테고리 필터와 연결되므로 화면에서 바꾸지 않습니다)
  */
@@ -35,6 +35,13 @@ const INDEX_ROWS = [
     title: '숏폼 · 영상',
     en: 'SHORT-FORM & VIDEO',
     note: '쇼츠 · 릴스 세로형 편집',
+  },
+  {
+    no: '04',
+    key: 'ai',
+    title: 'AI 디자인',
+    en: 'GENERATIVE AI DESIGN',
+    note: 'AI 캐릭터 · 생성형 이미지',
   },
 ];
 
@@ -83,7 +90,7 @@ export const SectionIndex: React.FC = () => {
               <span className="ed-mono text-[10px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
                 <SiteText
                   tkey="index.sub"
-                  fallback={'SELECTED CATEGORIES\n01 — 03'}
+                  fallback={'SELECTED CATEGORIES\n01 — 04'}
                   label="INDEX 하단 라벨"
                   multiline
                 />
