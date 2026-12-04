@@ -31,7 +31,9 @@ import {
   Sun,
   Moon,
   Palette,
-  Briefcase
+  Briefcase,
+  ChevronUp,
+  ChevronDown
 } from 'lucide-react';
 
 export const AdminModal: React.FC = () => {
@@ -47,6 +49,7 @@ export const AdminModal: React.FC = () => {
     addProject,
     updateProject,
     deleteProject,
+    moveProject,
     resetProjectsToDefault,
     backupProjects,
     restoreProjectsFromBackup,
@@ -105,7 +108,6 @@ export const AdminModal: React.FC = () => {
     if (projectCategoryFilter === 'all') return projects;
     return projects.filter((p) => p.category === projectCategoryFilter);
   }, [projects, projectCategoryFilter]);
-
   // Studio config form state
   const [bannerInput, setBannerInput] = useState(config.statusBanner);
   const [emailInput, setEmailInput] = useState(config.email);
@@ -549,6 +551,11 @@ export const AdminModal: React.FC = () => {
                       </span>
                     </div>
 
+                    <p className="text-[11px] text-zinc-500 leading-relaxed">
+                      각 항목 앞의 <span className="text-zinc-300">▲ ▼</span> 로 작업물 순서를 바꿉니다.
+                      바꾸는 즉시 자동 저장되며, 카테고리를 골랐을 때는 그 카테고리 안에서만 움직입니다.
+                    </p>
+
                     <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-zinc-950 border border-zinc-850 rounded-xl">
                       <button
                         onClick={() => setProjectCategoryFilter('all')}
@@ -622,11 +629,39 @@ export const AdminModal: React.FC = () => {
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {visibleProjects.map((p) => (
+                      {visibleProjects.map((p, visibleIndex) => (
                         <div
                           key={p.id}
-                          className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex gap-4 items-center justify-between"
+                          className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex gap-3 sm:gap-4 items-center justify-between"
                         >
+                          {/* 순서 이동 (▲▼) — 같은 카테고리 안에서 바로 위/아래 항목과 자리를 바꿉니다.
+                              바꾸는 즉시 자동 저장되어 모든 방문자 화면에 반영됩니다. */}
+                          <div className="flex flex-col items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => moveProject(p.id, 'up', projectCategoryFilter)}
+                              disabled={visibleIndex <= 0}
+                              className="p-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:bg-zinc-900"
+                              title="순서를 한 칸 올립니다 (같은 카테고리 안에서)"
+                              aria-label={`${p.title} 위로 이동`}
+                            >
+                              <ChevronUp className="w-4 h-4" />
+                            </button>
+                            <span className="text-[9px] font-mono text-zinc-600 tabular-nums">
+                              {visibleIndex + 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => moveProject(p.id, 'down', projectCategoryFilter)}
+                              disabled={visibleIndex >= visibleProjects.length - 1}
+                              className="p-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:bg-zinc-900"
+                              title="순서를 한 칸 내립니다 (같은 카테고리 안에서)"
+                              aria-label={`${p.title} 아래로 이동`}
+                            >
+                              <ChevronDown className="w-4 h-4" />
+                            </button>
+                          </div>
+
                           <div className="flex items-center gap-3 overflow-hidden">
                             <img
                               src={p.image}
@@ -638,8 +673,7 @@ export const AdminModal: React.FC = () => {
                               <span className="text-[10px] font-mono text-blue-400 block">
                                 {p.categoryLabel}
                               </span>
-                              <h4 className="text-sm font-bold text-white truncate">{p.title}</h4>
-                              {p.subtitle && (
+                              <h4 className="text-sm font-bold text-white truncate">{p.title}</h4>                              {p.subtitle && (
                                 <p className="text-xs text-zinc-400 truncate">{p.subtitle}</p>
                               )}
                               <div className="flex items-center gap-1.5 pt-0.5">

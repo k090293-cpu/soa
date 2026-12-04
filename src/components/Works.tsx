@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Project } from '../types';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 
@@ -53,8 +53,14 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
     updateHomeContent,
     navigateTo,
     setWorksCategoryFilter,
+    isScreenEditMode,
+    isAdminLoggedIn,
+    swapProjects,
   } = useStudio();
   const [activeFilter, setActiveFilter] = useState<string>('all');
+
+  // 관리자가 '화면에서 편집' 을 켜 둔 동안에만 카드에 순서 이동 버튼을 띄웁니다.
+  const canEditOrder = isScreenEditMode && isAdminLoggedIn;
 
   const categoriesList = menuContent.worksCategories && menuContent.worksCategories.length > 0
     ? menuContent.worksCategories
@@ -224,6 +230,52 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 <span className="absolute bottom-2.5 right-2.5 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-2 py-0.5 ed-mono text-[9px] text-[var(--ed-muted)]">
                   {project.year}
                 </span>
+
+                {/* 순서 이동 — '화면에서 편집' 이 켜져 있을 때만 보입니다.
+                    현재 화면에 보이는 앞/뒤 카드와 자리를 맞바꾸고, /api/content 에 자동 저장됩니다.
+                    카드(<a>) 클릭으로 상세 페이지가 열리지 않도록 막습니다. */}
+                {canEditOrder && (
+                  <div
+                    data-ui="works-order-controls"
+                    className="absolute bottom-2.5 left-2.5 z-20 flex items-center gap-1"
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const prev = filteredProjects[idx - 1];
+                        if (prev) swapProjects(project.id, prev.id);
+                      }}
+                      className={`h-7 w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
+                        idx > 0 ? '' : 'opacity-30 hover:bg-[var(--ed-paper)]/95 hover:text-[var(--ed-ink)] cursor-default'
+                      }`}
+                      title={idx > 0 ? '앞 작업물과 순서 바꾸기' : '첫 번째 작업물입니다'}
+                      aria-label="순서를 앞으로"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const next = filteredProjects[idx + 1];
+                        if (next) swapProjects(project.id, next.id);
+                      }}
+                      className={`h-7 w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
+                        idx < filteredProjects.length - 1 ? '' : 'opacity-30 hover:bg-[var(--ed-paper)]/95 hover:text-[var(--ed-ink)] cursor-default'
+                      }`}
+                      title={
+                        idx < filteredProjects.length - 1 ? '뒤 작업물과 순서 바꾸기' : '마지막 작업물입니다'
+                      }
+                      aria-label="순서를 뒤로"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Meta */}

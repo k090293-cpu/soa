@@ -59,7 +59,7 @@ export const SiteEditBar: React.FC = () => {
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)] animate-pulse" />
           <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">EDIT MODE</span>
           <span className="hidden md:inline text-[10px] text-[var(--ed-paper)]/60">
-            점선이 보이는 글자를 클릭하면 바로 고칠 수 있습니다
+            글자를 클릭하면 고칠 수 있고, 작업물 카드의 ◀ ▶ 로 순서를 바꿉니다
           </span>
         </div>
 

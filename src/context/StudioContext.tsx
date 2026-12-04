@@ -156,6 +156,14 @@ interface StudioContextType {
   addProject: (projectData: Omit<Project, 'id'>) => void;
   updateProject: (id: string, updated: Partial<Project>) => void;
   deleteProject: (id: string) => void;
+  /**
+   * 작업물 순서를 한 칸 위/아래로 옮깁니다.
+   *  · categoryKey 를 주면 그 카테고리 안에서 바로 앞/뒤 항목과 자리를 바꿉니다.
+   *  · 주지 않으면 전체 목록 기준으로 바로 앞/뒤 항목과 자리를 바꿉니다.
+   */
+  moveProject: (id: string, direction: 'up' | 'down', categoryKey?: string | null) => void;
+  /** 두 작업물의 자리를 서로 맞바꿉니다. (화면에 보이는 이웃과 순서를 바꿀 때 사용) */
+  swapProjects: (idA: string, idB: string) => void;
   resetProjectsToDefault: () => void;
   // 포트폴리오 백업 / 복원
   backupProjects: () => { ok: boolean; savedAt?: string; error?: string };
@@ -915,6 +923,45 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   };
 
+  // ── 작업물 순서 이동 ────────────────────────────────────────────────
+  // projects 배열의 위치가 곧 화면 순서이며, 이 배열이 그대로 /api/content 에 저장됩니다.
+  //  · swapProjects: 지금 화면에 보이는 두 작업물의 자리를 맞바꿉니다.
+  //    (카테고리 탭 · 홈 대표 목록처럼 화면에서 걸러 보이는 순서와 배열 순서가 다를 때 정확)
+  //  · moveProject: 관리자 모달의 ▲▼ 처럼 "한 칸" 이동이 필요할 때 씁니다.
+  //    categoryKey 를 주면 그 카테고리 안에서만 찾아 움직입니다.
+  const swapProjects = (idA: string, idB: string) => {
+    if (!idA || !idB || idA === idB) return;
+    setProjects((prev) => {
+      const a = prev.findIndex((p) => p.id === idA);
+      const b = prev.findIndex((p) => p.id === idB);
+      if (a < 0 || b < 0) return prev;
+      const next = [...prev];
+      [next[a], next[b]] = [next[b], next[a]];
+      return next;
+    });
+  };
+
+  const moveProject = (id: string, direction: 'up' | 'down', categoryKey?: string | null) => {
+    setProjects((prev) => {
+      const from = prev.findIndex((p) => p.id === id);
+      if (from < 0) return prev;
+
+      const scoped = Boolean(categoryKey) && categoryKey !== 'all';
+      const inScope = (p: Project) => !scoped || p.category === categoryKey;
+      if (!inScope(prev[from])) return prev;
+
+      const step = direction === 'up' ? -1 : 1;
+      for (let i = from + step; i >= 0 && i < prev.length; i += step) {
+        if (!inScope(prev[i])) continue;
+        const next = [...prev];
+        [next[from], next[i]] = [next[i], next[from]];
+        return next;
+      }
+      // 맨 위/맨 아래라 더 움직일 곳이 없습니다.
+      return prev;
+    });
+  };
+
   const resetProjectsToDefault = () => {
     setProjects(INITIAL_PROJECTS);
   };
@@ -1647,6 +1694,8 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         addProject,
         updateProject,
         deleteProject,
+        moveProject,
+        swapProjects,
         resetProjectsToDefault,
         backupProjects,
         restoreProjectsFromBackup,
