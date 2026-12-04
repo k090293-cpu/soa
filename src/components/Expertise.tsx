@@ -47,7 +47,7 @@ export const Expertise: React.FC = () => {
               />
             </p>
 
-            <p className="mt-2 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
+            <p className="mt-2 text-[14px] leading-[1.85] text-[var(--ed-muted)]" style={{ wordBreak: 'keep-all' }}>
               <SiteText
                 tkey="expertise.desc"
                 fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상 — 브랜드 사내 디자이너로 기획부터 디자인·편집까지 직접 맡아 온 분야입니다. 최근에는 생성형 AI를 이 흐름 안에 붙여 시안과 에셋 제작 속도를 끌어올리고 있습니다."
@@ -101,7 +101,7 @@ export const Expertise: React.FC = () => {
                   label={`역량 ${idx + 1} 제목`}
                 />
               </h3>
-              <p className="mt-2 text-[13px] leading-[1.8] text-[var(--ed-soft)]">
+              <p className="mt-2 text-[13px] leading-[1.8] text-[var(--ed-soft)]" style={{ wordBreak: 'keep-all' }}>
                 <SiteText
                   tkey={`expertise.item.${idx}.tagline`}
                   fallback={item.tagline}
@@ -115,6 +115,7 @@ export const Expertise: React.FC = () => {
                   <li
                     key={pIdx}
                     className="flex items-start gap-2 text-[12px] leading-relaxed text-[var(--ed-muted)]"
+                    style={{ wordBreak: 'keep-all' }}
                   >
                     <span className="ed-mono text-[12px] text-[var(--ed-accent)] pt-0.5 shrink-0">
                       {String(pIdx + 1).padStart(2, '0')}

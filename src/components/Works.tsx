@@ -125,7 +125,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               />
             </h2>
 
-            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)] max-w-xl">
+            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)] max-w-xl" style={{ wordBreak: 'keep-all' }}>
               <EditableText
                 value={
                   menuContent.home.worksSubtitle ||

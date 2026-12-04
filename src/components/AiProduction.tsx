@@ -27,7 +27,7 @@ export const AiProduction: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
               <SiteText
                 tkey="ai.title"
                 fallback={AI_PRODUCTION.title}
@@ -36,7 +36,7 @@ export const AiProduction: React.FC = () => {
               />
             </h2>
 
-            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
+            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]" style={{ wordBreak: 'keep-all' }}>
               <SiteText
                 tkey="ai.desc"
                 fallback={AI_PRODUCTION.desc}
@@ -90,7 +90,7 @@ export const AiProduction: React.FC = () => {
                     />
                   </h3>
 
-                  <p className="mt-1.5 text-[12px] leading-[1.8] text-[var(--ed-muted)]">
+                  <p className="mt-1.5 text-[12px] leading-[1.8] text-[var(--ed-muted)]" style={{ wordBreak: 'keep-all' }}>
                     <SiteText
                       tkey={`ai.step.${idx}.desc`}
                       fallback={step.desc}
