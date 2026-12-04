@@ -38,7 +38,16 @@ export const Expertise: React.FC = () => {
               <SiteText tkey="expertise.title" fallback="실무에서 해 온 일" label="역량 제목" />
             </h2>
 
-            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
+            <p className="mt-4 text-[15px] font-semibold text-[var(--ed-ink)]">
+              <SiteText
+                tkey="expertise.subtitle"
+                fallback="다양한 디자인 실무 경험"
+                label="역량 부제목"
+                multiline
+              />
+            </p>
+
+            <p className="mt-2 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
               <SiteText
                 tkey="expertise.desc"
                 fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상 — 브랜드 사내 디자이너로 기획부터 디자인·편집까지 직접 맡아 온 분야입니다. 최근에는 생성형 AI를 이 흐름 안에 붙여 시안과 에셋 제작 속도를 끌어올리고 있습니다."

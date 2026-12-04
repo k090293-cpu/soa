@@ -46,6 +46,14 @@ interface ProjectDetailPageProps {
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project }) => {
   const { closeProjectDetail, navigateTo, setActiveProjectDetail, projects } = useStudio();
 
+  /* ── 작업 범위 · 담당 업무 ────────────────────────────────────────────
+     deliverables 가 비어 있으면 scope(담당 업무)를 그대로 보여 줍니다.
+     (기존 77건은 scope 만 채워져 있어, 아무 내용도 빠지지 않게 합니다) */
+  const workItems = useMemo(
+    () => (project.deliverables && project.deliverables.length > 0 ? project.deliverables : project.scope || []),
+    [project]
+  );
+
   /* ── 보여 줄 미디어 목록 ───────────────────────────────────────────────
      갤러리가 있으면 그것을, 없으면 대표 이미지(+영상 미리보기)로 채웁니다. */
   const mediaList: MediaItem[] = useMemo(() => {
@@ -547,14 +555,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
         {/* 작업 범위 · 사용 툴 */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-zinc-850">
-          {project.deliverables && project.deliverables.length > 0 && (
+          {workItems.length > 0 && (
             <div className="space-y-4">
               <h2 className="text-[15px] font-bold text-white flex items-center gap-2">
                 <Layers className="w-4 h-4 text-blue-400" />
-                <span>작업 내용</span>
+                <span>작업 범위 · 담당 업무</span>
               </h2>
               <ul className="space-y-2">
-                {project.deliverables.map((d, i) => (
+                {workItems.map((d, i) => (
                   <li key={i} className="flex items-start gap-2 text-[15px] text-zinc-300">
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" />
                     <span>{d}</span>

@@ -31,7 +31,16 @@ export const Process: React.FC = () => {
             <SiteText tkey="process.title" fallback="일을 진행하는 방식" label="프로세스 제목" />
           </h2>
 
-          <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
+          <p className="mt-4 text-[15px] font-semibold text-[var(--ed-ink)]">
+            <SiteText
+              tkey="process.subtitle"
+              fallback="완성도 높은 결과물을 위한 디자인 프로세스"
+              label="프로세스 부제목"
+              multiline
+            />
+          </p>
+
+          <p className="mt-2 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
             <SiteText
               tkey="process.desc"
               fallback="시작 전에 일정과 산출물을 정하고, 중간중간 진행 상황을 공유합니다. 기획부터 마감까지 한 사람이 이어서 맡기 때문에 방향이 중간에 흔들리지 않습니다."
