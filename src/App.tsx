@@ -23,7 +23,7 @@ const AppContent: React.FC = () => {
       <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-fg)] flex items-center justify-center font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="w-6 h-6 rounded-full border-2 border-zinc-600 border-t-blue-500 animate-spin" />
-          <p className="text-xs text-zinc-400 tracking-wide">이미지 불러오는 중…</p>
+          <p className="text-[13px] text-zinc-400 tracking-wide">이미지 불러오는 중…</p>
         </div>
       </div>
     );

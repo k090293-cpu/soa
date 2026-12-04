@@ -363,7 +363,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
             <h3 className="text-base font-bold text-white">
               {projectToEdit ? '포트폴리오 프로젝트 수정' : '새 포트폴리오 프로젝트 등록'}
             </h3>
-            <p className="text-[11px] text-zinc-400">내 컴퓨터의 이미지 및 동영상 파일을 여러 장 직접 첨부할 수 있습니다.</p>
+            <p className="text-[12px] text-zinc-400">내 컴퓨터의 이미지 및 동영상 파일을 여러 장 직접 첨부할 수 있습니다.</p>
           </div>
           <button
             onClick={onClose}
@@ -378,15 +378,15 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                <span className="text-[13px] font-bold text-blue-400 flex items-center gap-1.5">
                   <Upload className="w-4 h-4" />
                   <span>배너·상세페이지 이미지 첨부</span>
                 </span>
-                <p className="text-[11px] text-zinc-400 mt-0.5">
+                <p className="text-[12px] text-zinc-400 mt-0.5">
                   JPG, PNG, GIF, WebP 이미지를 여러 장 선택해 첨부하세요. 여러 장이면 방문자가 좌우로 넘겨 볼 수 있습니다.
                 </p>
               </div>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-[13px] font-mono text-zinc-400">
                 첨부됨: <strong className="text-blue-400">{gallery.length}개</strong>
               </span>
             </div>
@@ -422,7 +422,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
               {isProcessingFiles ? (
                 <div className="flex flex-col items-center justify-center space-y-2 py-3">
                   <Loader2 className="w-6 h-6 text-blue-400 animate-spin" />
-                  <span className="text-xs text-zinc-300 font-medium">선택한 이미지를 최적화 처리 중입니다...</span>
+                  <span className="text-[13px] text-zinc-300 font-medium">선택한 이미지를 최적화 처리 중입니다...</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center space-y-2 py-2">
@@ -430,10 +430,10 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                     <Plus className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-white block">
+                    <span className="text-[13px] font-bold text-white block">
                       클릭하여 이미지 선택 또는 여기로 드래그
                     </span>
-                    <span className="text-[11px] text-zinc-500">
+                    <span className="text-[12px] text-zinc-500">
                       사진 여러 장 동시 선택 가능 · 영상은 아래 링크로 등록
                     </span>
                   </div>
@@ -444,11 +444,11 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
             {/* 영상 링크 등록 (YouTube / Vimeo) */}
             <div className="pt-4 border-t border-zinc-850 space-y-3">
               <div>
-                <span className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                <span className="text-[13px] font-bold text-blue-400 flex items-center gap-1.5">
                   <Film className="w-4 h-4" />
                   <span>영상 링크 추가 (YouTube / Vimeo)</span>
                 </span>
-                <p className="text-[11px] text-zinc-400 mt-0.5">
+                <p className="text-[12px] text-zinc-400 mt-0.5">
                   영상은 파일 업로드 대신 YouTube·Vimeo 에 올린 뒤 링크만 붙여넣으세요. 썸네일이 먼저 보이고, 방문자가 누르면 재생됩니다.
                 </p>
               </div>
@@ -471,14 +471,14 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                         }
                       }}
                       placeholder="https://youtu.be/XXXXXXXXXXX 또는 https://vimeo.com/76979871"
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-[13px] text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleAddVideoLink}
                     disabled={!videoUrlInput.trim()}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer shrink-0"
                   >
                     영상 링크 추가
                   </button>
@@ -487,7 +487,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                 {/* 링크를 입력하는 즉시 해석 결과를 알려 줍니다. */}
                 {videoUrlInput.trim() && (
                   <p
-                    className={`text-[11px] flex items-center gap-1.5 ${
+                    className={`text-[12px] flex items-center gap-1.5 ${
                       parsedVideoInput ? 'text-emerald-400' : 'text-amber-400'
                     }`}
                   >
@@ -506,7 +506,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                 )}
 
                 {videoError && (
-                  <p className="text-[11px] text-red-400 flex items-start gap-1.5">
+                  <p className="text-[12px] text-red-400 flex items-start gap-1.5">
                     <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
                     <span>{videoError}</span>
                   </p>
@@ -518,21 +518,21 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                     value={videoNameInput}
                     onChange={(e) => setVideoNameInput(e.target.value)}
                     placeholder="영상 제목 (선택, 예: 캠페인 메인 필름)"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-[13px] text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
                   />
                   <input
                     type="text"
                     value={videoThumbInput}
                     onChange={(e) => setVideoThumbInput(e.target.value)}
                     placeholder="썸네일 이미지 주소 (선택, 비우면 자동)"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-[13px] text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 {/* 영상 비율 — 쇼츠(세로)와 일반 영상(가로)을 다르게 보여 줍니다.
                     기본 '자동'은 주소의 /shorts/ 여부로 판단합니다. */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] text-zinc-400">영상 비율</span>
+                  <span className="text-[12px] text-zinc-400">영상 비율</span>
                   {(
                     [
                       { key: 'auto', label: '자동 (주소로 판단)' },
@@ -544,7 +544,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                       key={opt.key}
                       type="button"
                       onClick={() => setVideoOrientationInput(opt.key)}
-                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 text-[12px] font-semibold rounded-lg border transition-colors cursor-pointer ${
                         videoOrientationInput === opt.key
                           ? 'bg-blue-600 border-blue-500 text-white'
                           : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
@@ -558,7 +558,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                 {/* 링크 미리보기 — 실제 방문자가 보게 될 모습 (비율까지 동일) */}
                 {parsedVideoInput && (
                   <div className="pt-1">
-                    <p className="text-[10px] text-zinc-500 mb-1.5">
+                    <p className="text-[12px] text-zinc-500 mb-1.5">
                       미리보기 (방문자 화면과 동일 · {ORIENTATION_LABEL[previewOrientation]})
                     </p>
                     <div className={previewOrientation === 'portrait' ? 'max-w-[220px]' : 'max-w-sm'}>
@@ -577,7 +577,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
             {/* Uploaded Gallery Thumbnails Grid */}
             {gallery.length > 0 && (
               <div className="space-y-2 pt-2">
-                <div className="text-[11px] font-semibold text-zinc-400 flex items-center justify-between">
+                <div className="text-[12px] font-semibold text-zinc-400 flex items-center justify-between">
                   <span>첨부된 미디어 목록 (★ 대표 커버로 지정 가능)</span>
                   <span className="text-zinc-500">마우스 호버 시 삭제/커버 지정</span>
                 </div>
@@ -607,7 +607,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                           <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                             <Play className="w-6 h-6 text-white drop-shadow" />
                           </div>
-                          <span className="absolute bottom-1.5 left-1.5 bg-black/80 text-[10px] text-blue-400 font-mono px-1.5 py-0.5 rounded border border-blue-900">
+                          <span className="absolute bottom-1.5 left-1.5 bg-black/80 text-[12px] text-blue-400 font-mono px-1.5 py-0.5 rounded border border-blue-900">
                             VIDEO
                           </span>
                         </div>
@@ -619,7 +619,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
                           />
-                          <span className="absolute bottom-1.5 left-1.5 bg-black/80 text-[10px] text-zinc-300 font-mono px-1.5 py-0.5 rounded border border-zinc-800">
+                          <span className="absolute bottom-1.5 left-1.5 bg-black/80 text-[12px] text-zinc-300 font-mono px-1.5 py-0.5 rounded border border-zinc-800">
                             IMG
                           </span>
                         </div>
@@ -627,14 +627,14 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
 
                       {/* Cover Badge */}
                       {media.isCover && (
-                        <span className="absolute top-1.5 left-1.5 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                        <span className="absolute top-1.5 left-1.5 bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded shadow">
                           ★ 대표 커버
                         </span>
                       )}
 
                       {/* 영상 비율 배지 — 목록에서도 어떤 비율로 보일지 알 수 있게 */}
                       {media.type === 'video' && (
-                        <span className="absolute top-1.5 right-1.5 bg-black/85 text-[9px] text-blue-300 font-mono px-1.5 py-0.5 rounded border border-blue-900">
+                        <span className="absolute top-1.5 right-1.5 bg-black/85 text-[12px] text-blue-300 font-mono px-1.5 py-0.5 rounded border border-blue-900">
                           {orientationTextOf(media)}
                         </span>
                       )}
@@ -645,7 +645,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                           <button
                             type="button"
                             onClick={() => cycleMediaOrientation(media.id)}
-                            className="p-1.5 bg-zinc-700 hover:bg-zinc-600 text-white text-[10px] font-medium rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 bg-zinc-700 hover:bg-zinc-600 text-white text-[12px] font-medium rounded-lg transition-colors cursor-pointer"
                             title="표시 비율 바꾸기 (자동 → 세로 → 가로)"
                           >
                             비율
@@ -655,7 +655,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSetCover(media.id)}
-                            className="p-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-medium rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[12px] font-medium rounded-lg transition-colors cursor-pointer"
                             title="대표 커버로 설정"
                           >
                             커버 설정
@@ -678,7 +678,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
 
             {/* Quick Presets (Optional) */}
             <div className="pt-2 border-t border-zinc-850 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] text-zinc-500">샘플 프리셋 추가:</span>
+              <span className="text-[12px] text-zinc-500">샘플 프리셋 추가:</span>
               {presetImages.map((p, i) => (
                 <button
                   type="button"
@@ -693,7 +693,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                     };
                     setGallery((prev) => [...prev, newItem]);
                   }}
-                  className="text-[11px] px-2 py-0.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-400 hover:text-white rounded border border-zinc-800 transition-colors"
+                  className="text-[12px] px-2 py-0.5 bg-zinc-900 hover:bg-zinc-850 text-zinc-400 hover:text-white rounded border border-zinc-800 transition-colors"
                 >
                   + {p.label}
                 </button>
@@ -705,13 +705,13 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCopyPanelOpen(!isCopyPanelOpen)}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-[13px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-1.5">
                   <Copy className="w-3.5 h-3.5 text-blue-400" />
                   <span>기존 업로드 자료 복사해서 가져오기</span>
                 </span>
-                <span className="text-[11px] text-zinc-500">
+                <span className="text-[12px] text-zinc-500">
                   {isCopyPanelOpen ? '접기 ▲' : '펼치기 ▼'}
                 </span>
               </button>
@@ -719,17 +719,17 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
               {isCopyPanelOpen && (
                 <div className="p-3 rounded-lg bg-zinc-900/50 border border-zinc-800 space-y-2.5">
                   {projects.length === 0 ? (
-                    <p className="text-[11px] text-zinc-500 text-center py-2">
+                    <p className="text-[12px] text-zinc-500 text-center py-2">
                       복사할 기존 프로젝트가 없습니다.
                     </p>
                   ) : (
                     <>
                       <div className="space-y-1">
-                        <label className="text-[11px] text-zinc-400">복사할 원본 프로젝트 선택</label>
+                        <label className="text-[12px] text-zinc-400">복사할 원본 프로젝트 선택</label>
                         <select
                           value={copySourceId}
                           onChange={(e) => setCopySourceId(e.target.value)}
-                          className="w-full px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500"
+                          className="w-full px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-[13px] text-white focus:outline-none focus:border-blue-500"
                         >
                           <option value="">— 프로젝트를 선택하세요 —</option>
                           {projects.map((p) => {
@@ -745,7 +745,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
 
                       {copySourceProject && (
                         <div className="space-y-2">
-                          <div className="flex items-center justify-between text-[11px]">
+                          <div className="flex items-center justify-between text-[12px]">
                             <span className="text-zinc-400">
                               가져올 미디어:{' '}
                               <strong className="text-blue-400">
@@ -755,7 +755,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyMediaFrom(copySourceProject.id)}
-                              className="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold rounded transition-colors cursor-pointer"
+                              className="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[12px] font-bold rounded transition-colors cursor-pointer"
                             >
                               이 미디어 전체 복사
                             </button>
@@ -780,7 +780,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                         </div>
                       )}
 
-                      <p className="text-[10px] text-zinc-500 leading-relaxed">
+                      <p className="text-[12px] text-zinc-500 leading-relaxed">
                         ※ 복사된 미디어는 현재 프로젝트의 갤러리에 추가되며, 원본 프로젝트에는 영향이 없습니다.
                       </p>
                     </>
@@ -793,23 +793,23 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           {/* SECTION 2: Project Basic Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">프로젝트명 (영문/대문자 추천)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">프로젝트명 (영문/대문자 추천)</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="예: AURÉLIA BOTANICALS"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">카테고리</label>
+              <label className="text-[13px] font-semibold text-zinc-300">카테고리</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProjectCategory)}
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               >
                 {categories.map((c) => (
                   <option key={c.key} value={c.key}>
@@ -818,7 +818,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[12px] text-zinc-500">
                 카테고리 목록은 [메뉴 & 카테고리 관리] 탭에서 추가·수정할 수 있습니다.
               </p>
             </div>
@@ -826,24 +826,24 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">클라이언트명</label>
+              <label className="text-[13px] font-semibold text-zinc-300">클라이언트명</label>
               <input
                 type="text"
                 value={client}
                 onChange={(e) => setClient(e.target.value)}
                 placeholder="예: Aurélia Paris Korea"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                 required
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">제작 연도</label>
+              <label className="text-[13px] font-semibold text-zinc-300">제작 연도</label>
               <input
                 type="text"
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
                 placeholder="2026"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                 required
               />
             </div>
@@ -852,23 +852,23 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           {/* SECTION 5: Overview, Strategy */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">프로젝트 개요 (Overview)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">프로젝트 개요 (Overview)</label>
               <textarea
                 rows={3}
                 value={overview}
                 onChange={(e) => setOverview(e.target.value)}
                 placeholder="프로젝트 배경 및 목적"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">디자인 전략 (Strategy)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">디자인 전략 (Strategy)</label>
               <textarea
                 rows={3}
                 value={strategy}
                 onChange={(e) => setStrategy(e.target.value)}
                 placeholder="기획 방향 및 해결 솔루션"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -876,13 +876,13 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           {/* SECTION 5-2: Concept & Featured */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">디자인 콘셉트 (Concept)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">디자인 콘셉트 (Concept)</label>
               <input
                 type="text"
                 value={concept}
                 onChange={(e) => setConcept(e.target.value)}
                 placeholder="예: Natural Luxury & Clinical Purity"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -893,52 +893,52 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
                 onChange={(e) => setFeatured(e.target.checked)}
                 className="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer"
               />
-              <span className="text-xs text-zinc-300">대표 프로젝트로 표시</span>
+              <span className="text-[13px] text-zinc-300">대표 프로젝트로 표시</span>
             </label>
           </div>
 
           {/* SECTION 6: Tags & Tools */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">태그 (쉼표로 구분)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">태그 (쉼표로 구분)</label>
               <input
                 type="text"
                 value={tagsStr}
                 onChange={(e) => setTagsStr(e.target.value)}
                 placeholder="상세페이지, 이커머스, 전환율 +120%"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">사용 툴 (쉼표로 구분)</label>
+              <label className="text-[13px] font-semibold text-zinc-300">사용 툴 (쉼표로 구분)</label>
               <input
                 type="text"
                 value={toolsStr}
                 onChange={(e) => setToolsStr(e.target.value)}
                 placeholder="Figma, Photoshop, After Effects"
-                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
 
           {/* Submit Action */}
           <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
-            <span className="text-xs text-zinc-400">
+            <span className="text-[13px] text-zinc-400">
               {gallery.length}개의 미디어 에셋이 저장됩니다.
             </span>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                className="px-4 py-2 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
               >
                 취소
               </button>
               <button
                 type="submit"
                 disabled={isProcessingFiles}
-                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30 flex items-center gap-2 disabled:opacity-50"
+                className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30 flex items-center gap-2 disabled:opacity-50"
               >
                 {isProcessingFiles && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{projectToEdit ? '변경사항 저장하기' : '프로젝트 등록 완료'}</span>

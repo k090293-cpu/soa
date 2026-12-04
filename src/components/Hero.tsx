@@ -9,6 +9,7 @@ import { SiteImage } from './editable/SiteImage';
 import { HomeBlockShell } from './editable/HomeBlockShell';
 import { useBlockDrag } from '../hooks/useBlockDrag';
 import { HOME_BLOCK_LABELS } from '../utils/homeBlocks';
+import { HERO_IMAGE_KEY, HERO_IMAGE_FALLBACK } from '../utils/heroImage';
 
 /**
  * 메인(히어로) 화면 — 스위스/에디토리얼 그리드 버전.
@@ -134,7 +135,7 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <p
-              className="text-[13px] sm:text-sm text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line"
+              className="text-[14px] sm:text-[15px] text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line"
               style={{ wordBreak: 'keep-all' }}
             >
               <EditableText
@@ -164,9 +165,9 @@ export const Hero: React.FC = () => {
                       updateHomeContent({ capabilities: next });
                     }}
                     label={`역량 칩 ${i + 1}`}
-                    className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-ink)] border-b border-[var(--ed-hair)] pb-0.5"
+                    className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-ink)] border-b border-[var(--ed-hair)] pb-0.5"
                   />
-                  {i < arr.length - 1 && <span className="text-[var(--ed-hair)] text-[10px]">/</span>}
+                  {i < arr.length - 1 && <span className="text-[var(--ed-hair)] text-[12px]">/</span>}
                 </React.Fragment>
               ))}
             </div>
@@ -185,7 +186,7 @@ export const Hero: React.FC = () => {
                 }}
                 className="group inline-flex w-full items-center justify-between gap-3 bg-[var(--ed-ink)] px-4 py-3 text-[var(--ed-paper)] transition-colors hover:bg-[var(--ed-accent)] cursor-pointer"
               >
-                <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
+                <span className="ed-mono text-[12px] tracking-[0.16em] uppercase">
                   <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -199,7 +200,7 @@ export const Hero: React.FC = () => {
                 }}
                 className="group inline-flex w-full items-center justify-between gap-3 border border-[var(--ed-hair)] px-4 py-3 text-[var(--ed-ink)] transition-colors hover:border-[var(--ed-ink)] cursor-pointer"
               >
-                <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">
+                <span className="ed-mono text-[12px] tracking-[0.16em] uppercase">
                   <SiteText tkey="hero.cta.secondary" fallback="연락하기" label="보조 CTA 문구" />
                 </span>
                 <ArrowDown className="w-3.5 h-3.5 shrink-0 text-[var(--ed-muted)]" />
@@ -211,7 +212,7 @@ export const Hero: React.FC = () => {
       case 'heroTrust':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-muted)]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-muted)]">
               {HERO.trust.map((t, i) => (
                 <React.Fragment key={`trust-${i}`}>
                   <SiteText tkey={`hero.trust.${i}`} fallback={t} label={`신뢰 포인트 ${i + 1}`} />
@@ -245,7 +246,7 @@ export const Hero: React.FC = () => {
             e.stopPropagation();
             updateHomeContent({ heroMediaPosition: mediaPos === 'right' ? 'bottom' : 'right' });
           }}
-          className="px-1.5 h-5 rounded bg-zinc-900 border border-blue-500/60 text-blue-300 hover:text-white text-[9px] font-bold cursor-pointer whitespace-nowrap"
+          className="px-1.5 h-5 rounded bg-zinc-900 border border-blue-500/60 text-blue-300 hover:text-white text-[12px] font-bold cursor-pointer whitespace-nowrap"
           title="이미지 카드 위치를 우측 / 히어로 하단으로 전환"
         >
           {mediaPos === 'right' ? '하단으로' : '우측으로'}
@@ -260,27 +261,28 @@ export const Hero: React.FC = () => {
           }`}
         >
           <SiteImage
-            ikey="hero.media.image"
-            fallback="/images/hero_design_showcase_1794358690838.jpg"
-            label="히어로 이미지"
+            ikey={HERO_IMAGE_KEY}
+            fallback={HERO_IMAGE_FALLBACK}
+            label="이미지 넣기 / 교체"
             alt="Creative Design Studio Workspace"
+            showControlsAlways
             className="w-full h-full object-cover grayscale-[0.15] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
           />
-          <span className="absolute top-3 left-3 bg-[var(--ed-paper)] px-2 py-1 ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-ink)]">
+          <span className="absolute top-3 left-3 bg-[var(--ed-paper)] px-2 py-1 ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-ink)]">
             <SiteText tkey="hero.media.badge" fallback={HERO.mediaBadge} label="분야 배지" />
           </span>
         </div>
 
         <figcaption className="border-t border-[var(--ed-hair)] px-4 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-ink)]">
+            <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-ink)]">
               <SiteText tkey="hero.media.title" fallback={HERO.mediaTitle} label="카드 제목" />
             </span>
-            <span className="ed-mono text-[9px] text-[var(--ed-muted)]">
+            <span className="ed-mono text-[12px] text-[var(--ed-muted)]">
               <SiteText tkey="hero.media.est" fallback={HERO.mediaEst} label="카드 연도" />
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
             <SiteText tkey="hero.media.desc" fallback={HERO.mediaDesc} label="카드 설명" multiline />
           </p>
 
@@ -291,7 +293,7 @@ export const Hero: React.FC = () => {
                 e.preventDefault();
                 guardNav(() => setActiveProjectDetail(featuredProject))();
               }}
-              className="mt-3 w-full flex items-center justify-between gap-2 border-t border-[var(--ed-hair)] pt-3 ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-accent)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
+              className="mt-3 w-full flex items-center justify-between gap-2 border-t border-[var(--ed-hair)] pt-3 ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-accent)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
             >
               <SiteText tkey="hero.media.cta" fallback={HERO.mediaCta} label="카드 버튼 문구" />
               <ArrowRight className="w-3 h-3" />
@@ -317,7 +319,7 @@ export const Hero: React.FC = () => {
         {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO */}
         <div className="flex items-center justify-between gap-4 border-b border-[var(--ed-hair)] py-3.5">
           {renderHeroBlock('heroKicker')}
-          <div className="flex items-center gap-2 ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
+          <div className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
             <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO" label="상단 연도 라벨" />
             <span className="w-1 h-1 rounded-full bg-[var(--ed-accent)]" />
           </div>
@@ -368,14 +370,14 @@ export const Hero: React.FC = () => {
                   idx % 2 === 1 ? 'border-l' : ''
                 } ${idx >= 2 ? 'border-t md:border-t-0' : ''} ${idx > 0 ? 'md:border-l' : ''}`}
               >
-                <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">
+                <div className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)]">
                   <SiteText
                     tkey={`hero.fact.${idx}.label`}
                     fallback={fact.label}
                     label={`메타 ${idx + 1} 라벨`}
                   />
                 </div>
-                <div className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--ed-ink)]">
+                <div className="mt-1.5 text-[14px] font-semibold leading-snug text-[var(--ed-ink)]">
                   <SiteText
                     tkey={`hero.fact.${idx}.value`}
                     fallback={fact.value}
@@ -383,7 +385,7 @@ export const Hero: React.FC = () => {
                     multiline
                   />
                 </div>
-                <div className="mt-0.5 ed-mono text-[9px] tracking-[0.08em] text-[var(--ed-muted)] truncate">
+                <div className="mt-0.5 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-muted)] truncate">
                   <SiteText
                     tkey={`hero.fact.${idx}.sub`}
                     fallback={fact.sub}
@@ -402,7 +404,7 @@ export const Hero: React.FC = () => {
                     e.preventDefault();
                     guardNav(() => navigateTo('works'))();
                   }}
-                  className="w-full flex items-center justify-between bg-[var(--ed-ink)] text-[var(--ed-paper)] px-4 py-3 ed-mono text-[10px] tracking-[0.16em]"
+                  className="w-full flex items-center justify-between bg-[var(--ed-ink)] text-[var(--ed-paper)] px-4 py-3 ed-mono text-[12px] tracking-[0.16em]"
                 >
                   <SiteText tkey="hero.cta.primary" fallback={HERO.ctaPrimary} label="주요 CTA 문구" />
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -415,7 +417,7 @@ export const Hero: React.FC = () => {
         {/* 삭제된 블록 복원 바 (편집 모드에서만) */}
         {isHomeInlineEditMode && restorableBlocks.length > 0 && (
           <div className="mt-8 p-3 rounded-xl border border-amber-500/40 bg-amber-950/30 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-amber-300">
+            <span className="text-[12px] font-bold text-amber-300">
               삭제된 블록 {restorableBlocks.length}개
             </span>
             {restorableBlocks.map((key) => (
@@ -423,7 +425,7 @@ export const Hero: React.FC = () => {
                 key={key}
                 type="button"
                 onClick={() => restoreHomeBlock(key)}
-                className="px-2 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800/80 border border-amber-700/70 text-[11px] text-amber-200 cursor-pointer"
+                className="px-2 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800/80 border border-amber-700/70 text-[12px] text-amber-200 cursor-pointer"
                 title="이 블록을 다시 표시합니다"
               >
                 + {HOME_BLOCK_LABELS[key] || key} 복원
@@ -433,7 +435,7 @@ export const Hero: React.FC = () => {
               type="button"
               onClick={undoHomeEdit}
               disabled={!canUndo}
-              className="ml-auto px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
+              className="ml-auto px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[12px] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
               title="Ctrl/Cmd+Z"
             >
               Ctrl+Z 되돌리기

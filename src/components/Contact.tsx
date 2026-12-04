@@ -35,7 +35,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
           {/* Heading */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+              <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
                 <SiteText tkey="contact.number" fallback="07" label="CONTACT 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
@@ -61,7 +61,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
             </p>
 
             <p
-              className="mt-2 text-[13px] leading-[1.9] text-[var(--ed-muted)] whitespace-pre-line max-w-lg"
+              className="mt-2 text-[14px] leading-[1.9] text-[var(--ed-muted)] whitespace-pre-line max-w-lg"
               style={{ wordBreak: 'keep-all' }}
             >
               <EditableText
@@ -78,18 +78,18 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
             <div className="border-t-2 border-[var(--ed-ink)]">
               {/* Email */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.email" fallback="EMAIL" label="이메일 라벨" />
                 </span>
                 <a
                   href={`mailto:${config.email}`}
-                  className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
+                  className="flex-1 min-w-0 text-[14px] sm:text-[15px] font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
                 >
                   {config.email}
                 </a>
                 <button
                   onClick={handleCopyEmail}
-                  className="shrink-0 flex items-center gap-1 border border-[var(--ed-hair)] px-2 py-1 ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-soft)] hover:border-[var(--ed-ink)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
+                  className="shrink-0 flex items-center gap-1 border border-[var(--ed-hair)] px-2 py-1 ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-soft)] hover:border-[var(--ed-ink)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer"
                   title="이메일 복사"
                 >
                   {copiedEmail ? <Check className="w-3 h-3 text-[var(--ed-accent)]" /> : <Copy className="w-3 h-3" />}
@@ -99,16 +99,16 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
 
               {/* Phone */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.phone" fallback="PHONE" label="전화 라벨" />
                 </span>
                 <a
                   href={`tel:${config.phone.replace(/[^0-9+]/g, '')}`}
-                  className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
+                  className="flex-1 min-w-0 text-[14px] sm:text-[15px] font-medium text-[var(--ed-ink)] truncate hover:text-[var(--ed-accent)] transition-colors"
                 >
                   {config.phone}
                 </a>
-                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">
+                <span className="shrink-0 ed-mono text-[12px] text-[var(--ed-muted)]">
                   <SiteText
                     tkey="contact.phoneHours"
                     fallback="평일 09:00 — 18:00"
@@ -119,17 +119,17 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
 
               {/* Location */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.base" fallback="BASE" label="거주지 라벨" />
                 </span>
-                <span className="flex-1 min-w-0 text-[13px] sm:text-sm font-medium text-[var(--ed-ink)] truncate">
+                <span className="flex-1 min-w-0 text-[14px] sm:text-[15px] font-medium text-[var(--ed-ink)] truncate">
                   <SiteText
                     tkey="contact.locationValue"
                     fallback={CONTACT_COPY.locationValue}
                     label="거주지 값"
                   />
                 </span>
-                <span className="shrink-0 ed-mono text-[9px] text-[var(--ed-muted)]">
+                <span className="shrink-0 ed-mono text-[12px] text-[var(--ed-muted)]">
                   <SiteText
                     tkey="contact.locationNote"
                     fallback={`${CONTACT_COPY.locationLabel} · 제주 기반`}
@@ -143,7 +143,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
             <div className="mt-6 border border-[var(--ed-hair)] bg-[var(--ed-panel)] p-4">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] shrink-0" />
-                <span className="ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-accent)]">
+                <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-accent)]">
                   <SiteText
                     tkey="contact.pledgeTitle"
                     fallback={CONTACT_COPY.pledgeTitle}
@@ -151,7 +151,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
                   />
                 </span>
               </div>
-              <p className="mt-2 text-[11px] leading-[1.8] text-[var(--ed-muted)] whitespace-pre-line">
+              <p className="mt-2 text-[12px] leading-[1.8] text-[var(--ed-muted)] whitespace-pre-line">
                 <EditableText
                   value={contactData.responsePledge || CONTACT_COPY.pledgeText}
                   onSave={(v) => updateContactContent({ responsePledge: v })}

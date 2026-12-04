@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
               <span className="text-[var(--ed-accent)]">.</span>
             </div>
 
-            <div className="ed-mono text-[9px] tracking-[0.18em] text-[var(--ed-muted)]">
+            <div className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)]">
               <SiteText
                 tkey="footer.role"
                 fallback="VISUAL & VIDEO DESIGNER — JEJU, KR"
@@ -50,16 +50,16 @@ export const Footer: React.FC = () => {
               />
             </div>
 
-            <p className="text-[11px] leading-[1.9] text-[var(--ed-muted)] max-w-sm">
+            <p className="text-[12px] leading-[1.9] text-[var(--ed-muted)] max-w-sm">
               <SiteText
                 tkey="footer.desc"
-                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 6년 5개월을 일했습니다."
+                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 6년 2개월을 일했습니다."
                 label="브랜드 소개"
                 multiline
               />
             </p>
 
-            <div className="ed-mono text-[9px] leading-[1.9] tracking-[0.04em] text-[var(--ed-muted)] space-y-1">
+            <div className="ed-mono text-[12px] leading-[1.9] tracking-[0.04em] text-[var(--ed-muted)] space-y-1">
               <p>
                 <SiteText tkey="footer.bizNo" fallback="대표: 김소아" label="대표 정보" />
               </p>
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
                       e.preventDefault();
                       guardNav(() => navigateTo(item.page))();
                     }}
-                    className="text-[11px] text-[var(--ed-soft)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
+                    className="text-[12px] text-[var(--ed-soft)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
                   >
                     <SiteText tkey={`footer.nav.${item.page}`} fallback={item.fallback} label={`푸터 ${item.page}`} />
                   </a>
@@ -103,7 +103,7 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-1.5">
               {SERVICE_ITEMS.map((item, idx) => (
-                <li key={idx} className="ed-mono text-[10px] leading-relaxed tracking-[0.01em] text-[var(--ed-muted)]">
+                <li key={idx} className="ed-mono text-[12px] leading-relaxed tracking-[0.01em] text-[var(--ed-muted)]">
                   <SiteText tkey={`footer.service.${idx}`} fallback={item} label={`푸터 서비스${idx + 1}`} multiline />
                 </li>
               ))}
@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Strip */}
-        <div className="mt-10 pt-5 border-t border-[var(--ed-hair)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 ed-mono text-[9px] tracking-[0.1em] text-[var(--ed-muted)]">
+        <div className="mt-10 pt-5 border-t border-[var(--ed-hair)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-muted)]">
           <div>
             <SiteText
               tkey="footer.copyright"
@@ -133,7 +133,7 @@ export const Footer: React.FC = () => {
                   setIsAdminModalOpen(true);
                 }
               }}
-              className="flex items-center gap-1.5 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
+              className="flex items-center gap-1.5 text-[12px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
               {isAdminLoggedIn ? <ShieldCheck className="w-3 h-3 text-[var(--ed-accent)]" /> : <Lock className="w-3 h-3" />}
               <span>
@@ -155,7 +155,7 @@ export const Footer: React.FC = () => {
                   handleScrollTop();
                 }
               }}
-              className="flex items-center gap-1 text-[9px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
+              className="flex items-center gap-1 text-[12px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] transition-colors cursor-pointer ed-mono"
             >
               <SiteText tkey="footer.toTop" fallback="맨 위로" label="맨위로 버튼" />
               <ArrowUp className="w-3 h-3" />

@@ -117,8 +117,8 @@ export const LayerPanel: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse" />
             <div>
-              <strong className="text-white text-xs block">홈 직접 편집 · 커스텀 레이어</strong>
-              <span className="text-[11px] text-zinc-400">
+              <strong className="text-white text-[13px] block">홈 직접 편집 · 커스텀 레이어</strong>
+              <span className="text-[12px] text-zinc-400">
                 홈이 옆에 표시됩니다. 글자를 클릭해 바로 수정하고, 레이어를 추가/이동/삭제하세요.
               </span>
             </div>
@@ -126,7 +126,7 @@ export const LayerPanel: React.FC = () => {
 
           <button
             onClick={() => setIsHomeInlineEditMode(!isHomeInlineEditMode)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
+            className={`px-3 py-1.5 rounded-lg text-[13px] font-bold border transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               isHomeInlineEditMode
                 ? 'bg-blue-600 border-blue-500 text-white shadow-md'
                 : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
@@ -138,7 +138,7 @@ export const LayerPanel: React.FC = () => {
         </div>
 
         {imageError && (
-          <p className="text-[11px] text-red-400 bg-red-950/40 border border-red-900/60 rounded-lg px-2.5 py-1.5">
+          <p className="text-[12px] text-red-400 bg-red-950/40 border border-red-900/60 rounded-lg px-2.5 py-1.5">
             {imageError}
           </p>
         )}
@@ -147,7 +147,7 @@ export const LayerPanel: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           <button
             onClick={() => handleAddLayer('text')}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <Type className="w-3.5 h-3.5" />
@@ -155,7 +155,7 @@ export const LayerPanel: React.FC = () => {
           </button>
           <button
             onClick={() => handleAddLayer('badge')}
-            className="px-3 py-1.5 bg-amber-950/60 hover:bg-amber-900/70 text-amber-300 border border-amber-800/80 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 bg-amber-950/60 hover:bg-amber-900/70 text-amber-300 border border-amber-800/80 text-[13px] font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <Badge className="w-3.5 h-3.5" />
@@ -163,7 +163,7 @@ export const LayerPanel: React.FC = () => {
           </button>
           <button
             onClick={() => handleAddLayer('image')}
-            className="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800/80 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800/80 text-[13px] font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <ImageIcon className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export const LayerPanel: React.FC = () => {
               onClick={() => {
                 if (confirm(`레이어 ${layers.length}개를 모두 삭제하시겠습니까?`)) resetHomeLayers();
               }}
-              className="ml-auto px-2.5 py-1.5 bg-zinc-900 hover:bg-red-950 text-zinc-500 hover:text-red-400 border border-zinc-800 text-[11px] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+              className="ml-auto px-2.5 py-1.5 bg-zinc-900 hover:bg-red-950 text-zinc-500 hover:text-red-400 border border-zinc-800 text-[12px] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
             >
               <Trash2 className="w-3 h-3" />
               <span>전체 삭제</span>
@@ -196,14 +196,14 @@ export const LayerPanel: React.FC = () => {
       {layers.length === 0 ? (
         <div className="p-10 text-center rounded-2xl bg-zinc-950 border border-dashed border-zinc-850 space-y-2">
           <Layers className="w-6 h-6 text-zinc-600 mx-auto" />
-          <p className="text-xs text-zinc-500">아직 만든 레이어가 없습니다.</p>
-          <p className="text-[11px] text-zinc-600">
+          <p className="text-[13px] text-zinc-500">아직 만든 레이어가 없습니다.</p>
+          <p className="text-[12px] text-zinc-600">
             위 버튼으로 텍스트·배지·이미지 레이어를 추가해 홈 화면 위에 배치해 보세요.
           </p>
         </div>
       ) : (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] text-zinc-500">
+          <div className="flex items-center justify-between text-[12px] text-zinc-500">
             <span>레이어 목록 · 총 {layers.length}개</span>
             <span>홈에서 드래그해 위치를 옮길 수 있습니다</span>
           </div>
@@ -233,10 +233,10 @@ export const LayerPanel: React.FC = () => {
                       <Icon className="w-3.5 h-3.5" />
                     </span>
                     <span className="min-w-0">
-                      <span className="text-[10px] font-mono text-zinc-500 block leading-none">
+                      <span className="text-[12px] font-mono text-zinc-500 block leading-none">
                         {meta.label} #{idx + 1}
                       </span>
-                      <span className="text-xs text-zinc-200 truncate block">
+                      <span className="text-[13px] text-zinc-200 truncate block">
                         {layer.type === 'image'
                           ? layer.content
                             ? '업로드된 이미지'
@@ -315,12 +315,12 @@ export const LayerPanel: React.FC = () => {
                     {/* 문구 */}
                     {layer.type !== 'image' && (
                       <div className="space-y-1">
-                        <label className="text-[11px] text-zinc-400">문구</label>
+                        <label className="text-[12px] text-zinc-400">문구</label>
                         <textarea
                           value={layer.content}
                           onChange={(e) => updateHomeLayer(layer.id, { content: e.target.value })}
                           rows={2}
-                          className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500 resize-y"
+                          className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500 resize-y"
                         />
                       </div>
                     )}
@@ -328,11 +328,11 @@ export const LayerPanel: React.FC = () => {
                     {/* 이미지 URL */}
                     {layer.type === 'image' && (
                       <div className="space-y-1">
-                        <label className="text-[11px] text-zinc-400">이미지</label>
+                        <label className="text-[12px] text-zinc-400">이미지</label>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleReplaceImage(layer.id)}
-                            className="px-2.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-[11px] rounded-lg cursor-pointer"
+                            className="px-2.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-[12px] rounded-lg cursor-pointer"
                           >
                             파일 선택
                           </button>
@@ -341,7 +341,7 @@ export const LayerPanel: React.FC = () => {
                             value={layer.content.startsWith('data:') ? '(업로드된 파일)' : layer.content}
                             onChange={(e) => updateHomeLayer(layer.id, { content: e.target.value })}
                             placeholder="또는 이미지 URL 입력"
-                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-200 focus:outline-none focus:border-blue-500"
+                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[12px] text-zinc-200 focus:outline-none focus:border-blue-500"
                           />
                         </div>
                       </div>
@@ -350,7 +350,7 @@ export const LayerPanel: React.FC = () => {
                     {/* 슬라이더 그룹 */}
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>가로 위치</span>
                           <span className="font-mono">{layer.x.toFixed(0)}%</span>
                         </label>
@@ -364,7 +364,7 @@ export const LayerPanel: React.FC = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>세로 위치</span>
                           <span className="font-mono">{layer.y.toFixed(0)}%</span>
                         </label>
@@ -378,7 +378,7 @@ export const LayerPanel: React.FC = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>너비</span>
                           <span className="font-mono">{layer.width.toFixed(0)}%</span>
                         </label>
@@ -392,7 +392,7 @@ export const LayerPanel: React.FC = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>글자 크기</span>
                           <span className="font-mono">{layer.fontSize}px</span>
                         </label>
@@ -406,7 +406,7 @@ export const LayerPanel: React.FC = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>회전</span>
                           <span className="font-mono">{layer.rotation}°</span>
                         </label>
@@ -420,7 +420,7 @@ export const LayerPanel: React.FC = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] text-zinc-500 flex justify-between">
+                        <label className="text-[12px] text-zinc-500 flex justify-between">
                           <span>투명도</span>
                           <span className="font-mono">{layer.opacity}%</span>
                         </label>
@@ -438,7 +438,7 @@ export const LayerPanel: React.FC = () => {
                     {/* 스타일 옵션 */}
                     <div className="flex flex-wrap items-center gap-2">
                       {layer.type !== 'image' && (
-                        <label className="flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer">
+                        <label className="flex items-center gap-1.5 text-[12px] text-zinc-400 cursor-pointer">
                           <span>색상</span>
                           <input
                             type="color"
@@ -454,7 +454,7 @@ export const LayerPanel: React.FC = () => {
                           <button
                             key={a}
                             onClick={() => updateHomeLayer(layer.id, { align: a })}
-                            className={`px-2 py-1 text-[10px] rounded cursor-pointer ${
+                            className={`px-2 py-1 text-[12px] rounded cursor-pointer ${
                               layer.align === a ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:text-white'
                             }`}
                           >
@@ -465,7 +465,7 @@ export const LayerPanel: React.FC = () => {
 
                       <button
                         onClick={() => updateHomeLayer(layer.id, { bold: !layer.bold })}
-                        className={`px-2 py-1 text-[10px] font-bold rounded-lg border cursor-pointer ${
+                        className={`px-2 py-1 text-[12px] font-bold rounded-lg border cursor-pointer ${
                           layer.bold
                             ? 'bg-blue-600 border-blue-500 text-white'
                             : 'bg-zinc-900 border-zinc-800 text-zinc-400'

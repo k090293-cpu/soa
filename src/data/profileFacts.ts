@@ -2,7 +2,7 @@
  * 포트폴리오에 쓰는 실제 경력·학력·툴 정보.
  *
  * 홈의 About 요약과 ABOUT 페이지가 같은 값을 쓰도록 한곳에 모았습니다.
- * (크리에이터링크 소개 페이지의 경력표 기준 · 총 6년 5개월)
+ * (경력표 기준 · 총 6년 2개월 — 2025년 11월 기준)
  */
 
 export interface CareerItem {
@@ -15,18 +15,18 @@ export interface CareerItem {
 
 export const CAREER_PRIMARY: CareerItem[] = [
   {
-    period: '2022.05 — 2025.11',
-    duration: '3년 7개월',
+    period: '2022.08 — 2025.11',
+    duration: '3년 4개월',
     company: '(주)더캐슬',
-    role: '디자인 · 웹/콘텐츠',
-    desc: '가구 브랜드 유캐슬·유씨엠에서 상세페이지, 이벤트 배너·팝업, 시즌 프로모션 페이지, 쇼츠 영상을 만들었습니다. 포트폴리오의 가구 상세페이지 13건과 프로모션 배너 대부분이 이 시기 작업입니다.',
+    role: '디자인팀 사원',
+    desc: '자사 쇼핑몰 및 브랜드 사이트 웹디자인을 총괄했습니다. 메인·이벤트·상세페이지·배너·팝업 등 다양한 프로모션 디자인을 기획·제작하고, 브랜드 톤앤매너에 맞춘 디자인 가이드라인 수립과 운영 효율성을 고려한 웹디자인 관리·유지보수를 맡았습니다. 광고용 영상과 SNS용 쇼츠 콘텐츠 기획·촬영·편집도 직접 했습니다.',
   },
   {
     period: '2020.09 — 2021.10',
     duration: '1년 2개월',
     company: 'MOAMO',
-    role: '디자인 · 콘텐츠 제작',
-    desc: '아동복 브랜드 MOAMO에서 시즌 프로모션 배너, 룩북, 앱 이벤트 이미지를 제작했습니다. 데님 룩북과 하트 플리스·아이스크림 트랙수트 프로모션이 이때 작업입니다.',
+    role: '웹디자인팀 사원',
+    desc: '상품 상세페이지·배너·홍보팝업 디자인과 기초적인 웹 퍼블리싱을 맡았습니다. 오픈마켓·키디키디·네이버 스토어와 담당 사이트 업로드 작업, 사진 촬영 보조를 함께 했습니다.',
   },
 ];
 
@@ -38,6 +38,11 @@ export const CAREER_EARLIER = [
 
 export const EDUCATION = [
   {
+    period: '2015.03 — 2016.02',
+    school: '동아방송예술대학교',
+    major: '방송연예계열 예능 전공 중퇴',
+  },
+  {
     period: '2012.03 — 2014.02',
     school: '용인송담대학교',
     major: '시각디자인과 졸업',
@@ -45,7 +50,7 @@ export const EDUCATION = [
   {
     period: '2012',
     school: '경인여자고등학교',
-    major: '시각디자인 전공 졸업',
+    major: '졸업',
   },
 ];
 
@@ -65,10 +70,13 @@ export const TOOLS = [
   },
 ];
 
+/** 총 실무 경력 (경력표 합계) */
+export const TOTAL_CAREER = '6년 2개월';
+
 /** 홈 히어로 하단 메타 바 — 이름 · 경력 · 주요 분야 · 거주지 */
 export const HERO_FACTS = [
   { label: 'NAME', value: '김소아', sub: 'KIM SOA' },
-  { label: 'EXPERIENCE', value: '6년 5개월', sub: 'SINCE 2018' },
+  { label: 'EXPERIENCE', value: TOTAL_CAREER, sub: 'SINCE 2018' },
   { label: 'FIELDS', value: '상세페이지 · 배너 · 숏폼 · AI', sub: 'DETAIL / PROMOTION / VIDEO / AI' },
   { label: 'BASE', value: '제주시', sub: 'JEJU, KR' },
 ];

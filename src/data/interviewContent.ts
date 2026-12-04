@@ -24,21 +24,21 @@ export const isLegacyAgencyText = (value?: string): boolean =>
   !!value && /견적|외주|세금계산서|착수금|계약서|의뢰|프로젝트 문의|문의 접수/.test(value);
 
 /** 상단 안내 배너 (외주 문구가 저장본에 남아 있으면 이 문구로 보여 줍니다) */
-export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 6년 5개월 · 상세페이지 · 배너 · 숏폼';
+export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 6년 2개월 · 상세페이지 · 배너 · 숏폼';
 
 /** 히어로(메인 첫 화면) 문구 */
 export const HERO = {
   kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER',
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
-    '가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 5개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
+    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 2개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
   capabilities: [
     '01. DETAIL PAGE',
     '02. EVENT BANNER',
     '03. SHORT-FORM VIDEO',
     '04. AI VIDEO & VISUAL',
   ],
-  trust: ['상세페이지·배너 실무 6년 5개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
+  trust: ['상세페이지·배너 실무 6년 2개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
   ctaPrimary: '포트폴리오 보기',
   ctaSecondary: '경력·소개 보기',
   mediaTitle: 'DESIGNER SO.A PORTFOLIO',

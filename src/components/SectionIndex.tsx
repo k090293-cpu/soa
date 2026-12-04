@@ -87,7 +87,7 @@ export const SectionIndex: React.FC = () => {
 
             <div className="mt-8 flex items-end justify-between">
               <Asterisk className="w-12 h-12 md:w-16 md:h-16 text-[var(--ed-accent)]" />
-              <span className="ed-mono text-[10px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
+              <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
                 <SiteText
                   tkey="index.sub"
                   fallback={'SELECTED CATEGORIES\n01 — 04'}
@@ -111,7 +111,7 @@ export const SectionIndex: React.FC = () => {
                   }}
                   className="group w-full grid grid-cols-[34px_1fr_auto] md:grid-cols-[52px_1fr_auto] items-center gap-3 md:gap-6 border-t border-[var(--ed-hair)] py-5 md:py-7 px-2 md:px-4 text-left transition-colors duration-200 hover:bg-[var(--ed-ink)] cursor-pointer"
                 >
-                  <span className="ed-mono text-[10px] md:text-[11px] tracking-[0.12em] text-[var(--ed-accent)] group-hover:text-[var(--ed-paper)] transition-colors">
+                  <span className="ed-mono text-[12px] md:text-[12px] tracking-[0.12em] text-[var(--ed-accent)] group-hover:text-[var(--ed-paper)] transition-colors">
                     <SiteText
                       tkey={`index.${row.key}.no`}
                       fallback={row.no}
@@ -124,11 +124,11 @@ export const SectionIndex: React.FC = () => {
                       <span className="font-display text-lg md:text-[1.6rem] font-bold tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-paper)] transition-colors">
                         <SiteText tkey={`index.${row.key}.title`} fallback={row.title} label={`INDEX ${row.no} 제목`} />
                       </span>
-                      <span className="ed-mono text-[9px] md:text-[10px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/70 transition-colors">
+                      <span className="ed-mono text-[12px] md:text-[12px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/70 transition-colors">
                         <SiteText tkey={`index.${row.key}.en`} fallback={row.en} label={`INDEX ${row.no} 영문`} />
                       </span>
                     </span>
-                    <span className="mt-1 block text-[11px] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/60 transition-colors">
+                    <span className="mt-1 block text-[12px] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/60 transition-colors">
                       <SiteText
                         tkey={`index.${row.key}.note`}
                         fallback={row.note}
@@ -137,7 +137,7 @@ export const SectionIndex: React.FC = () => {
                     </span>
                   </span>
 
-                  <span className="flex items-center gap-2 ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)] transition-colors shrink-0">
+                  <span className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)] transition-colors shrink-0">
                     <span className="hidden sm:inline">
                       <SiteText tkey="index.view" fallback="VIEW WORKS" label="INDEX 행 버튼" />
                     </span>

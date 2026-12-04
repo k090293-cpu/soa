@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Breadcrumb & Page Header */}
         <div className="space-y-4 max-w-4xl">
-          <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-zinc-400">
             <a
               href="#home"
               onClick={(e) => {
@@ -71,7 +71,7 @@ export const AboutPage: React.FC = () => {
         {/* Narrative & Studio Philosophy Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-t border-zinc-850 pt-16">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
+            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>
                 <SiteText
@@ -91,7 +91,7 @@ export const AboutPage: React.FC = () => {
               />
             </h2>
 
-            <div className="space-y-4 text-sm text-zinc-400 leading-relaxed whitespace-pre-line">
+            <div className="space-y-4 text-[15px] text-zinc-400 leading-relaxed whitespace-pre-line">
               <p>
                 <EditableText
                   value={aboutData.philosophyText1 || ''}
@@ -118,12 +118,12 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-4 text-xs">
+            <div className="pt-2 flex flex-wrap gap-4 text-[13px]">
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="font-bold text-white text-base font-display">
-                  <SiteText tkey="aboutPage.stat.0.value" fallback="6년 5개월" label="통계 1 값" />
+                  <SiteText tkey="aboutPage.stat.0.value" fallback="6년 2개월" label="통계 1 값" />
                 </div>
-                <div className="text-zinc-400 text-xs mt-0.5">
+                <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
                     tkey="aboutPage.stat.0.label"
                     fallback="브랜드 사내 디자인 실무"
@@ -135,7 +135,7 @@ export const AboutPage: React.FC = () => {
                 <div className="font-bold text-white text-base font-display">
                   <SiteText tkey="aboutPage.stat.1.value" fallback="5개사" label="통계 2 값" />
                 </div>
-                <div className="text-zinc-400 text-xs mt-0.5">
+                <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
                     tkey="aboutPage.stat.1.label"
                     fallback="거쳐온 브랜드 사내 디자인"
@@ -147,7 +147,7 @@ export const AboutPage: React.FC = () => {
                 <div className="font-bold text-white text-base font-display">
                   <SiteText tkey="aboutPage.stat.2.value" fallback="3개 분야" label="통계 3 값" />
                 </div>
-                <div className="text-zinc-400 text-xs mt-0.5">
+                <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
                     tkey="aboutPage.stat.2.label"
                     fallback="상세페이지 · 배너 · 숏폼 영상"
@@ -170,14 +170,14 @@ export const AboutPage: React.FC = () => {
                 />
               </div>
               <div className="p-4 space-y-1">
-                <div className="text-xs font-bold text-white">
+                <div className="text-[13px] font-bold text-white">
                   <SiteText
                     tkey="aboutPage.photo.name"
                     fallback="KIM SOA — VISUAL & VIDEO DESIGNER"
                     label="사진 이름 라벨"
                   />
                 </div>
-                <div className="text-[11px] text-zinc-500">
+                <div className="text-[12px] text-zinc-500">
                   <SiteText
                     tkey="aboutPage.photo.desc"
                     fallback="기획 · 디자인 · 영상 편집을 직접 진행하고, 생성형 AI로 시안·에셋 제작을 앞당기는 디자이너"
@@ -193,7 +193,7 @@ export const AboutPage: React.FC = () => {
         {/* Career & Experience Timeline */}
         <div className="space-y-8 border-t border-zinc-850 pt-16">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
+            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>
                 <SiteText
@@ -206,11 +206,11 @@ export const AboutPage: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               <SiteText
                 tkey="aboutPage.career.title"
-                fallback="실무 경력 6년 5개월"
+                fallback="실무 경력 6년 2개월"
                 label="경력 제목"
               />
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.career.desc"
                 fallback="가구와 아동복 브랜드의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼 영상을 직접 만들어 왔습니다."
@@ -227,28 +227,28 @@ export const AboutPage: React.FC = () => {
                 className="p-6 md:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-colors flex flex-col md:flex-row md:items-start justify-between gap-6"
               >
                 <div className="md:w-1/4 space-y-1 shrink-0">
-                  <span className="font-mono text-xs font-bold text-blue-400 block">
+                  <span className="font-mono text-[13px] font-bold text-blue-400 block">
                     <SiteText
                       tkey={`about.career.${idx}.period`}
                       fallback={item.period}
                       label={`경력 ${idx + 1} 기간`}
                     />
                   </span>
-                  <strong className="text-sm font-bold text-white block">
+                  <strong className="text-[15px] font-bold text-white block">
                     <SiteText
                       tkey={`about.career.${idx}.company`}
                       fallback={item.company}
                       label={`경력 ${idx + 1} 회사`}
                     />
                   </strong>
-                  <span className="text-xs text-zinc-400 block">
+                  <span className="text-[13px] text-zinc-400 block">
                     <SiteText
                       tkey={`about.career.${idx}.role`}
                       fallback={item.role}
                       label={`경력 ${idx + 1} 역할`}
                     />
                   </span>
-                  <span className="inline-block mt-1 text-[11px] font-mono text-zinc-500 border border-zinc-800 rounded px-1.5 py-0.5">
+                  <span className="inline-block mt-1 text-[12px] font-mono text-zinc-500 border border-zinc-800 rounded px-1.5 py-0.5">
                     <SiteText
                       tkey={`about.career.${idx}.duration`}
                       fallback={item.duration}
@@ -257,7 +257,7 @@ export const AboutPage: React.FC = () => {
                   </span>
                 </div>
                 <div className="md:w-3/4">
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  <p className="text-[13px] sm:text-[15px] text-zinc-300 leading-relaxed">
                     <SiteText
                       tkey={`about.career.${idx}.desc`}
                       fallback={item.desc}
@@ -272,14 +272,14 @@ export const AboutPage: React.FC = () => {
 
           {/* 이전 경력 — 기간·회사만 간단히 */}
           <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
-            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
+            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[12px] font-bold text-zinc-400 tracking-wider">
               <SiteText tkey="aboutPage.earlier.title" fallback="이전 경력" label="이전 경력 제목" />
             </div>
             <ul className="divide-y divide-zinc-800/60">
               {earlierCareer.map((item, idx) => (
                 <li
                   key={item.company}
-                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]"
                 >
                   <span className="font-mono text-zinc-400 w-[150px] shrink-0">
                     <SiteText
@@ -295,7 +295,7 @@ export const AboutPage: React.FC = () => {
                       label={`이전 경력 ${idx + 1} 회사`}
                     />
                   </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
+                  <span className="font-mono text-[12px] text-zinc-500">
                     <SiteText
                       tkey={`about.earlier.${idx}.duration`}
                       fallback={item.duration}
@@ -309,14 +309,14 @@ export const AboutPage: React.FC = () => {
 
           {/* 학력 */}
           <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
-            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[11px] font-bold text-zinc-400 tracking-wider">
+            <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[12px] font-bold text-zinc-400 tracking-wider">
               <SiteText tkey="aboutPage.edu.title" fallback="학력" label="학력 제목" />
             </div>
             <ul className="divide-y divide-zinc-800/60">
               {education.map((item, idx) => (
                 <li
                   key={item.school}
-                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]"
                 >
                   <span className="font-mono text-zinc-400 w-[150px] shrink-0">
                     <SiteText
@@ -332,7 +332,7 @@ export const AboutPage: React.FC = () => {
                       label={`학력 ${idx + 1} 학교`}
                     />
                   </span>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[12px] text-zinc-500">
                     <SiteText
                       tkey={`about.edu.${idx}.major`}
                       fallback={item.major}
@@ -348,7 +348,7 @@ export const AboutPage: React.FC = () => {
         {/* Core Strengths Grid */}
         <div className="space-y-8 border-t border-zinc-850 pt-16">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
+            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>
                 <SiteText
@@ -365,7 +365,7 @@ export const AboutPage: React.FC = () => {
                 label="역량 제목"
               />
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.strengths.desc"
                 fallback="브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다. 여기에 생성형 AI를 붙여 시안과 에셋 제작 속도를 더했습니다."
@@ -381,7 +381,7 @@ export const AboutPage: React.FC = () => {
                 key={item.id}
                 className="p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-3"
               >
-                <span className="font-mono text-xs font-bold text-blue-400 block">
+                <span className="font-mono text-[13px] font-bold text-blue-400 block">
                   <EditableText
                     value={item.number}
                     onSave={(v) => updateAboutStrength(item.id, { number: v })}
@@ -396,7 +396,7 @@ export const AboutPage: React.FC = () => {
                     label="역량 제목"
                   />
                 </h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-[13px] text-zinc-400 leading-relaxed">
                   <EditableText
                     value={item.desc}
                     onSave={(v) => updateAboutStrength(item.id, { desc: v })}
@@ -412,7 +412,7 @@ export const AboutPage: React.FC = () => {
         {/* Specialized Software Matrix */}
         <div className="space-y-8 border-t border-zinc-850 pt-16">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-400 tracking-wider">
+            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-blue-400 tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               <span>
                 <SiteText
@@ -429,7 +429,7 @@ export const AboutPage: React.FC = () => {
                 label="툴 제목"
               />
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.tools.desc"
                 fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 생성형 AI로 시안·영상 에셋을 먼저 만들고, 최종 편집은 직접 합니다."
@@ -443,14 +443,14 @@ export const AboutPage: React.FC = () => {
             {toolMatrix.map((tool, idx) => (
               <div key={idx} className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-white">
+                  <h4 className="text-[15px] font-bold text-white">
                     <SiteText
                       tkey={`about.tool.${idx}.name`}
                       fallback={tool.name}
                       label={`툴 ${idx + 1} 이름`}
                     />
                   </h4>
-                  <span className="text-[11px] font-mono font-semibold text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-900/50">
+                  <span className="text-[12px] font-mono font-semibold text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-900/50">
                     <SiteText
                       tkey={`about.tool.${idx}.level`}
                       fallback={tool.level}
@@ -458,7 +458,7 @@ export const AboutPage: React.FC = () => {
                     />
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-[13px] text-zinc-400 leading-relaxed">
                   <SiteText
                     tkey={`about.tool.${idx}.desc`}
                     fallback={tool.desc}
@@ -481,7 +481,7 @@ export const AboutPage: React.FC = () => {
                 label="ABOUT 하단 CTA 제목"
               />
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.cta.desc"
                 fallback="채용·면접 관련 연락은 CONTACT에 있는 이메일이나 전화로 주시면 확인 후 회신드립니다."
@@ -497,7 +497,7 @@ export const AboutPage: React.FC = () => {
                 e.preventDefault();
                 navigateTo('works');
               }}
-              className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
+              className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 whitespace-nowrap"
             >
               <SiteText tkey="aboutPage.cta.primary" fallback="포트폴리오 보기" label="ABOUT CTA 버튼" />
               <ArrowUpRight className="w-4 h-4" />
@@ -508,7 +508,7 @@ export const AboutPage: React.FC = () => {
                 e.preventDefault();
                 navigateTo('contact');
               }}
-              className="px-5 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+              className="px-5 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[13px] font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
             >
               <SiteText tkey="aboutPage.cta.secondary" fallback="연락처 보기" label="ABOUT 보조 버튼" />
             </a>

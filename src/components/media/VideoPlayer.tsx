@@ -82,12 +82,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         className={`${aspectClassName} w-full rounded-2xl border border-zinc-800 bg-zinc-950 flex flex-col items-center justify-center gap-3 p-6 text-center ${className}`}
       >
         <Film className="w-8 h-8 text-zinc-600" />
-        <p className="text-xs text-zinc-400">영상 링크를 재생할 수 없습니다.</p>
+        <p className="text-[13px] text-zinc-400">영상 링크를 재생할 수 없습니다.</p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-blue-400 hover:text-blue-300 underline underline-offset-2"
+          className="text-[13px] text-blue-400 hover:text-blue-300 underline underline-offset-2"
         >
           원본 링크 열기
         </a>
@@ -169,10 +169,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
       {/* 하단: 재생 안내 + 제공자 표시 */}
       <div className="absolute bottom-0 inset-x-0 flex items-end justify-between gap-3 p-4 text-left">
-        <span className="text-xs font-semibold text-white drop-shadow">
+        <span className="text-[13px] font-semibold text-white drop-shadow">
           영상 재생하기
         </span>
-        <span className="text-[10px] font-mono text-zinc-300 bg-black/70 backdrop-blur-md px-2 py-1 rounded border border-zinc-700">
+        <span className="text-[12px] font-mono text-zinc-300 bg-black/70 backdrop-blur-md px-2 py-1 rounded border border-zinc-700">
           {VIDEO_PROVIDER_LABEL[info.provider]}
         </span>
       </div>

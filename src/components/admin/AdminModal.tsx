@@ -4,6 +4,7 @@ import { Project } from '../../types';
 import { ProjectFormModal } from './ProjectFormModal';
 import { MenuContentEditor } from './MenuContentEditor';
 import { LayerPanel } from './LayerPanel';
+import { HeroImageEditor } from './HeroImageEditor';
 import { HomePage } from '../../pages/HomePage';
 import {
   Lock,
@@ -246,9 +247,9 @@ export const AdminModal: React.FC = () => {
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <h3 className="text-[15px] font-bold text-white flex items-center gap-2">
                   <span>스튜디오 관리자 모드</span>
-                  <span className="text-[11px] font-mono text-blue-400 font-normal">ADMIN PANEL</span>
+                  <span className="text-[12px] font-mono text-blue-400 font-normal">ADMIN PANEL</span>
                 </h3>
               </div>
             </div>
@@ -258,7 +259,7 @@ export const AdminModal: React.FC = () => {
                 <>
                   <button
                     onClick={() => setIsScreenEditMode(true)}
-                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 cursor-pointer text-zinc-400 hover:text-white bg-zinc-900 border-zinc-800 hover:bg-zinc-800"
+                    className="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold border transition-colors flex items-center gap-1.5 cursor-pointer text-zinc-400 hover:text-white bg-zinc-900 border-zinc-800 hover:bg-zinc-800"
                     title="실제 사이트 화면을 그대로 보면서, 보이는 글자를 클릭해 고칩니다"
                   >
                     <Columns className="w-3.5 h-3.5" />
@@ -267,7 +268,7 @@ export const AdminModal: React.FC = () => {
 
                   <button
                     onClick={logoutAdmin}
-                    className="px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg text-[13px] text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>로그아웃</span>
@@ -293,8 +294,8 @@ export const AdminModal: React.FC = () => {
             >
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-400" />
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-red-100">자동 저장 실패</p>
-                <p className="text-[11px] leading-relaxed text-red-200/90 mt-0.5">
+                <p className="text-[13px] font-semibold text-red-100">자동 저장 실패</p>
+                <p className="text-[12px] leading-relaxed text-red-200/90 mt-0.5">
                   {storageWarning.message}
                 </p>
               </div>
@@ -317,7 +318,7 @@ export const AdminModal: React.FC = () => {
 
               <div className="space-y-1.5">
                 <h4 className="text-xl font-bold text-white">관리자 인증이 필요합니다</h4>
-                <p className="text-xs text-zinc-400">
+                <p className="text-[13px] text-zinc-400">
                   포트폴리오 수정과 사이트 설정 변경을 위해 관리자 비밀번호를 입력하세요.
                 </p>
               </div>
@@ -326,7 +327,7 @@ export const AdminModal: React.FC = () => {
                   정상 배포(Netlify Functions)에서는 표시되지 않습니다.
                   함수 배포 전이거나 네트워크 장애일 때만 나타납니다. */}
               {!isServerOnline && (
-                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-900/60 text-left text-[11px] text-amber-200 leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-900/60 text-left text-[12px] text-amber-200 leading-relaxed">
                   <p className="font-bold mb-1">서버에 연결되지 않았습니다</p>
                   <p>
                     지금은 임시로 <strong className="text-amber-100">이 브라우저에만</strong> 저장됩니다.
@@ -345,11 +346,11 @@ export const AdminModal: React.FC = () => {
                       setLoginError(false);
                     }}
                     placeholder="비밀번호 입력"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-center text-white tracking-widest placeholder:tracking-normal placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 font-mono"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[15px] text-center text-white tracking-widest placeholder:tracking-normal placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 font-mono"
                     autoFocus
                   />
                   {loginError && (
-                    <p className="text-xs text-red-400 flex items-center justify-center gap-1 pt-1">
+                    <p className="text-[13px] text-red-400 flex items-center justify-center gap-1 pt-1">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       <span>{loginMessage || '비밀번호가 일치하지 않습니다.'}</span>
                     </p>
@@ -359,7 +360,7 @@ export const AdminModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isLoggingIn || !passwordInput}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2"
                 >
                   {isLoggingIn && (
                     <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
@@ -368,7 +369,7 @@ export const AdminModal: React.FC = () => {
                 </button>
 
                 {/* 인증 방식 안내: 평문 비밀번호는 어디에도 저장하지 않습니다 */}
-                <p className="text-[10px] text-zinc-600 leading-relaxed">
+                <p className="text-[12px] text-zinc-600 leading-relaxed">
                   비밀번호 평문은 저장되지 않으며, 서버에서 해시로만 검증합니다. 로그인 상태는 12시간 동안 유지됩니다.
                 </p>
               </form>
@@ -381,7 +382,7 @@ export const AdminModal: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setActiveTab('content')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === 'content'
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                         : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
@@ -393,7 +394,7 @@ export const AdminModal: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('preview')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === 'preview'
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                         : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
@@ -405,7 +406,7 @@ export const AdminModal: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('layers')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === 'layers'
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                         : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
@@ -417,7 +418,7 @@ export const AdminModal: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('projects')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === 'projects'
                         ? 'bg-blue-600 text-white'
                         : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
@@ -429,7 +430,7 @@ export const AdminModal: React.FC = () => {
 
                   <button
                     onClick={() => setActiveTab('settings')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === 'settings'
                         ? 'bg-blue-600 text-white'
                         : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
@@ -444,7 +445,7 @@ export const AdminModal: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={handleOpenAddProject}
-                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>새 프로젝트 등록</span>
@@ -452,7 +453,7 @@ export const AdminModal: React.FC = () => {
 
                     <button
                       onClick={handleBackup}
-                      className="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800/80 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-800/80 text-[13px] font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                       title="현재 포트폴리오 상태를 백업합니다"
                     >
                       <Save className="w-3.5 h-3.5" />
@@ -462,7 +463,7 @@ export const AdminModal: React.FC = () => {
                     <button
                       onClick={handleRestore}
                       disabled={!backupInfo}
-                      className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 text-[13px] font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                       title={
                         backupInfo
                           ? `마지막 백업(${backupInfo.savedAt}) 시점으로 복원합니다`
@@ -482,7 +483,7 @@ export const AdminModal: React.FC = () => {
                           resetProjectsToDefault();
                         }
                       }}
-                      className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800 text-xs rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800 text-[13px] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                       title="초기 데이터 복원"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -498,7 +499,7 @@ export const AdminModal: React.FC = () => {
                   {/* 백업 피드백 메시지 */}
                   {backupFeedback && (
                     <div
-                      className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
+                      className={`p-3 rounded-xl border text-[13px] flex items-center gap-2 ${
                         backupFeedback.type === 'success'
                           ? 'bg-emerald-950/60 border-emerald-800/80 text-emerald-300'
                           : 'bg-red-950/60 border-red-800/80 text-red-300'
@@ -515,7 +516,7 @@ export const AdminModal: React.FC = () => {
 
                   {/* 백업 상태 표시 */}
                   <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-850 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-[12px]">
                       <History className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                       {backupInfo ? (
                         <span className="text-zinc-400">
@@ -532,7 +533,7 @@ export const AdminModal: React.FC = () => {
                     {backupInfo && (
                       <button
                         onClick={handleDeleteBackup}
-                        className="text-[11px] text-zinc-500 hover:text-red-400 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+                        className="text-[12px] text-zinc-500 hover:text-red-400 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
                       >
                         백업 삭제
                       </button>
@@ -542,16 +543,16 @@ export const AdminModal: React.FC = () => {
                   {/* 카테고리별 필터 탭 */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                      <span className="text-[13px] font-semibold text-zinc-300 flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5 text-blue-400" />
                         <span>카테고리별 포트폴리오 관리</span>
                       </span>
-                      <span className="text-[11px] font-mono text-zinc-500">
+                      <span className="text-[12px] font-mono text-zinc-500">
                         총 {projects.length}개 · {projectCategories.length}개 카테고리
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    <p className="text-[12px] text-zinc-500 leading-relaxed">
                       각 항목 앞의 <span className="text-zinc-300">▲ ▼</span> 로 작업물 순서를 바꿉니다.
                       바꾸는 즉시 자동 저장되며, 카테고리를 골랐을 때는 그 카테고리 안에서만 움직입니다.
                     </p>
@@ -559,7 +560,7 @@ export const AdminModal: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-zinc-950 border border-zinc-850 rounded-xl">
                       <button
                         onClick={() => setProjectCategoryFilter('all')}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`px-3 py-1.5 text-[13px] font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                           projectCategoryFilter === 'all'
                             ? 'bg-blue-600 text-white shadow-sm'
                             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
@@ -576,7 +577,7 @@ export const AdminModal: React.FC = () => {
                             key={cat.id || cat.key}
                             onClick={() => setProjectCategoryFilter(cat.key)}
                             title={cat.desc}
-                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                            className={`px-3 py-1.5 text-[13px] font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                               isActive
                                 ? 'bg-blue-600 text-white shadow-sm'
                                 : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
@@ -584,7 +585,7 @@ export const AdminModal: React.FC = () => {
                           >
                             <span>{cat.label}</span>
                             <span
-                              className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                              className={`text-[12px] font-mono px-1.5 py-0.5 rounded ${
                                 isActive ? 'bg-blue-500/40 text-white' : 'bg-zinc-900 text-zinc-500'
                               }`}
                             >
@@ -598,7 +599,7 @@ export const AdminModal: React.FC = () => {
 
                   {/* 선택된 카테고리 안내 */}
                   {projectCategoryFilter !== 'all' && (
-                    <div className="p-3 rounded-xl bg-blue-950/20 border border-blue-900/40 text-[11px] text-blue-300">
+                    <div className="p-3 rounded-xl bg-blue-950/20 border border-blue-900/40 text-[12px] text-blue-300">
                       <strong className="text-blue-200">
                         {projectCategories.find((c) => c.key === projectCategoryFilter)?.label}
                       </strong>{' '}
@@ -615,14 +616,14 @@ export const AdminModal: React.FC = () => {
                   {/* 프로젝트 목록 */}
                   {visibleProjects.length === 0 ? (
                     <div className="p-12 text-center rounded-2xl bg-zinc-950 border border-zinc-900 space-y-2">
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-[13px] text-zinc-500">
                         {projectCategoryFilter === 'all'
                           ? '등록된 포트폴리오가 없습니다.'
                           : '이 카테고리에 등록된 프로젝트가 없습니다.'}
                       </p>
                       <button
                         onClick={handleOpenAddProject}
-                        className="text-xs text-blue-400 hover:underline cursor-pointer"
+                        className="text-[13px] text-blue-400 hover:underline cursor-pointer"
                       >
                         새 프로젝트 등록하기
                       </button>
@@ -647,7 +648,7 @@ export const AdminModal: React.FC = () => {
                             >
                               <ChevronUp className="w-4 h-4" />
                             </button>
-                            <span className="text-[9px] font-mono text-zinc-600 tabular-nums">
+                            <span className="text-[12px] font-mono text-zinc-600 tabular-nums">
                               {visibleIndex + 1}
                             </span>
                             <button
@@ -670,20 +671,20 @@ export const AdminModal: React.FC = () => {
                               referrerPolicy="no-referrer"
                             />
                             <div className="space-y-1 min-w-0">
-                              <span className="text-[10px] font-mono text-blue-400 block">
+                              <span className="text-[12px] font-mono text-blue-400 block">
                                 {p.categoryLabel}
                               </span>
-                              <h4 className="text-sm font-bold text-white truncate">{p.title}</h4>                              {p.subtitle && (
-                                <p className="text-xs text-zinc-400 truncate">{p.subtitle}</p>
+                              <h4 className="text-[15px] font-bold text-white truncate">{p.title}</h4>                              {p.subtitle && (
+                                <p className="text-[13px] text-zinc-400 truncate">{p.subtitle}</p>
                               )}
                               <div className="flex items-center gap-1.5 pt-0.5">
                                 {p.impactMetric && (
-                                  <span className="text-[11px] text-blue-400 font-semibold">
+                                  <span className="text-[12px] text-blue-400 font-semibold">
                                     {p.impactMetric.value} ({p.impactMetric.label})
                                   </span>
                                 )}
                                 {p.gallery && p.gallery.length > 0 && (
-                                  <span className="text-[10px] text-zinc-400 font-mono">
+                                  <span className="text-[12px] text-zinc-400 font-mono">
                                     · 미디어 {p.gallery.length}개
                                   </span>
                                 )}
@@ -735,12 +736,12 @@ export const AdminModal: React.FC = () => {
               {activeTab === 'preview' && (
                 <div className="space-y-4">
                   {/* Top Bar with Device Viewport Selector */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-zinc-950 border border-zinc-800 rounded-2xl text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-zinc-950 border border-zinc-800 rounded-2xl text-[13px]">
                     <div className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-sm shadow-emerald-500/50" />
                       <div>
-                        <strong className="text-white text-xs block">전체 홈 실시간 라이브 뷰어</strong>
-                        <span className="text-[11px] text-zinc-400">
+                        <strong className="text-white text-[13px] block">전체 홈 실시간 라이브 뷰어</strong>
+                        <span className="text-[12px] text-zinc-400">
                           수정한 메뉴 순서, 카테고리, 텍스트가 실시간으로 반영된 실제 메인 홈 화면입니다.
                         </span>
                       </div>
@@ -749,7 +750,7 @@ export const AdminModal: React.FC = () => {
                     <div className="flex items-center gap-1.5 p-1 bg-zinc-900 border border-zinc-800 rounded-xl">
                       <button
                         onClick={() => setPreviewDevice('desktop')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                           previewDevice === 'desktop'
                             ? 'bg-blue-600 text-white shadow-md'
                             : 'text-zinc-400 hover:text-white'
@@ -761,7 +762,7 @@ export const AdminModal: React.FC = () => {
 
                       <button
                         onClick={() => setPreviewDevice('tablet')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                           previewDevice === 'tablet'
                             ? 'bg-blue-600 text-white shadow-md'
                             : 'text-zinc-400 hover:text-white'
@@ -773,7 +774,7 @@ export const AdminModal: React.FC = () => {
 
                       <button
                         onClick={() => setPreviewDevice('mobile')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                           previewDevice === 'mobile'
                             ? 'bg-blue-600 text-white shadow-md'
                             : 'text-zinc-400 hover:text-white'
@@ -806,16 +807,19 @@ export const AdminModal: React.FC = () => {
               {/* Tab 3: Studio Settings */}
               {activeTab === 'settings' && (
                 <form onSubmit={handleSaveSettings} className="space-y-6 max-w-2xl">
+                  {/* ── 메인 맨 상단 이미지 (히어로) ───────────────────────── */}
+                  <HeroImageEditor />
+
                   {/* ── 사이트 테마 (다크 / 화이트) ───────────────────────── */}
                   <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-3">
                     <div className="flex items-center gap-2">
                       <Palette className="w-4 h-4 text-blue-400" />
-                      <span className="text-xs font-bold text-white">홈페이지 디자인 테마</span>
-                      <span className="text-[10px] font-mono text-zinc-500 ml-auto">
+                      <span className="text-[13px] font-bold text-white">홈페이지 디자인 테마</span>
+                      <span className="text-[12px] font-mono text-zinc-500 ml-auto">
                         {theme === 'dark' ? 'DARK MODE' : 'LIGHT MODE'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-400">
+                    <p className="text-[12px] text-zinc-400">
                       사이트 전체(홈 · 서브 페이지 · 관리자 패널)의 색상 테마를 선택합니다. 변경 즉시 적용되며 자동 저장됩니다.
                     </p>
 
@@ -844,8 +848,8 @@ export const AdminModal: React.FC = () => {
                             <span className="h-1 w-10 rounded bg-zinc-700" />
                           </div>
                         </div>
-                        <div className="text-xs font-bold text-white">다크 모드</div>
-                        <div className="text-[10px] text-zinc-500">기본 블랙 테마</div>
+                        <div className="text-[13px] font-bold text-white">다크 모드</div>
+                        <div className="text-[12px] text-zinc-500">기본 블랙 테마</div>
                       </button>
 
                       {/* 화이트 모드 카드 */}
@@ -872,25 +876,25 @@ export const AdminModal: React.FC = () => {
                             <span className="h-1 w-10 rounded bg-zinc-300" />
                           </div>
                         </div>
-                        <div className="text-xs font-bold text-white">화이트 모드</div>
-                        <div className="text-[10px] text-zinc-500">밝은 라이트 테마</div>
+                        <div className="text-[13px] font-bold text-white">화이트 모드</div>
+                        <div className="text-[12px] text-zinc-500">밝은 라이트 테마</div>
                       </button>
                     </div>
 
-                    <p className="text-[10px] text-zinc-500 leading-relaxed">
+                    <p className="text-[12px] text-zinc-500 leading-relaxed">
                       ※ 사진 위에 겹치는 배지·버튼 영역은 가독성을 위해 두 테마 모두 어두운 배경을 유지합니다.
                     </p>
                   </div>
 
                   {settingsSaved && (
-                    <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/80 text-xs text-emerald-300 flex items-center gap-2">
+                    <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/80 text-[13px] text-emerald-300 flex items-center gap-2">
                       <Check className="w-4 h-4" />
                       <span>스튜디오 설정 정보가 성공적으로 저장되었습니다.</span>
                     </div>
                   )}
 
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-zinc-300">
+                    <label className="text-[13px] font-semibold text-zinc-300">
                       상단 상태 공지 배너 문구
                     </label>
                     <input
@@ -898,45 +902,45 @@ export const AdminModal: React.FC = () => {
                       value={bannerInput}
                       onChange={(e) => setBannerInput(e.target.value)}
                       placeholder="예: 2026 Q2 신규 프로젝트 예약 접수 중 · 평균 회신 2시간 이내"
-                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                     />
-                    <p className="text-[11px] text-zinc-500">웹사이트 최상단에 얇은 띠 배너로 노출됩니다.</p>
+                    <p className="text-[12px] text-zinc-500">웹사이트 최상단에 얇은 띠 배너로 노출됩니다.</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-zinc-300">대표 이메일</label>
+                      <label className="text-[13px] font-semibold text-zinc-300">대표 이메일</label>
                       <input
                         type="email"
                         value={emailInput}
                         onChange={(e) => setEmailInput(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-zinc-300">대표 전화번호</label>
+                      <label className="text-[13px] font-semibold text-zinc-300">대표 전화번호</label>
                       <input
                         type="text"
                         value={phoneInput}
                         onChange={(e) => setPhoneInput(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-zinc-300">카카오톡 채널 ID</label>
+                    <label className="text-[13px] font-semibold text-zinc-300">카카오톡 채널 ID</label>
                     <input
                       type="text"
                       value={kakaoInput}
                       onChange={(e) => setKakaoInput(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[13px] text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30"
+                    className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer shadow-lg shadow-blue-600/30"
                   >
                     설정 변경사항 저장
                   </button>

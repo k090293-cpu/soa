@@ -55,7 +55,7 @@ export const Header: React.FC = () => {
       {config.statusBanner && (
         <aside
           aria-label="Studio status announcement"
-          className="w-full bg-[var(--ed-paper-2)] border-b border-[var(--ed-hair)] text-[10px] text-[var(--ed-soft)] py-1.5 px-4 text-center"
+          className="w-full bg-[var(--ed-paper-2)] border-b border-[var(--ed-hair)] text-[12px] text-[var(--ed-soft)] py-1.5 px-4 text-center"
         >
           <div className="mx-auto max-w-[1440px] flex items-center justify-center gap-2">
             <span className="inline-block w-1 h-1 rounded-full bg-[var(--ed-accent)]" />
@@ -87,7 +87,7 @@ export const Header: React.FC = () => {
           </a>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-[10px] font-semibold">
+          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-semibold">
             {navItems.map((item) => {
               const isActive = currentPage === item.page;
               return (
@@ -133,7 +133,7 @@ export const Header: React.FC = () => {
               ) : (
                 <Moon className="w-3.5 h-3.5" />
               )}
-              <span className="hidden lg:inline ed-mono text-[9px] tracking-[0.1em]">
+              <span className="hidden lg:inline ed-mono text-[12px] tracking-[0.1em]">
                 {theme === 'dark' ? 'LIGHT' : 'DARK'}
               </span>
             </button>
@@ -150,14 +150,14 @@ export const Header: React.FC = () => {
                 }
               }}
               title={isAdminLoggedIn ? '관리자 대시보드 열기' : '관리자 로그인'}
-              className={`hidden sm:flex h-8 px-2 items-center gap-1.5 border text-xs transition-colors cursor-pointer ${
+              className={`hidden sm:flex h-8 px-2 items-center gap-1.5 border text-[13px] transition-colors cursor-pointer ${
                 isAdminLoggedIn
                   ? 'border-[var(--ed-accent)]/50 text-[var(--ed-accent)]'
                   : 'border-[var(--ed-hair)] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] hover:border-[var(--ed-ink)]'
               }`}
             >
               {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-              <span className="hidden lg:inline ed-mono text-[9px] tracking-[0.1em]">
+              <span className="hidden lg:inline ed-mono text-[12px] tracking-[0.1em]">
                 <SiteText tkey="header.admin" fallback="ADMIN" label="관리자 라벨" />
               </span>
             </div>
@@ -171,7 +171,7 @@ export const Header: React.FC = () => {
               }}
               className="group h-8 px-3 sm:px-4 text-[var(--ed-paper)] bg-[var(--ed-ink)] hover:bg-[var(--ed-accent)] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="ed-mono text-[9px] sm:text-[10px] tracking-[0.12em] uppercase">
+              <span className="ed-mono text-[12px] sm:text-[12px] tracking-[0.12em] uppercase">
                 <SiteText tkey="header.contact" fallback="연락하기" label="헤더 연락 버튼" />
               </span>
               <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -196,7 +196,7 @@ export const Header: React.FC = () => {
               <button
                 key={item.page}
                 onClick={() => handleNavClick(item.page)}
-                className={`block w-full text-left py-2.5 border-b border-[var(--ed-hair)]/60 ed-mono text-[11px] tracking-[0.14em] transition-colors cursor-pointer ${
+                className={`block w-full text-left py-2.5 border-b border-[var(--ed-hair)]/60 ed-mono text-[12px] tracking-[0.14em] transition-colors cursor-pointer ${
                   currentPage === item.page ? 'text-[var(--ed-accent)]' : 'text-[var(--ed-soft)] hover:text-[var(--ed-ink)]'
                 }`}
               >
@@ -218,7 +218,7 @@ export const Header: React.FC = () => {
                     setIsAdminModalOpen(true);
                   }
                 }}
-                className="text-[10px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
+                className="text-[12px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
               >
                 <Lock className="w-3 h-3" />
                 <span>
@@ -228,7 +228,7 @@ export const Header: React.FC = () => {
               <button
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'}
-                className="sm:hidden text-[10px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
+                className="sm:hidden text-[12px] text-[var(--ed-muted)] hover:text-[var(--ed-ink)] flex items-center gap-1.5 cursor-pointer ed-mono"
               >
                 {theme === 'dark' ? <Sun className="w-3 h-3 text-[var(--ed-accent)]" /> : <Moon className="w-3 h-3" />}
                 <span>{theme === 'dark' ? '화이트 모드' : '다크 모드'}</span>

@@ -353,7 +353,7 @@ export const HomeLayersOverlay: React.FC = () => {
                 {...(isEditing ? {} : pointerProps(layer))}
               >
                 {(showFrame || isEditing) && (
-                  <span className="absolute -top-3 left-0 flex items-center gap-1 bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap pointer-events-none">
+                  <span className="absolute -top-3 left-0 flex items-center gap-1 bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap pointer-events-none">
                     <GripVertical className="w-2.5 h-2.5" />
                     {isEditing ? `${typeLabel} · 문구 수정 중` : `${typeLabel} · 드래그로 이동`}
                   </span>
@@ -374,7 +374,7 @@ export const HomeLayersOverlay: React.FC = () => {
                         title="이미지 교체 (내 컴퓨터에서 업로드)"
                       >
                         <ImageUp className="w-3 h-3" />
-                        <span className="text-[9px] font-bold pr-0.5">교체</span>
+                        <span className="text-[12px] font-bold pr-0.5">교체</span>
                       </button>
                     ) : (
                       <button
@@ -388,7 +388,7 @@ export const HomeLayersOverlay: React.FC = () => {
                         title="문구 수정 (레이어 더블클릭도 가능)"
                       >
                         <Pencil className="w-3 h-3" />
-                        <span className="text-[9px] font-bold pr-0.5">수정</span>
+                        <span className="text-[12px] font-bold pr-0.5">수정</span>
                       </button>
                     )}
                     <button
@@ -422,7 +422,7 @@ export const HomeLayersOverlay: React.FC = () => {
                 {/* 문구 수정 중 저장 안내 */}
                 {isEditing && (
                   <span className="absolute -top-3 right-0 flex items-center gap-1 pointer-events-auto">
-                    <span className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">
+                    <span className="bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">
                       바깥 클릭 시 저장
                     </span>
                     <button

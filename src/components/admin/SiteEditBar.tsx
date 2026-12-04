@@ -57,8 +57,8 @@ export const SiteEditBar: React.FC = () => {
         {/* 상태 */}
         <div className="flex items-center gap-2 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)] animate-pulse" />
-          <span className="ed-mono text-[10px] tracking-[0.16em] uppercase">EDIT MODE</span>
-          <span className="hidden md:inline text-[10px] text-[var(--ed-paper)]/60">
+          <span className="ed-mono text-[12px] tracking-[0.16em] uppercase">EDIT MODE</span>
+          <span className="hidden md:inline text-[12px] text-[var(--ed-paper)]/60">
             글자를 클릭하면 고칠 수 있고, 작업물 카드의 ◀ ▶ 로 순서를 바꿉니다
           </span>
         </div>
@@ -72,7 +72,7 @@ export const SiteEditBar: React.FC = () => {
                 key={p.key}
                 type="button"
                 onClick={() => go(p.key)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 border ed-mono text-[10px] tracking-[0.08em] transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 border ed-mono text-[12px] tracking-[0.08em] transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--ed-paper)] text-[var(--ed-ink)] border-[var(--ed-paper)]'
                     : 'border-[var(--ed-paper)]/25 text-[var(--ed-paper)]/80 hover:border-[var(--ed-paper)]/60 hover:text-[var(--ed-paper)]'
@@ -87,7 +87,7 @@ export const SiteEditBar: React.FC = () => {
 
         {/* 오른쪽 — 저장 상태 · 패널 · 종료 */}
         <div className="ml-auto flex items-center gap-3 shrink-0">
-          <span className="hidden sm:flex items-center gap-1.5 ed-mono text-[9px] tracking-[0.08em] text-[var(--ed-paper)]/70">
+          <span className="hidden sm:flex items-center gap-1.5 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-paper)]/70">
             {!isServerOnline ? (
               <>
                 <CloudOff className="w-3 h-3" />
@@ -112,7 +112,7 @@ export const SiteEditBar: React.FC = () => {
               setIsScreenEditMode(false);
               setIsAdminModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--ed-paper)]/25 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-paper)]/85 hover:border-[var(--ed-paper)]/60 hover:text-[var(--ed-paper)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--ed-paper)]/25 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-paper)]/85 hover:border-[var(--ed-paper)]/60 hover:text-[var(--ed-paper)] transition-colors cursor-pointer"
             title="프로젝트·설정을 관리하는 관리자 패널 열기"
           >
             <PanelRightOpen className="w-3 h-3" />
@@ -122,7 +122,7 @@ export const SiteEditBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsScreenEditMode(false)}
-            className="flex items-center gap-1 px-2 py-1.5 bg-[var(--ed-paper)]/10 border border-[var(--ed-paper)]/25 ed-mono text-[10px] tracking-[0.08em] text-[var(--ed-paper)] hover:bg-[var(--ed-paper)]/20 transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2 py-1.5 bg-[var(--ed-paper)]/10 border border-[var(--ed-paper)]/25 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-paper)] hover:bg-[var(--ed-paper)]/20 transition-colors cursor-pointer"
             title="편집을 끝내고 방문자 화면으로 돌아갑니다"
           >
             <X className="w-3 h-3" />
@@ -134,7 +134,7 @@ export const SiteEditBar: React.FC = () => {
       {/* 편집 모드 안내 — 처음 켰을 때 한 번만 눈에 띄게 */}
       {isHomeInlineEditMode && (
         <div className="hidden md:block border-t border-[var(--ed-paper)]/15">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-1.5 text-[10px] text-[var(--ed-paper)]/55">
+          <div className="mx-auto w-full max-w-[1440px] px-5 py-1.5 text-[12px] text-[var(--ed-paper)]/55">
             블록을 옮기려면 블록 좌상단 그립을 드래그하세요 · 삭제는 우측 상단 휴지통 · 되돌리기는 Ctrl/Cmd+Z ·
             문구는 바깥을 클릭하면 자동 저장됩니다
           </div>

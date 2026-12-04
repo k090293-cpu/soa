@@ -181,19 +181,19 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           <button
             type="button"
             onClick={closeProjectDetail}
-            className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>작업물 목록</span>
           </button>
 
-          <span className="text-xs text-zinc-400 truncate max-w-[280px]">{project.title}</span>
+          <span className="text-[13px] text-zinc-400 truncate max-w-[280px]">{project.title}</span>
         </div>
       </div>
 
       {/* ── 제목 · 요약 · 기본 정보 ──────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12">
-        <nav aria-label="현재 위치" className="flex items-center flex-wrap gap-2 text-xs font-semibold text-zinc-500">
+        <nav aria-label="현재 위치" className="flex items-center flex-wrap gap-2 text-[13px] font-semibold text-zinc-500">
           <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
             HOME
           </button>
@@ -207,11 +207,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
         <header className="mt-5 space-y-4 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold text-blue-400 tracking-wider">
+            <span className="text-[12px] font-semibold text-blue-400 tracking-wider">
               {project.categoryLabel}
             </span>
             <span className="text-zinc-600">/</span>
-            <span className="text-[11px] text-zinc-400 font-mono">{project.year}</span>
+            <span className="text-[12px] text-zinc-400 font-mono">{project.year}</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
@@ -225,7 +225,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
               {project.tags.slice(0, 4).map((tag, i) => (
                 <span
                   key={`${tag}-${i}`}
-                  className="text-[11px] font-medium text-zinc-300 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md"
+                  className="text-[12px] font-medium text-zinc-300 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-md"
                 >
                   {tag}
                 </span>
@@ -234,7 +234,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           )}
 
           {/* 기본 정보 — 상자 없이 구분선과 간격으로만 정리 */}
-          <dl className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400 pt-3 border-t border-zinc-850">
+          <dl className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-zinc-400 pt-3 border-t border-zinc-850">
             <div className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-zinc-500" />
               <dt className="text-zinc-500">브랜드</dt>
@@ -267,7 +267,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       {!isContinuousGallery && activeMedia && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 md:mt-10">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+            <div className="flex items-center gap-2 text-[12px] text-zinc-400">
               {activeMedia.type === 'video' ? (
                 <Film className="w-3.5 h-3.5 text-blue-400" />
               ) : (
@@ -289,7 +289,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 text-[11px] font-semibold text-zinc-300 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 text-[12px] font-semibold text-zinc-300 transition-colors cursor-pointer"
                   aria-label="이전 미디어"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                 <button
                   type="button"
                   onClick={goNext}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 text-[11px] font-semibold text-zinc-300 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 text-[12px] font-semibold text-zinc-300 transition-colors cursor-pointer"
                   aria-label="다음 미디어"
                 >
                   <span className="hidden sm:inline">다음</span>
@@ -372,13 +372,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                       className="block w-full h-auto"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-black/75 backdrop-blur-md text-zinc-200 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-black/75 backdrop-blur-md text-zinc-200 text-[12px] font-medium px-2.5 py-1.5 rounded-lg border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity">
                       <Expand className="w-3.5 h-3.5" />
                       크게 보기
                     </span>
                   </button>
                   {activeMedia.name && (
-                    <figcaption className="mt-2 text-[11px] text-zinc-500 text-center">
+                    <figcaption className="mt-2 text-[12px] text-zinc-500 text-center">
                       {activeMedia.name}
                     </figcaption>
                   )}
@@ -430,14 +430,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                             </svg>
                           </span>
                         </span>
-                        <span className="absolute bottom-1 right-1 bg-black/80 text-[9px] text-blue-300 font-mono px-1 rounded">
+                        <span className="absolute bottom-1 right-1 bg-black/80 text-[12px] text-blue-300 font-mono px-1 rounded">
                           {itemOrientation === 'portrait' ? '9:16' : '16:9'}
                         </span>
                       </>
                     )}
 
                     {media.type === 'image' && (
-                      <span className="absolute bottom-1 right-1 bg-black/80 text-[9px] text-zinc-300 font-mono px-1 rounded">
+                      <span className="absolute bottom-1 right-1 bg-black/80 text-[12px] text-zinc-300 font-mono px-1 rounded">
                         IMG
                       </span>
                     )}
@@ -455,13 +455,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       {isContinuousGallery && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 md:mt-10">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+            <div className="flex items-center gap-2 text-[12px] text-zinc-400">
               <ImageIcon className="w-3.5 h-3.5 text-zinc-400" />
               <span className="font-mono">이미지 {mediaList.length}장</span>
               <span className="text-zinc-600">·</span>
               <span>끊지 않고 세로로 이어 보기</span>
             </div>
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-500">
+            <span className="hidden sm:flex items-center gap-1.5 text-[12px] text-zinc-500">
               <Expand className="w-3.5 h-3.5" />
               <span>이미지를 누르면 크게 볼 수 있습니다</span>
             </span>
@@ -491,7 +491,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                   decoding="async"
                   referrerPolicy="no-referrer"
                 />
-                <span className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/70 backdrop-blur-md text-zinc-200 text-[11px] font-mono px-2 py-1 rounded-md border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/70 backdrop-blur-md text-zinc-200 text-[12px] font-mono px-2 py-1 rounded-md border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity">
                   {idx + 1} / {mediaList.length}
                   <Expand className="w-3.5 h-3.5" />
                 </span>
@@ -505,28 +505,28 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 md:mt-20 space-y-12">
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <article className="p-6 md:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 space-y-3">
-            <div className="text-[11px] font-mono font-semibold text-blue-400">01. OVERVIEW</div>
+            <div className="text-[12px] font-mono font-semibold text-blue-400">01. OVERVIEW</div>
             <h2 className="text-base font-bold text-white">프로젝트 개요 및 목적</h2>
-            <p className="text-sm text-zinc-400 leading-relaxed">{project.overview}</p>
+            <p className="text-[15px] text-zinc-400 leading-relaxed">{project.overview}</p>
           </article>
 
           <article className="p-6 md:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 space-y-3">
-            <div className="text-[11px] font-mono font-semibold text-blue-400">02. STRATEGY</div>
+            <div className="text-[12px] font-mono font-semibold text-blue-400">02. STRATEGY</div>
             <h2 className="text-base font-bold text-white">디자인 기획 & 접근 방식</h2>
-            <p className="text-sm text-zinc-400 leading-relaxed">{project.strategy}</p>
+            <p className="text-[15px] text-zinc-400 leading-relaxed">{project.strategy}</p>
           </article>
 
           {project.impactMetric && (
             <article className="p-6 md:p-8 rounded-2xl bg-blue-950/20 border border-blue-900/40 space-y-3 md:col-span-2">
-              <div className="text-[11px] font-mono font-semibold text-blue-400">03. RESULTS & IMPACT</div>
+              <div className="text-[12px] font-mono font-semibold text-blue-400">03. RESULTS & IMPACT</div>
               <h2 className="text-base font-bold text-white">입증된 성과 및 데이터</h2>
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                 <div className="text-3xl font-extrabold text-blue-400 font-display tabular-nums">
                   {project.impactMetric.value}
                 </div>
-                <div className="text-sm font-semibold text-zinc-200">{project.impactMetric.label}</div>
+                <div className="text-[15px] font-semibold text-zinc-200">{project.impactMetric.label}</div>
               </div>
-              <p className="text-sm text-zinc-400 leading-relaxed">{project.impactMetric.detail}</p>
+              <p className="text-[15px] text-zinc-400 leading-relaxed">{project.impactMetric.detail}</p>
             </article>
           )}
         </section>
@@ -535,7 +535,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
         {project.beforeAfter && (
           <section className="p-6 md:p-8 rounded-2xl bg-zinc-950 border border-zinc-800/80 space-y-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold text-blue-400">
+              <div className="inline-flex items-center gap-2 text-[12px] font-bold text-blue-400">
                 <Sparkles className="w-4 h-4" />
                 <span>BEFORE & AFTER</span>
               </div>
@@ -549,13 +549,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-zinc-850">
           {project.deliverables && project.deliverables.length > 0 && (
             <div className="space-y-4">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-[15px] font-bold text-white flex items-center gap-2">
                 <Layers className="w-4 h-4 text-blue-400" />
                 <span>작업 내용</span>
               </h2>
               <ul className="space-y-2">
                 {project.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
+                  <li key={i} className="flex items-start gap-2 text-[15px] text-zinc-300">
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 mt-0.5 shrink-0" />
                     <span>{d}</span>
                   </li>
@@ -565,7 +565,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           )}
 
           <div className="space-y-4">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+            <h2 className="text-[15px] font-bold text-white flex items-center gap-2">
               <Wrench className="w-4 h-4 text-blue-400" />
               <span>사용 소프트웨어 및 기술</span>
             </h2>
@@ -573,7 +573,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
               {project.tools.map((tool, i) => (
                 <span
                   key={`${tool}-${i}`}
-                  className="text-xs font-medium text-zinc-300 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg"
+                  className="text-[13px] font-medium text-zinc-300 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg"
                 >
                   {tool}
                 </span>
@@ -590,13 +590,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-24">
           <div className="flex items-end justify-between gap-4 mb-6">
             <div>
-              <div className="text-[11px] font-semibold text-blue-400 tracking-wider">NEXT WORKS</div>
+              <div className="text-[12px] font-semibold text-blue-400 tracking-wider">NEXT WORKS</div>
               <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">다른 작업물</h2>
             </div>
             <button
               type="button"
               onClick={closeProjectDetail}
-              className="flex items-center gap-1 text-xs font-bold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1 text-[13px] font-bold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
             >
               <span>전체 보기</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -619,12 +619,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                  <span className="absolute top-3 left-3 text-[10px] font-mono text-zinc-200 bg-black/70 backdrop-blur-md px-2 py-1 rounded border border-zinc-800">
+                  <span className="absolute top-3 left-3 text-[12px] font-mono text-zinc-200 bg-black/70 backdrop-blur-md px-2 py-1 rounded border border-zinc-800">
                     {item.categoryLabel.split('.')[1]?.trim() || item.category.toUpperCase()}
                   </span>
                 </div>
                 <div className="p-5 space-y-1.5">
-                  <div className="text-[11px] text-zinc-500">{item.client}</div>
+                  <div className="text-[12px] text-zinc-500">{item.client}</div>
                   <h3 className="font-display text-base font-bold text-white group-hover:text-blue-400 transition-colors line-clamp-2">
                     {item.title}
                   </h3>

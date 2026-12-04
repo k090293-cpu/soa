@@ -40,7 +40,7 @@ export const INITIAL_MENU_CONTENT: SiteMenuContent = {
     headerTitle: ABOUT_COPY.headerTitle,
     headerSubtitle: ABOUT_COPY.headerSubtitle,
     introNarrative:
-      '제주에서 활동하는 디자이너 김소아입니다. 가구 브랜드 (주)더캐슬에서 3년 7개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 모두 6년 5개월 동안 상세페이지, 이벤트 배너, 시즌 프로모션, 숏폼 영상을 실무에서 만들었습니다.',
+      '제주에서 활동하는 디자이너 김소아입니다. 가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 모두 6년 2개월 동안 상세페이지, 이벤트 배너, 시즌 프로모션, 숏폼 영상을 실무에서 만들었습니다.',
     philosophyTitle: '보기 좋은 화면보다, 끝까지 읽히는 흐름을 먼저 봅니다.',
     philosophyText1:
       '상세페이지와 배너, 영상을 따로 만들면 톤이 어긋나기 쉽습니다. 광고에서 본 색과 상세페이지의 색이 다르면 고객은 그 사이에서 한 번 머물게 됩니다.',

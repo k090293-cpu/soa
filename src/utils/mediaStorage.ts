@@ -78,7 +78,7 @@ export async function loadMediaGalleryFromDB(projectId: string): Promise<MediaIt
 /**
  * Compress and read image as optimal Data URL
  */
-export function processImageFile(file: File): Promise<string> {
+export function processImageFile(file: File, maxDimension = 1920): Promise<string> {
   return new Promise((resolve, reject) => {
     // If SVG or GIF, preserve raw DataURL without canvas re-compression
     if (file.type === 'image/gif' || file.type === 'image/svg+xml') {
@@ -93,8 +93,8 @@ export function processImageFile(file: File): Promise<string> {
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const MAX_WIDTH = 1920;
-        const MAX_HEIGHT = 1920;
+        const MAX_WIDTH = maxDimension;
+        const MAX_HEIGHT = maxDimension;
         let width = img.width;
         let height = img.height;
 

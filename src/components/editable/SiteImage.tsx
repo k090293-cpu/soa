@@ -17,6 +17,11 @@ interface SiteImageProps {
   /** 컨테이너에 추가로 붙일 클래스 */
   wrapClassName?: string;
   draggable?: boolean;
+  /**
+   * 편집 모드에서 교체 버튼을 항상 보이게 합니다.
+   * (호버해서 찾기 어려운 큰 이미지에 사용 — 예: 메인 히어로 이미지)
+   */
+  showControlsAlways?: boolean;
 }
 
 /**
@@ -34,6 +39,7 @@ export const SiteImage: React.FC<SiteImageProps> = ({
   referrerPolicy = 'no-referrer',
   wrapClassName,
   draggable = false,
+  showControlsAlways = false,
 }) => {
   const { siteImage, setSiteImage, clearSiteOverride, isHomeInlineEditMode } = useStudio();
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -46,6 +52,11 @@ export const SiteImage: React.FC<SiteImageProps> = ({
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    await applyFile(file);
+  };
+
+  /** 파일 하나를 받아 압축 후 저장 (파일 선택·드래그앤드롭 공용) */
+  const applyFile = async (file: File) => {
     if (!file.type.startsWith('image/')) {
       alert('이미지 파일만 업로드할 수 있습니다.');
       return;
@@ -58,8 +69,25 @@ export const SiteImage: React.FC<SiteImageProps> = ({
     }
   };
 
+  /** 편집 모드에서 이미지 위로 사진 파일을 끌어다 놓으면 바로 교체합니다. */
+  const handleDrop = async (e: React.DragEvent<HTMLSpanElement>) => {
+    if (!isHomeInlineEditMode) return;
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) return;
+    e.preventDefault();
+    e.stopPropagation();
+    await applyFile(file);
+  };
+
   return (
-    <span className={`relative block ${wrapClassName || ''}`}>
+    <span
+      className={`relative block ${wrapClassName || ''}`}
+      onDragOver={(e) => {
+        if (!isHomeInlineEditMode) return;
+        e.preventDefault();
+      }}
+      onDrop={handleDrop}
+    >
       <img
         src={src}
         alt={alt}
@@ -87,7 +115,9 @@ export const SiteImage: React.FC<SiteImageProps> = ({
                  버튼이 영영 보이지 않습니다. 컨트롤 영역만 auto 로 둡니다. */}
           <span
             data-ui="imgctl"
-            className="absolute inset-0 z-20 flex items-start justify-end gap-1 p-1.5 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity"
+            className={`absolute inset-0 z-20 flex items-start justify-end gap-1 p-1.5 transition-opacity ${
+              showControlsAlways ? 'opacity-100' : 'opacity-0 hover:opacity-100 focus-within:opacity-100'
+            }`}
           >
             <span className="flex items-center gap-1" style={{ pointerEvents: 'auto' }}>
               <button
@@ -97,7 +127,7 @@ export const SiteImage: React.FC<SiteImageProps> = ({
                   e.stopPropagation();
                   handlePick();
                 }}
-                className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-bold shadow-md cursor-pointer hover:bg-blue-500"
+                className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[12px] font-bold shadow-md cursor-pointer hover:bg-blue-500"
                 title="이미지 교체"
               >
                 <ImageUp className="w-2.5 h-2.5" />

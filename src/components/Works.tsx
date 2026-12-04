@@ -108,7 +108,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 md:mb-14">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+              <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
                 <SiteText tkey="works.number" fallback="03" label="WORKS 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
@@ -125,7 +125,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               />
             </h2>
 
-            <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-muted)] max-w-xl">
+            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)] max-w-xl">
               <EditableText
                 value={
                   menuContent.home.worksSubtitle ||
@@ -148,7 +148,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   e.preventDefault();
                   setActiveFilter(tab.key);
                 }}
-                className={`ed-mono text-[10px] tracking-[0.14em] pb-1 border-b transition-colors cursor-pointer whitespace-nowrap ${
+                className={`ed-mono text-[12px] tracking-[0.14em] pb-1 border-b transition-colors cursor-pointer whitespace-nowrap ${
                   activeFilter === tab.key
                     ? 'text-[var(--ed-ink)] border-[var(--ed-accent)]'
                     : 'text-[var(--ed-muted)] border-transparent hover:text-[var(--ed-ink)]'
@@ -167,7 +167,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
         {/* 홈에서 카테고리를 골랐을 때: 대표 6개가 아닌 카테고리 전체가 나온다는 안내 */}
         {isShowingAllOfCategory && (
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 -mt-4 pb-3 border-b border-[var(--ed-hair)]">
-            <span className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-muted)]">
+            <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)]">
               {filterTabs.find((t) => t.key === activeFilter)?.label || activeFilter.toUpperCase()}
               <span className="text-[var(--ed-accent)]"> · </span>
               {categoryWorksCount(activeFilter)} WORKS
@@ -179,7 +179,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 setWorksCategoryFilter(activeFilter);
                 navigateTo('works');
               }}
-              className="group inline-flex items-center gap-1.5 ed-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ed-ink)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1.5 ed-mono text-[12px] tracking-[0.14em] uppercase text-[var(--ed-ink)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
             >
               <SiteText
                 tkey="works.gotoAllInCategory"
@@ -194,7 +194,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
         {/* Projects Grid */}
         {filteredProjects.length === 0 && (
           <div className="p-12 text-center border border-[var(--ed-hair)] bg-[var(--ed-panel)]">
-            <p className="text-[var(--ed-muted)] text-sm">
+            <p className="text-[var(--ed-muted)] text-[15px]">
               <SiteText
                 tkey="works.homeEmpty"
                 fallback="이 카테고리의 작업물을 준비 중입니다. 전체 작업물에서 다른 프로젝트를 볼 수 있습니다."
@@ -226,18 +226,18 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   loading={idx < 3 ? 'eager' : 'lazy'}
                 />
 
-                <span className="absolute top-0 left-0 bg-[var(--ed-paper)] border-r border-b border-[var(--ed-hair)] px-2.5 py-1.5 ed-mono text-[10px] tracking-[0.1em] text-[var(--ed-ink)]">
+                <span className="absolute top-0 left-0 bg-[var(--ed-paper)] border-r border-b border-[var(--ed-hair)] px-2.5 py-1.5 ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-ink)]">
                   {categoryNumber(project)}
                 </span>
 
                 {project.gallery?.some((m) => m.type === 'video') && (
-                  <span className="absolute top-2.5 right-2.5 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-2 py-1 ed-mono text-[9px] tracking-[0.12em] flex items-center gap-1">
+                  <span className="absolute top-2.5 right-2.5 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-2 py-1 ed-mono text-[12px] tracking-[0.12em] flex items-center gap-1">
                     <Play className="w-2.5 h-2.5 fill-current" />
                     VIDEO
                   </span>
                 )}
 
-                <span className="absolute bottom-2.5 right-2.5 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-2 py-0.5 ed-mono text-[9px] text-[var(--ed-muted)]">
+                <span className="absolute bottom-2.5 right-2.5 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-2 py-0.5 ed-mono text-[12px] text-[var(--ed-muted)]">
                   {project.year}
                 </span>
 
@@ -290,7 +290,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
 
               {/* Meta */}
               <div className="pt-4 flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-3 ed-mono text-[9px] tracking-[0.12em] text-[var(--ed-muted)]">
+                <div className="flex items-center justify-between gap-3 ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)]">
                   <span className="truncate">{project.client}</span>
                   <span className="shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
                 </div>
@@ -299,12 +299,12 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   {project.title}
                 </h3>
 
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
                   {project.summary || project.strategy}
                 </p>
 
                 <div className="mt-4 pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5 text-[10px] text-[var(--ed-soft)] overflow-hidden">
+                  <div className="flex items-center gap-1.5 text-[12px] text-[var(--ed-soft)] overflow-hidden">
                     <span className="truncate">{project.tags[0]}</span>
                     {project.tags[1] && (
                       <>
@@ -314,7 +314,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                     )}
                   </div>
 
-                  <span className="ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-ink)] flex items-center gap-1 shrink-0 group-hover:text-[var(--ed-accent)] transition-colors">
+                  <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-ink)] flex items-center gap-1 shrink-0 group-hover:text-[var(--ed-accent)] transition-colors">
                     <SiteText tkey="works.detailCta" fallback="VIEW" label="상세보기 버튼" />
                     <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>

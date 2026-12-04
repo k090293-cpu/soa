@@ -112,13 +112,13 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({ items, initialInde
           ) : (
             <ImageIcon className="w-4 h-4 text-zinc-400 shrink-0" />
           )}
-          <span className="text-xs sm:text-sm text-zinc-200 font-medium truncate">
+          <span className="text-[13px] sm:text-[15px] text-zinc-200 font-medium truncate">
             {current.name || '미디어'}
           </span>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-xs font-mono text-zinc-400 tabular-nums">
+          <span className="text-[13px] font-mono text-zinc-400 tabular-nums">
             {index + 1} / {total}
           </span>
           <button

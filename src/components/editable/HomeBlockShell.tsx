@@ -95,7 +95,7 @@ export const HomeBlockShell: React.FC<HomeBlockShellProps> = ({
             onPointerMove={movable ? onGripPointerMove : undefined}
             onPointerUp={movable ? onGripPointerUp : undefined}
             onPointerCancel={movable ? onGripPointerUp : undefined}
-            className={`pointer-events-auto flex items-center gap-1 bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-md select-none whitespace-nowrap ${
+            className={`pointer-events-auto flex items-center gap-1 bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded shadow-md select-none whitespace-nowrap ${
               movable ? 'cursor-grab active:cursor-grabbing' : ''
             }`}
             style={movable ? { touchAction: 'none' } : undefined}

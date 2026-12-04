@@ -19,7 +19,7 @@ export const Process: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-2xl mb-10 md:mb-14">
           <div className="flex items-center gap-2">
-            <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+            <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
               <SiteText tkey="process.number" fallback="06" label="프로세스 섹션 번호" />
             </span>
             <span className="ed-eyebrow">
@@ -31,7 +31,7 @@ export const Process: React.FC = () => {
             <SiteText tkey="process.title" fallback="일을 진행하는 방식" label="프로세스 제목" />
           </h2>
 
-          <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-muted)]">
+          <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
             <SiteText
               tkey="process.desc"
               fallback="시작 전에 일정과 산출물을 정하고, 중간중간 진행 상황을 공유합니다. 기획부터 마감까지 한 사람이 이어서 맡기 때문에 방향이 중간에 흔들리지 않습니다."
@@ -58,7 +58,7 @@ export const Process: React.FC = () => {
                       label={`프로세스 ${idx + 1} 번호`}
                     />
                   </span>
-                  <span className="ed-mono text-[9px] tracking-[0.12em] text-[var(--ed-muted)] border border-[var(--ed-hair)] px-1.5 py-0.5">
+                  <span className="ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)] border border-[var(--ed-hair)] px-1.5 py-0.5">
                     <SiteText
                       tkey={`process.item.${idx}.duration`}
                       fallback={phase.duration}
@@ -68,7 +68,7 @@ export const Process: React.FC = () => {
                 </div>
 
                 <div className="mt-4">
-                  <div className="ed-mono text-[9px] tracking-[0.16em] text-[var(--ed-muted)]">
+                  <div className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-muted)]">
                     <SiteText
                       tkey={`process.item.${idx}.en`}
                       fallback={phase.englishTitle}
@@ -84,7 +84,7 @@ export const Process: React.FC = () => {
                   </h3>
                 </div>
 
-                <p className="mt-2 text-[11px] leading-[1.8] text-[var(--ed-muted)]">
+                <p className="mt-2 text-[12px] leading-[1.8] text-[var(--ed-muted)]">
                   <SiteText
                     tkey={`process.item.${idx}.desc`}
                     fallback={phase.desc}
@@ -98,7 +98,7 @@ export const Process: React.FC = () => {
                 {phase.details.map((item, dIdx) => (
                   <div
                     key={dIdx}
-                    className="flex items-start gap-1.5 text-[10px] leading-relaxed text-[var(--ed-soft)]"
+                    className="flex items-start gap-1.5 text-[12px] leading-relaxed text-[var(--ed-soft)]"
                   >
                     <span className="text-[var(--ed-accent)] leading-none pt-0.5 shrink-0">·</span>
                     <SiteText

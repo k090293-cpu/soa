@@ -69,7 +69,7 @@ export const HomePage: React.FC = () => {
                   setWorksCategoryFilter('all');
                   navigateTo('works');
                 }}
-                className="group inline-flex items-center gap-2 ed-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 ed-mono text-[12px] tracking-[0.16em] uppercase text-[var(--ed-ink)] border-b border-[var(--ed-ink)] pb-1 hover:text-[var(--ed-accent)] hover:border-[var(--ed-accent)] transition-colors cursor-pointer"
               >
                 <SiteText tkey="home.allWorks" fallback="전체 작업물 보기" label="전체 작업물 버튼" />
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -133,7 +133,7 @@ export const HomePage: React.FC = () => {
       {isHomeInlineEditMode && hiddenSections.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="p-3 rounded-xl border border-amber-500/40 bg-amber-950/30 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-amber-300">
+            <span className="text-[12px] font-bold text-amber-300">
               숨긴 섹션 {hiddenSections.length}개
             </span>
             {hiddenSections.map((key) => (
@@ -141,7 +141,7 @@ export const HomePage: React.FC = () => {
                 key={key}
                 type="button"
                 onClick={() => restoreHomeBlock(key)}
-                className="px-2 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800/80 border border-amber-700/70 text-[11px] text-amber-200 cursor-pointer"
+                className="px-2 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800/80 border border-amber-700/70 text-[12px] text-amber-200 cursor-pointer"
                 title="이 섹션을 다시 표시합니다"
               >
                 + {HOME_BLOCK_LABELS[key] || key} 복원
@@ -151,7 +151,7 @@ export const HomePage: React.FC = () => {
               type="button"
               onClick={undoHomeEdit}
               disabled={!canUndo}
-              className="ml-auto px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
+              className="ml-auto px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[12px] text-zinc-300 hover:text-white disabled:opacity-40 cursor-pointer"
               title="Ctrl/Cmd+Z"
             >
               Ctrl+Z 되돌리기

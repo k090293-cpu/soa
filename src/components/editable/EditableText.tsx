@@ -191,7 +191,7 @@ export const EditableText: React.FC<EditableTextProps> = ({
         <span
           data-ui="badge"
           aria-hidden
-          className="pointer-events-none absolute -top-2.5 -right-1 translate-x-full bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap flex items-center gap-1 shadow-md z-20"
+          className="pointer-events-none absolute -top-2.5 -right-1 translate-x-full bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap flex items-center gap-1 shadow-md z-20"
         >
           <Pencil className="w-2.5 h-2.5" />
           {label}
@@ -202,7 +202,7 @@ export const EditableText: React.FC<EditableTextProps> = ({
         <span
           data-ui="badge"
           aria-hidden
-          className="pointer-events-none absolute -top-6 left-0 bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap z-20"
+          className="pointer-events-none absolute -top-6 left-0 bg-blue-600 text-white text-[12px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap z-20"
         >
           수정 중 · 바깥 클릭 시 저장
         </span>

@@ -19,7 +19,7 @@ export const AiProduction: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2">
-              <span className="ed-mono text-[10px] tracking-[0.18em] text-[var(--ed-accent)]">
+              <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
                 <SiteText tkey="ai.number" fallback={AI_PRODUCTION.number} label="AI 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
@@ -36,7 +36,7 @@ export const AiProduction: React.FC = () => {
               />
             </h2>
 
-            <p className="mt-3 text-[13px] leading-[1.85] text-[var(--ed-muted)]">
+            <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ed-muted)]">
               <SiteText
                 tkey="ai.desc"
                 fallback={AI_PRODUCTION.desc}
@@ -48,10 +48,10 @@ export const AiProduction: React.FC = () => {
 
           <div className="lg:col-span-7 lg:pl-10 lg:border-l border-[var(--ed-hair)]">
             <div className="flex items-baseline justify-between gap-3 border-b border-[var(--ed-ink)] pb-2">
-              <span className="ed-mono text-[10px] tracking-[0.16em] text-[var(--ed-ink)]">
+              <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-ink)]">
                 <SiteText tkey="ai.label" fallback={AI_PRODUCTION.label} label="AI 영문 라벨" />
               </span>
-              <span className="ed-mono text-[9px] tracking-[0.12em] text-[var(--ed-muted)] whitespace-nowrap">
+              <span className="ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)] whitespace-nowrap">
                 01 — 04
               </span>
             </div>
@@ -66,14 +66,14 @@ export const AiProduction: React.FC = () => {
                   } ${idx < 2 ? 'sm:border-t-0 sm:border-b' : ''}`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="ed-mono text-[10px] tracking-[0.14em] text-[var(--ed-accent)]">
+                    <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-accent)]">
                       <SiteText
                         tkey={`ai.step.${idx}.no`}
                         fallback={step.no}
                         label={`AI 단계 ${idx + 1} 번호`}
                       />
                     </span>
-                    <span className="ed-mono text-[9px] tracking-[0.14em] text-[var(--ed-muted)] text-right">
+                    <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)] text-right">
                       <SiteText
                         tkey={`ai.step.${idx}.en`}
                         fallback={step.en}
@@ -82,7 +82,7 @@ export const AiProduction: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="mt-2 text-[14px] font-bold tracking-[-0.01em] text-[var(--ed-ink)]">
+                  <h3 className="mt-2 text-[15px] font-bold tracking-[-0.01em] text-[var(--ed-ink)]">
                     <SiteText
                       tkey={`ai.step.${idx}.title`}
                       fallback={step.title}
@@ -90,7 +90,7 @@ export const AiProduction: React.FC = () => {
                     />
                   </h3>
 
-                  <p className="mt-1.5 text-[11px] leading-[1.8] text-[var(--ed-muted)]">
+                  <p className="mt-1.5 text-[12px] leading-[1.8] text-[var(--ed-muted)]">
                     <SiteText
                       tkey={`ai.step.${idx}.desc`}
                       fallback={step.desc}
@@ -107,7 +107,7 @@ export const AiProduction: React.FC = () => {
         {/* 하단 한 줄 요약 — 레드 포인트 */}
         <div className="mt-8 border-t border-[var(--ed-hair)] pt-4 flex items-start gap-2.5">
           <span className="w-1.5 h-1.5 mt-1.5 rounded-full bg-[var(--ed-accent)] shrink-0" />
-          <p className="ed-mono text-[10px] leading-[1.9] tracking-[0.04em] text-[var(--ed-soft)]">
+          <p className="ed-mono text-[12px] leading-[1.9] tracking-[0.04em] text-[var(--ed-soft)]">
             <SiteText tkey="ai.note" fallback={AI_PRODUCTION.note} label="AI 요약 문구" multiline />
           </p>
         </div>
