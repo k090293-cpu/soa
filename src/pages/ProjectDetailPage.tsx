@@ -184,7 +184,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
   return (
     <div className="animate-in fade-in duration-200 pb-20">
       {/* ── 상단 고정 바: 목록으로 / 현재 작업물 ────────────────────────── */}
-      <div className="sticky top-16 md:top-20 z-30 w-full border-b border-zinc-800 bg-[var(--app-surface-glass)] backdrop-blur-md">
+      <div className="sticky top-14 md:top-16 z-30 w-full border-b border-zinc-800 bg-[var(--app-surface-glass)] backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -200,7 +200,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       </div>
 
       {/* ── 제목 · 요약 · 기본 정보 ──────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-12">
         <nav aria-label="현재 위치" className="flex items-center flex-wrap gap-2 text-[13px] font-semibold text-zinc-500">
           <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
             HOME
@@ -510,7 +510,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       )}
 
       {/* ── 본문: 개요 · 기획 · 성과 ────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 md:mt-20 space-y-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 md:mt-20 space-y-8 md:space-y-12">
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <article className="p-6 md:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 space-y-3">
             <div className="text-[12px] font-mono font-semibold text-blue-400">01. OVERVIEW</div>

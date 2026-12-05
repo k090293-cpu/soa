@@ -49,8 +49,8 @@ export const WorksPage: React.FC = () => {
   });
 
   return (
-    <div className="py-12 md:py-20 animate-in fade-in duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="py-9 md:py-20 animate-in fade-in duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 md:space-y-16">
         {/* Breadcrumb & Page Header */}
         <div className="space-y-4 max-w-4xl">
           <div className="flex items-center gap-2 text-[13px] font-semibold text-zinc-400">
@@ -61,7 +61,7 @@ export const WorksPage: React.FC = () => {
             <span className="text-blue-400">WORKS</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+          <h1 className="font-display text-[28px] sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
             PORTFOLIO & <br />
             <span className="bg-gradient-to-r from-blue-500 via-blue-400 to-blue-200 bg-clip-text text-transparent">
               SELECTED WORKS.
@@ -112,7 +112,7 @@ export const WorksPage: React.FC = () => {
             <span>
               총 <strong className="text-zinc-200">{filteredProjects.length}개</strong>의 프로젝트가 표시됩니다.
             </span>
-            <span className="font-mono text-[12px]">SORT BY: RECENT / IMPACT</span>
+            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: RECENT / IMPACT</span>
           </div>
         </div>
 
@@ -132,7 +132,7 @@ export const WorksPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {filteredProjects.map((project: Project) => (
               <a
                 key={project.id}
@@ -233,7 +233,7 @@ export const WorksPage: React.FC = () => {
         )}
 
         {/* Bottom CTA Strip */}
-        <div className="p-8 md:p-12 rounded-3xl bg-zinc-950 border border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="p-6 md:p-12 rounded-3xl bg-zinc-950 border border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <h3 className="text-2xl font-bold text-white"> 작업 방식이나 경력이 궁금하신가요?</h3>
             <p className="text-[13px] sm:text-[15px] text-zinc-400">

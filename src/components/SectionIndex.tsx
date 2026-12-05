@@ -63,11 +63,11 @@ export const SectionIndex: React.FC = () => {
   };
 
   return (
-    <section id="index" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="index" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           {/* 왼쪽 — Index 타이틀 + 아스테리스크 */}
-          <div className="lg:col-span-4 flex flex-col justify-between min-h-[180px] md:min-h-[240px]">
+          <div className="lg:col-span-4 flex flex-col justify-between lg:min-h-[240px]">
             <div>
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)]" />
@@ -80,13 +80,13 @@ export const SectionIndex: React.FC = () => {
                 </span>
               </div>
 
-              <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(56px,9vw,112px)] leading-[0.82] tracking-[-0.05em]">
+              <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,9vw,112px)] leading-[0.82] tracking-[-0.05em]">
                 <SiteText tkey="index.title" fallback="Index" label="INDEX 대형 제목" />
               </h2>
             </div>
 
-            <div className="mt-8 flex items-end justify-between">
-              <Asterisk className="w-12 h-12 md:w-16 md:h-16 text-[var(--ed-accent)]" />
+            <div className="mt-4 lg:mt-8 flex items-end justify-between">
+              <Asterisk className="w-8 h-8 md:w-16 md:h-16 text-[var(--ed-accent)]" />
               <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
                 <SiteText
                   tkey="index.sub"
@@ -109,7 +109,7 @@ export const SectionIndex: React.FC = () => {
                     e.preventDefault();
                     goCategory(row.key);
                   }}
-                  className="group w-full grid grid-cols-[34px_1fr_auto] md:grid-cols-[52px_1fr_auto] items-center gap-3 md:gap-6 border-t border-[var(--ed-hair)] py-5 md:py-7 px-2 md:px-4 text-left transition-colors duration-200 hover:bg-[var(--ed-ink)] cursor-pointer"
+                  className="group w-full grid grid-cols-[34px_1fr_auto] md:grid-cols-[52px_1fr_auto] items-center gap-3 md:gap-6 border-t border-[var(--ed-hair)] py-3.5 md:py-7 px-2 md:px-4 text-left transition-colors duration-200 hover:bg-[var(--ed-ink)] cursor-pointer"
                 >
                   <span className="ed-mono text-[12px] md:text-[12px] tracking-[0.12em] text-[var(--ed-accent)] group-hover:text-[var(--ed-paper)] transition-colors">
                     <SiteText
@@ -121,7 +121,7 @@ export const SectionIndex: React.FC = () => {
 
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="font-display text-lg md:text-[1.6rem] font-bold tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-paper)] transition-colors">
+                      <span className="font-display text-[16px] md:text-[1.6rem] font-bold tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-paper)] transition-colors">
                         <SiteText tkey={`index.${row.key}.title`} fallback={row.title} label={`INDEX ${row.no} 제목`} />
                       </span>
                       <span className="ed-mono text-[12px] md:text-[12px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)]/70 transition-colors">

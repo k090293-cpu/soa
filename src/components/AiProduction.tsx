@@ -13,7 +13,7 @@ import { SiteText } from './editable/SiteText';
  */
 export const AiProduction: React.FC = () => {
   return (
-    <section id="ai" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="ai" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
@@ -27,7 +27,7 @@ export const AiProduction: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
+            <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
               <SiteText
                 tkey="ai.title"
                 fallback={AI_PRODUCTION.title}

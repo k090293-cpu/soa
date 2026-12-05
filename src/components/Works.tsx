@@ -102,10 +102,10 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
   };
 
   return (
-    <section id="works" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="works" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 md:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 mb-6 md:mb-14">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
@@ -116,7 +116,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
+            <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
               <EditableText
                 value={menuContent.home.worksTitle || '선별한 작업물'}
                 onSave={(v) => updateHomeContent({ worksTitle: v })}
@@ -204,7 +204,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-8 sm:gap-y-12">
           {filteredProjects.map((project: Project, idx: number) => (
             <a
               key={project.id}

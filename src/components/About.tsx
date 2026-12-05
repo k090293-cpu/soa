@@ -22,7 +22,7 @@ export const About: React.FC = () => {
   const aboutData = menuContent.about;
 
   return (
-    <section id="about" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="about" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           {/* 왼쪽 — 섹션 라벨 · 이름 · 모노그램 카드 */}
@@ -37,7 +37,7 @@ export const About: React.FC = () => {
             </div>
 
             <h2
-              className="mt-4 font-display text-3xl sm:text-4xl font-bold leading-[1.25] tracking-[-0.035em] text-[var(--ed-ink)] whitespace-pre-line"
+              className="mt-4 font-display text-[22px] sm:text-4xl font-bold leading-[1.25] tracking-[-0.035em] text-[var(--ed-ink)] whitespace-pre-line"
               style={{ textWrap: 'balance' }}
             >
               <EditableText
@@ -58,7 +58,7 @@ export const About: React.FC = () => {
             </p>
 
             {/* 프로필 사진 — object-top 으로 얼굴·어깨가 잘리지 않게 */}
-            <figure className="mt-7 border border-[var(--ed-hair)] bg-[var(--ed-panel)] max-w-[320px]">
+            <figure className="mt-5 md:mt-7 border border-[var(--ed-hair)] bg-[var(--ed-panel)] max-w-[240px] sm:max-w-[320px]">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--ed-paper-2)]">
                 <SiteImage
                   ikey="about.photo"

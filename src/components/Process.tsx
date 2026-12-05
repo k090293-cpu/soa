@@ -14,10 +14,10 @@ import { SiteText } from './editable/SiteText';
  */
 export const Process: React.FC = () => {
   return (
-    <section id="process" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="process" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="max-w-2xl mb-10 md:mb-14">
+        <div className="max-w-2xl mb-6 md:mb-14">
           <div className="flex items-center gap-2">
             <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
               <SiteText tkey="process.number" fallback="06" label="프로세스 섹션 번호" />
@@ -27,7 +27,7 @@ export const Process: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
+          <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
             <SiteText tkey="process.title" fallback="일을 진행하는 방식" label="프로세스 제목" />
           </h2>
 

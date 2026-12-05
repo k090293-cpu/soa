@@ -12,7 +12,7 @@ export const ContactPage: React.FC = () => {
   const { navigateTo } = useStudio();
 
   return (
-    <div className="py-12 md:py-16 animate-in fade-in duration-200">
+    <div className="py-9 md:py-16 animate-in fade-in duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-[13px] font-semibold text-zinc-400">
@@ -32,7 +32,7 @@ export const ContactPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="mt-10 border-t border-zinc-850 pt-10">
+        <div className="mt-6 md:mt-10 border-t border-zinc-850 pt-6 md:pt-10">
           <Contact pageMode />
         </div>
       </div>

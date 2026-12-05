@@ -28,7 +28,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
   return (
     <section
       id="contact"
-      className={pageMode ? 'relative' : 'border-t border-[var(--ed-hair)] py-14 md:py-20 relative'}
+      className={pageMode ? 'relative' : 'border-t border-[var(--ed-hair)] py-9 md:py-20 relative'}
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
@@ -43,7 +43,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
               </span>
             </div>
 
-            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(52px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em]">
+            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em]">
               <EditableText
                 value={contactData.headerTitle || CONTACT_COPY.title}
                 onSave={(v) => updateContactContent({ headerTitle: v })}

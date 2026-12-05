@@ -20,10 +20,10 @@ export const Expertise: React.FC = () => {
   const { navigateTo, isHomeInlineEditMode } = useStudio();
 
   return (
-    <section id="expertise" className="border-t border-[var(--ed-hair)] py-14 md:py-20">
+    <section id="expertise" className="border-t border-[var(--ed-hair)] py-9 md:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6 md:mb-14">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-accent)]">
@@ -34,7 +34,7 @@ export const Expertise: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
+            <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
               <SiteText tkey="expertise.title" fallback="실무에서 해 온 일" label="역량 제목" />
             </h2>
 

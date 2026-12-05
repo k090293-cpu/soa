@@ -28,7 +28,7 @@ export const AboutPage: React.FC = () => {
     : [];
 
   return (
-    <div className="py-12 md:py-20 animate-in fade-in duration-200">
+    <div className="py-9 md:py-20 animate-in fade-in duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Breadcrumb & Page Header */}
         <div className="space-y-4 max-w-4xl">
@@ -49,7 +49,7 @@ export const AboutPage: React.FC = () => {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] whitespace-pre-line">
+          <h1 className="font-display text-[28px] sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] whitespace-pre-line">
             <EditableText
               value={aboutData.headerTitle || '디자이너 김소아'}
               onSave={(v) => updateAboutContent({ headerTitle: v })}

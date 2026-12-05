@@ -118,7 +118,7 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <h1
-              className="font-display text-[1.65rem] sm:text-[2rem] md:text-[2.4rem] leading-[1.32] tracking-[-0.035em] font-bold text-[var(--ed-ink)] whitespace-pre-line"
+              className="font-display text-[1.35rem] sm:text-[2rem] md:text-[2.4rem] leading-[1.38] tracking-[-0.035em] font-bold text-[var(--ed-ink)] whitespace-pre-line"
               style={{ textWrap: 'balance', wordBreak: 'keep-all' }}
             >
               <EditableText
@@ -135,7 +135,7 @@ export const Hero: React.FC = () => {
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
             <p
-              className="text-[14px] sm:text-[15px] text-[var(--ed-soft)] font-normal leading-[1.85] max-w-xl whitespace-pre-line"
+              className="text-[13.5px] sm:text-[15px] text-[var(--ed-soft)] font-normal leading-[1.75] sm:leading-[1.85] max-w-xl whitespace-pre-line"
               style={{ wordBreak: 'keep-all' }}
             >
               <EditableText
@@ -317,7 +317,7 @@ export const Hero: React.FC = () => {
     <section id="hero" className="relative pt-0 pb-0">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO */}
-        <div className="flex items-center justify-between gap-4 border-b border-[var(--ed-hair)] py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--ed-hair)] px-3 py-3 sm:px-5 sm:py-4">
           {renderHeroBlock('heroKicker')}
           <div className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
             <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO" label="상단 연도 라벨" />
@@ -329,7 +329,7 @@ export const Hero: React.FC = () => {
         <div className="relative select-none pt-6 sm:pt-9 md:pt-12 pb-2 md:pb-4 overflow-hidden">
           <div
             aria-label="portfolio"
-            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.78] text-[clamp(60px,23vw,352px)]"
+            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.78] text-[clamp(44px,16.5vw,352px)]"
           >
             <SiteText tkey="hero.wordmark" fallback="portfolio" label="히어로 대형 타이포" />
             <span className="text-[var(--ed-accent)]">.</span>
@@ -337,7 +337,7 @@ export const Hero: React.FC = () => {
 
           <span
             aria-hidden
-            className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(26px,7.4vw,108px)] leading-none"
+            className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(22px,5.8vw,108px)] leading-none"
           >
             <SiteText tkey="hero.script" fallback="Kim Soa" label="레드 이텔릭 이름" />
           </span>
@@ -366,7 +366,7 @@ export const Hero: React.FC = () => {
             {HERO_FACTS.map((fact, idx) => (
               <div
                 key={fact.label}
-                className={`px-3 sm:px-5 py-4 border-[var(--ed-hair)] ${
+                className={`px-3 py-3 sm:px-5 sm:py-4 border-[var(--ed-hair)] ${
                   idx % 2 === 1 ? 'border-l' : ''
                 } ${idx >= 2 ? 'border-t md:border-t-0' : ''} ${idx > 0 ? 'md:border-l' : ''}`}
               >
@@ -377,7 +377,7 @@ export const Hero: React.FC = () => {
                     label={`메타 ${idx + 1} 라벨`}
                   />
                 </div>
-                <div className="mt-1.5 text-[14px] font-semibold leading-snug text-[var(--ed-ink)]">
+                <div className="mt-1.5 text-[13px] sm:text-[14px] font-semibold leading-snug text-[var(--ed-ink)]">
                   <SiteText
                     tkey={`hero.fact.${idx}.value`}
                     fallback={fact.value}
@@ -394,7 +394,7 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
             ))}
-            <div className="col-span-2 md:col-span-4 lg:col-span-1 border-t md:border-t-0 border-[var(--ed-hair)] md:border-l px-3 sm:px-5 py-4">
+            <div className="col-span-2 md:col-span-4 lg:col-span-1 border-t md:border-t-0 border-[var(--ed-hair)] md:border-l px-3 py-3 sm:px-5 sm:py-4">
               {hasActions ? (
                 renderHeroBlock('heroActions')
               ) : (
