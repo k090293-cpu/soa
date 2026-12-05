@@ -317,7 +317,7 @@ export const Hero: React.FC = () => {
     <section id="hero" className="relative pt-0 pb-0">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO */}
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--ed-hair)] px-3 py-3 sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--ed-hair)] px-3 py-3 sm:px-0 sm:py-3.5">
           {renderHeroBlock('heroKicker')}
           <div className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
             <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO" label="상단 연도 라벨" />
@@ -329,7 +329,7 @@ export const Hero: React.FC = () => {
         <div className="relative select-none pt-6 sm:pt-9 md:pt-12 pb-2 md:pb-4 overflow-hidden">
           <div
             aria-label="portfolio"
-            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.78] text-[clamp(44px,16.5vw,352px)]"
+            className="ed-display text-[var(--ed-ink)] whitespace-nowrap leading-[0.78] text-[clamp(44px,16.5vw,352px)] sm:text-[clamp(60px,23vw,352px)]"
           >
             <SiteText tkey="hero.wordmark" fallback="portfolio" label="히어로 대형 타이포" />
             <span className="text-[var(--ed-accent)]">.</span>
@@ -337,7 +337,7 @@ export const Hero: React.FC = () => {
 
           <span
             aria-hidden
-            className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(22px,5.8vw,108px)] leading-none"
+            className="ed-script absolute left-[36%] sm:left-[38%] top-[22%] sm:top-[20%] -rotate-[5deg] text-[var(--ed-accent)] text-[clamp(22px,5.8vw,108px)] sm:text-[clamp(26px,7.4vw,108px)] leading-none"
           >
             <SiteText tkey="hero.script" fallback="Kim Soa" label="레드 이텔릭 이름" />
           </span>
