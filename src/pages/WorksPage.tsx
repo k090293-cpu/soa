@@ -132,7 +132,7 @@ export const WorksPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 md:gap-8">
             {filteredProjects.map((project: Project) => (
               <a
                 key={project.id}
@@ -156,26 +156,26 @@ export const WorksPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                   {/* Top overlay badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                    <span className="text-[12px] font-mono font-medium tracking-wide text-zinc-300 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md border border-zinc-800">
+                  <div className="absolute top-2 left-2 right-2 md:top-3.5 md:left-3.5 md:right-3.5 flex items-center justify-between gap-1.5">
+                    <span className="min-w-0 truncate text-[10px] md:text-[12px] font-mono font-medium tracking-wide text-zinc-300 bg-black/70 backdrop-blur-md px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-md border border-zinc-800">
                       {project.categoryLabel.split('.')[1]?.trim() || project.category.toUpperCase()}
                     </span>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1 md:gap-1.5 shrink-0">
                       {project.gallery?.some((m) => m.type === 'video') && (
-                        <span className="text-[12px] font-mono text-blue-300 bg-black/75 backdrop-blur-md px-2 py-1 rounded-md border border-blue-800/70 flex items-center gap-1">
-                          <Play className="w-3 h-3 fill-current" />
+                        <span className="text-[10px] md:text-[12px] font-mono text-blue-300 bg-black/75 backdrop-blur-md px-1.5 py-0.5 md:px-2 md:py-1 rounded-md border border-blue-800/70 flex items-center gap-1">
+                          <Play className="w-2.5 h-2.5 md:w-3 md:h-3 fill-current" />
                           <span>VIDEO</span>
                         </span>
                       )}
                       {project.gallery && project.gallery.length > 1 && (
-                        <span className="text-[12px] font-mono text-zinc-300 bg-black/70 backdrop-blur-md px-2 py-1 rounded-md border border-zinc-800 flex items-center gap-1">
+                        <span className="text-[10px] md:text-[12px] font-mono text-zinc-300 bg-black/70 backdrop-blur-md px-1.5 py-0.5 md:px-2 md:py-1 rounded-md border border-zinc-800 flex items-center gap-1 whitespace-nowrap">
                           <span>미디어 {project.gallery.length}개</span>
                         </span>
                       )}
                       {project.beforeAfter && (
-                        <span className="text-[12px] font-medium text-blue-300 bg-blue-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-800/60 flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-blue-400" />
+                        <span className="text-[10px] md:text-[12px] font-medium text-blue-300 bg-blue-950/80 backdrop-blur-md px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-md border border-blue-800/60 flex items-center gap-1 whitespace-nowrap">
+                          <Sparkles className="w-2.5 h-2.5 md:w-3 md:h-3 text-blue-400 shrink-0" />
                           <span>Before / After</span>
                         </span>
                       )}
@@ -183,47 +183,47 @@ export const WorksPage: React.FC = () => {
                   </div>
 
                   {/* Bottom Impact Metric Tag on Image */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[13px]">
+                  <div className="absolute bottom-2 left-2 right-2 md:bottom-3.5 md:left-3.5 md:right-3.5 flex items-center justify-between gap-1.5 text-[11px] md:text-[13px]">
                     {project.impactMetric ? (
-                      <div className="flex items-center gap-1.5 text-blue-400 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-500/30">
-                        <TrendingUp className="w-3.5 h-3.5" />
-                        <span className="font-bold">{project.impactMetric.value}</span>
-                        <span className="text-zinc-400 text-[12px]">({project.impactMetric.label})</span>
+                      <div className="flex items-center gap-1 md:gap-1.5 min-w-0 text-blue-400 bg-black/80 backdrop-blur-md px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-md border border-blue-500/30">
+                        <TrendingUp className="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0" />
+                        <span className="font-bold truncate">{project.impactMetric.value}</span>
+                        <span className="hidden md:inline text-zinc-400 text-[12px] whitespace-nowrap">({project.impactMetric.label})</span>
                       </div>
                     ) : (
                       <span />
                     )}
-                    <span className="text-zinc-400 text-[12px] font-mono">{project.year}</span>
+                    <span className="text-zinc-400 text-[10px] md:text-[12px] font-mono shrink-0">{project.year}</span>
                   </div>
                 </div>
 
                 {/* Card Meta Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="text-[13px] text-zinc-500 font-medium">{project.client}</div>
-                    <h3 className="font-display text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                <div className="p-3 md:p-6 flex-1 flex flex-col justify-between space-y-2.5 md:space-y-4">
+                  <div className="space-y-1.5 md:space-y-2">
+                    <div className="text-[11px] md:text-[13px] text-zinc-500 font-medium truncate md:whitespace-normal md:overflow-visible">{project.client}</div>
+                    <h3 className="font-display text-[14px] md:text-xl font-bold leading-[1.35] md:leading-[1.75rem] text-white group-hover:text-blue-400 transition-colors break-words md:break-normal [word-break:keep-all] md:[word-break:normal]">
                       {project.title}
                     </h3>
-                    <p className="text-[13px] text-zinc-400 line-clamp-2 leading-relaxed">
+                    <p className="text-[12px] md:text-[13px] text-zinc-400 line-clamp-2 leading-relaxed [word-break:keep-all] md:[word-break:normal]">
                       {project.summary || project.strategy}
                     </p>
                   </div>
 
                   {/* Card Footer: Tags & Detail CTA */}
-                  <div className="pt-3 border-t border-zinc-800/60 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-[12px] text-zinc-400 overflow-hidden">
-                      <span>{project.tags[0]}</span>
+                  <div className="pt-2 md:pt-3 border-t border-zinc-800/60 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 md:gap-2 min-w-0 text-[11px] md:text-[12px] text-zinc-400 overflow-hidden">
+                      <span className="truncate">{project.tags[0]}</span>
                       {project.tags[1] && (
                         <>
-                          <span className="text-zinc-700">·</span>
-                          <span className="truncate">{project.tags[1]}</span>
+                          <span className="hidden md:inline text-zinc-700">·</span>
+                          <span className="hidden md:block truncate">{project.tags[1]}</span>
                         </>
                       )}
                     </div>
 
-                    <span className="text-[13px] font-bold text-blue-400 flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      <span>상세 보기</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span className="text-[11px] md:text-[13px] font-bold text-blue-400 flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                      <span className="whitespace-nowrap">상세 보기</span>
+                      <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5" />
                     </span>
                   </div>
                 </div>
