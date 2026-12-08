@@ -204,7 +204,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-8 sm:gap-y-12">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-7 sm:gap-x-7 sm:gap-y-12">
           {filteredProjects.map((project: Project, idx: number) => (
             <a
               key={project.id}
@@ -226,18 +226,18 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   loading={idx < 3 ? 'eager' : 'lazy'}
                 />
 
-                <span className="absolute top-0 left-0 bg-[var(--ed-paper)] border-r border-b border-[var(--ed-hair)] px-2.5 py-1.5 ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-ink)]">
+                <span className="absolute top-0 left-0 bg-[var(--ed-paper)] border-r border-b border-[var(--ed-hair)] px-2 py-1 ed-mono text-[12px] tracking-[0.08em] text-[var(--ed-ink)] sm:px-2.5 sm:py-1.5 sm:tracking-[0.1em]">
                   {categoryNumber(project)}
                 </span>
 
                 {project.gallery?.some((m) => m.type === 'video') && (
-                  <span className="absolute top-2.5 right-2.5 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-2 py-1 ed-mono text-[12px] tracking-[0.12em] flex items-center gap-1">
+                  <span className="absolute top-2 right-2 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-1.5 py-0.5 ed-mono text-[12px] tracking-[0.08em] flex items-center gap-1 sm:top-2.5 sm:right-2.5 sm:px-2 sm:py-1 sm:tracking-[0.12em]">
                     <Play className="w-2.5 h-2.5 fill-current" />
                     VIDEO
                   </span>
                 )}
 
-                <span className="absolute bottom-2.5 right-2.5 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-2 py-0.5 ed-mono text-[12px] text-[var(--ed-muted)]">
+                <span className="absolute bottom-2 right-2 bg-[var(--ed-paper)] border border-[var(--ed-hair)] px-1.5 py-0.5 ed-mono text-[12px] text-[var(--ed-muted)] sm:bottom-2.5 sm:right-2.5 sm:px-2">
                   {project.year}
                 </span>
 
@@ -247,7 +247,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 {canEditOrder && (
                   <div
                     data-ui="works-order-controls"
-                    className="absolute bottom-2.5 left-2.5 z-20 flex items-center gap-1"
+                    className="absolute bottom-2 left-2 z-20 flex items-center gap-0.5 sm:bottom-2.5 sm:left-2.5 sm:gap-1"
                   >
                     <button
                       type="button"
@@ -257,7 +257,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                         const prev = filteredProjects[idx - 1];
                         if (prev) swapProjects(project.id, prev.id);
                       }}
-                      className={`h-7 w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
+                      className={`h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
                         idx > 0 ? '' : 'opacity-30 hover:bg-[var(--ed-paper)]/95 hover:text-[var(--ed-ink)] cursor-default'
                       }`}
                       title={idx > 0 ? '앞 작업물과 순서 바꾸기' : '첫 번째 작업물입니다'}
@@ -274,7 +274,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                         const next = filteredProjects[idx + 1];
                         if (next) swapProjects(project.id, next.id);
                       }}
-                      className={`h-7 w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
+                      className={`h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center border border-[var(--ed-hair)] bg-[var(--ed-paper)]/95 text-[var(--ed-ink)] shadow-sm transition-colors cursor-pointer hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] ${
                         idx < filteredProjects.length - 1 ? '' : 'opacity-30 hover:bg-[var(--ed-paper)]/95 hover:text-[var(--ed-ink)] cursor-default'
                       }`}
                       title={
@@ -289,27 +289,27 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               </div>
 
               {/* Meta */}
-              <div className="pt-4 flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-3 ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)]">
-                  <span className="truncate">{project.client}</span>
-                  <span className="shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
+              <div className="pt-3 sm:pt-4 flex-1 flex flex-col">
+                <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 ed-mono text-[12px] tracking-[0.08em] sm:tracking-[0.12em] text-[var(--ed-muted)]">
+                  <span className="w-full truncate sm:w-auto sm:min-w-0">{project.client}</span>
+                  <span className="w-full truncate sm:w-auto sm:shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
                 </div>
 
-                <h3 className="mt-2 font-display text-[17px] sm:text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors">
+                <h3 className="mt-1.5 sm:mt-2 font-display text-[14px] sm:text-lg font-bold leading-[1.35] sm:leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors break-words">
                   {project.title}
                 </h3>
 
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+                <p className="mt-1 sm:mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
                   {project.summary || project.strategy}
                 </p>
 
-                <div className="mt-4 pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5 text-[12px] text-[var(--ed-soft)] overflow-hidden">
+                <div className="mt-3 pt-2.5 sm:mt-4 sm:pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-2 sm:gap-3">
+                  <div className="min-w-0 flex items-center gap-1.5 text-[12px] text-[var(--ed-soft)] overflow-hidden">
                     <span className="truncate">{project.tags[0]}</span>
                     {project.tags[1] && (
                       <>
-                        <span className="text-[var(--ed-hair)]">/</span>
-                        <span className="truncate">{project.tags[1]}</span>
+                        <span className="hidden sm:inline text-[var(--ed-hair)]">/</span>
+                        <span className="hidden sm:block truncate">{project.tags[1]}</span>
                       </>
                     )}
                   </div>
