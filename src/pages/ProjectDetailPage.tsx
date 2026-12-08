@@ -108,12 +108,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
   const activeMedia: MediaItem | undefined = mediaList[safeIndex];
   const orientation = activeMedia ? resolveMediaOrientation(activeMedia) : 'landscape';
 
-  /* 프로젝트가 바뀌면 첫 미디어부터, 화면은 맨 위부터 */
+  /* 프로젝트가 바뀌면 첫 미디어부터 보여 줍니다.
+   * 화면 스크롤은 이동을 시작한 쪽(카드·뒤로가기)에서 정합니다.
+   *  · 카드로 새 작업물을 열면 맨 위부터
+   *  · 뒤로가기로 돌아오면 그 화면에서 보던 위치 그대로
+   * 그래서 여기서는 스크롤을 건드리지 않습니다. */
   useEffect(() => {
     setActiveIndex(0);
     setLightboxOpen(false);
     stageReadyRef.current = false;
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [project.id]);
 
   /* 브라우저 탭 제목 — 공유했을 때 프로젝트 이름이 보이도록 */
@@ -183,19 +186,23 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
 
   return (
     <div className="animate-in fade-in duration-200 pb-20">
-      {/* ── 상단 고정 바: 목록으로 / 현재 작업물 ────────────────────────── */}
+      {/* ── 상단 고정 바: 뒤로 / 현재 작업물 ────────────────────────────── */}
       <div className="sticky top-14 md:top-16 z-30 w-full border-b border-zinc-800 bg-[var(--app-surface-glass)] backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-3">
+          {/* 모바일에서 손가락으로 누르기 쉽게 — 높이 44px 이상, 테두리·배경이 있는 필 버튼 */}
           <button
             type="button"
             onClick={closeProjectDetail}
-            className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+            aria-label="이전 화면으로 돌아가기"
+            className="flex shrink-0 items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-[var(--ed-ink)] bg-[var(--ed-paper)] text-[14px] font-semibold text-[var(--ed-ink)] hover:bg-[var(--ed-ink)] hover:text-[var(--ed-paper)] active:scale-[0.97] transition-all cursor-pointer sm:min-h-[40px] sm:px-3 sm:text-[15px]"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>작업물 목록</span>
+            <ArrowLeft className="w-5 h-5" strokeWidth={2.4} />
+            <span className="whitespace-nowrap">뒤로</span>
           </button>
 
-          <span className="text-[13px] text-zinc-400 truncate max-w-[280px]">{project.title}</span>
+          <span className="min-w-0 flex-1 truncate text-right text-[13px] text-zinc-400 sm:max-w-[360px]">
+            {project.title}
+          </span>
         </div>
       </div>
 
@@ -206,7 +213,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             HOME
           </button>
           <span className="text-zinc-600">/</span>
-          <button onClick={() => setActiveProjectDetail(null)} className="hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => navigateTo('works')} className="hover:text-white transition-colors cursor-pointer">
             WORKS
           </button>
           <span className="text-zinc-600">/</span>
@@ -603,8 +610,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             </div>
             <button
               type="button"
-              onClick={closeProjectDetail}
-              className="flex items-center gap-1 text-[13px] font-bold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+              onClick={() => navigateTo('works')}
+              className="flex items-center gap-1 min-h-[44px] px-1 text-[13px] font-bold text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0 sm:min-h-0"
             >
               <span>전체 보기</span>
               <ArrowRight className="w-3.5 h-3.5" />

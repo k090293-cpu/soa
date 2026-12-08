@@ -39,7 +39,7 @@ export const AboutPage: React.FC = () => {
                 e.preventDefault();
                 navigateTo('home');
               }}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center min-h-[44px] px-3 -ml-3 rounded-full border border-zinc-800 bg-zinc-900/70 text-[13px] font-semibold text-zinc-200 hover:text-white hover:border-zinc-600 transition-colors cursor-pointer sm:min-h-0 sm:px-0 sm:-ml-0 sm:rounded-none sm:border-0 sm:bg-transparent"
             >
               <SiteText tkey="breadcrumb.home" fallback="HOME" label="브레드크럼 홈" />
             </a>

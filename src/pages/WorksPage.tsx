@@ -54,7 +54,10 @@ export const WorksPage: React.FC = () => {
         {/* Breadcrumb & Page Header */}
         <div className="space-y-4 max-w-4xl">
           <div className="flex items-center gap-2 text-[13px] font-semibold text-zinc-400">
-            <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
+            <button
+              onClick={() => navigateTo('home')}
+              className="inline-flex items-center min-h-[44px] px-3 -ml-3 rounded-full border border-zinc-800 bg-zinc-900/70 text-[13px] font-semibold text-zinc-200 hover:text-white hover:border-zinc-600 transition-colors cursor-pointer sm:min-h-0 sm:px-0 sm:-ml-0 sm:rounded-none sm:border-0 sm:bg-transparent"
+            >
               HOME
             </button>
             <span className="text-zinc-600">/</span>

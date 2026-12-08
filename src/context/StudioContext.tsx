@@ -219,6 +219,36 @@ const STORAGE_KEYS = {
   MENU_CONTENT: 'soa_menu_content_v2',
 };
 
+/**
+ * 화면 주소(hash)를 "스크롤을 기억할 이름"으로 바꿉니다.
+ *  #home · #about · #works …   → 'home' · 'about' · 'works'
+ *  #works/<id>                → 'works/<id>' (작업물 상세도 각각 따로 기억)
+ */
+const routeKeyOf = (page: NavPage | null, projectId: string | null): string =>
+  page === 'works' && projectId ? `works/${projectId}` : page ?? 'home';
+
+/** 같은 탭에서 화면별 스크롤 위치를 다시 쓰기 위한 저장 키 (새로고침 복원용) */
+const SCROLL_STORE_KEY = 'soa_route_scroll_v1';
+
+/** 저장해 둔 화면별 스크롤 위치를 읽습니다. (없거나 깨졌으면 빈 값) */
+const loadScrollMemory = (): Record<string, number> => {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      const memory: Record<string, number> = {};
+      Object.entries(parsed as Record<string, unknown>).forEach(([key, value]) => {
+        if (typeof value === 'number' && Number.isFinite(value) && value >= 0) memory[key] = value;
+      });
+      return memory;
+    }
+  } catch {
+    /* 저장된 값이 없거나 읽을 수 없으면 기억 없이 시작합니다 */
+  }
+  return {};
+};
+
 /** 현재 시각을 'YYYY-MM-DD HH:mm' 형식으로 반환 */
 const formatNow = () => {
   const now = new Date();
@@ -386,29 +416,137 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // (서버 콘텐츠를 늦게 받아와도 목록이 갱신되면 상세 화면도 함께 채워집니다)
   const [activeProjectId, setActiveProjectId] = useState<string | null>(initialRoute.projectId);
 
-  // 브라우저 뒤로가기 / 앞으로가기 / 직접 입력한 주소를 반영합니다.
+  /* ── 화면별 스크롤 위치 기억 · 뒤로가기 처리 ─────────────────────────────
+   *
+   * [고친 문제]
+   *  해시만 바뀌는 이동(#home → #works/<id>)에서는 브라우저가 이전 화면의
+   *  스크롤 위치를 되살려 주지 않습니다. 특히 iOS Safari 는 아예 복원하지 않아,
+   *  스크롤을 내려 작업물을 눌렀다가 스와이프로 뒤로 가면 메인 맨 위(처음)가 보였습니다.
+   *
+   * [방식]
+   *  · 화면마다 마지막 스크롤 위치를 직접 기억합니다(스크롤할 때마다 갱신).
+   *  · 뒤로/앞으로 이동(hashchange·popstate)에서 그 위치로 되돌립니다.
+   *  · 브라우저 기본 복원은 끕니다(scrollRestoration='manual'). 두 방식이 함께
+   *    움직이면 위치가 어긋나고, 되살릴 값이 없는 환경(Safari)도 있어서입니다.
+   *  · 상세 → 상세(관련 작업물)로 이어 본 경우에도 한 단계씩, 그 화면에서
+   *    보던 위치 그대로 돌아옵니다.
+   */
+  const scrollMemoryRef = useRef<Record<string, number>>(loadScrollMemory());
+  const currentRouteKeyRef = useRef<string>(routeKeyOf(initialRoute.page, initialRoute.projectId));
+  /** 이 앱 안에서 쌓은 히스토리가 있는지 (뒤로 버튼이 사이트 밖으로 나가지 않게) */
+  const canGoBackRef = useRef(false);
+  /** 위치를 되돌리는 동안에는 스크롤 기억을 덮어쓰지 않습니다 */
+  const restoringRef = useRef(false);
+  const restoreScrollTimerRef = useRef<number | null>(null);
+  /** popstate 와 hashchange 가 같은 이동에 함께 오므로 한 번만 처리하기 위한 기록 */
+  const lastLocationRef = useRef<{ key: string; at: number } | null>(null);
+
+  /** html 에 scroll-smooth 가 걸려 있어도 즉시 이동하도록 (화면 전환·위치 복원용) */
+  const scrollNow = (top: number) => {
+    window.scrollTo({ top, behavior: 'instant' as unknown as ScrollBehavior });
+  };
+
+  // 스크롤할 때마다 "지금 화면"의 위치를 기억합니다.
   useEffect(() => {
-    const handleHashChange = () => {
-      const route = parseHashRoute();
-      if (route.page) setCurrentPage(route.page);
-      setActiveProjectId(route.projectId);
+    const remember = () => {
+      if (restoringRef.current) return;
+      scrollMemoryRef.current[currentRouteKeyRef.current] = window.scrollY || 0;
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const persist = () => {
+      try {
+        sessionStorage.setItem(SCROLL_STORE_KEY, JSON.stringify(scrollMemoryRef.current));
+      } catch {
+        /* 저장 공간이 없으면 이번 방문 동안의 기억만 사용합니다 */
+      }
+    };
+    window.addEventListener('scroll', remember, { passive: true });
+    window.addEventListener('pagehide', persist);
+    document.addEventListener('visibilitychange', persist);
+    return () => {
+      remember();
+      persist();
+      window.removeEventListener('scroll', remember);
+      window.removeEventListener('pagehide', persist);
+      document.removeEventListener('visibilitychange', persist);
+    };
   }, []);
 
+  /** 화면이 그려진 다음, 기억해 둔 위치로 이동합니다. (이미지 로딩으로 높이가 늘어날 수 있어 몇 번 다시 맞춥니다) */
+  const restoreScrollFor = useCallback((key: string, fallback = 0) => {
+    if (restoreScrollTimerRef.current) {
+      window.clearTimeout(restoreScrollTimerRef.current);
+      restoreScrollTimerRef.current = null;
+    }
+    const saved = scrollMemoryRef.current[key];
+    const target = typeof saved === 'number' && saved > 0 ? saved : fallback;
+    restoringRef.current = true;
+    let tries = 0;
+
+    const apply = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+      window.scrollTo({ top: Math.min(target, maxScroll), behavior: 'instant' as unknown as ScrollBehavior });
+      tries += 1;
+      const settled = target <= maxScroll + 1 && Math.abs(window.scrollY - target) <= 2;
+      if (!settled && tries < 24) {
+        restoreScrollTimerRef.current = window.setTimeout(apply, 60);
+      } else {
+        restoreScrollTimerRef.current = null;
+        restoringRef.current = false;
+      }
+    };
+
+    requestAnimationFrame(() => requestAnimationFrame(apply));
+  }, []);
+
+  // 뒤로가기 / 앞으로가기 / 직접 입력한 주소를 반영합니다.
+  useEffect(() => {
+    // 브라우저 기본 스크롤 복원 대신 위에서 직접 되살립니다.
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+    const handleLocationChange = () => {
+      const route = parseHashRoute();
+      const nextKey = routeKeyOf(route.page ?? 'home', route.projectId);
+      const now = Date.now();
+      const last = lastLocationRef.current;
+      // 같은 이동에 popstate 와 hashchange 가 함께 오므로 한 번만 처리합니다.
+      if (last && last.key === nextKey && now - last.at < 300) return;
+      lastLocationRef.current = { key: nextKey, at: now };
+
+      currentRouteKeyRef.current = nextKey;
+      if (route.page) setCurrentPage(route.page);
+      setActiveProjectId(route.projectId);
+      // 그 화면에서 보던 위치로
+      restoreScrollFor(nextKey, 0);
+    };
+
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
+  }, [restoreScrollFor]);
+
   const navigateTo = (page: NavPage, targetSectionId?: string) => {
+    const currentHash = window.location.hash.replace(/^#\/?/, '');
+
     setCurrentPage(page);
     setActiveProjectId(null);
-    if (window.location.hash.replace(/^#/, '') !== page) {
-      window.location.hash = page;
+    currentRouteKeyRef.current = routeKeyOf(page, null);
+
+    /* 주소는 history.pushState 로 바꿉니다.
+     *  · location.hash 를 쓰면 브라우저가 페이지 안의 같은 id(#works 섹션)로
+     *    스스로 스크롤해 버려, 목록 페이지가 중간에서 열렸습니다.
+     *  · 이동 직후 화면 위치는 아래에서 직접 정합니다. */
+    if (currentHash !== page) {
+      window.history.pushState({ soaRoute: page }, '', `#${page}`);
+      canGoBackRef.current = true;
     }
+
     if (targetSectionId) {
-      setTimeout(() => {
-        scrollToSection(targetSectionId);
-      }, 100);
+      window.setTimeout(() => scrollToSection(targetSectionId), 120);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollNow(0);
     }
   };
 
@@ -439,22 +577,38 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   /** 작업물 상세 화면 열기 — 주소도 함께 바뀝니다. */
   const openProjectDetail = useCallback((projectId: string) => {
+    const nextKey = routeKeyOf('works', projectId);
     setActiveProjectId(projectId);
     setCurrentPage('works');
-    const target = `works/${projectId}`;
-    if (window.location.hash.replace(/^#\/?/, '') !== target) {
-      window.location.hash = target;
+
+    // 같은 작업물이 이미 열려 있으면 히스토리를 쌓지 않고 맨 위로만 올립니다.
+    if (window.location.hash.replace(/^#\/?/, '') !== nextKey) {
+      window.history.pushState({ soaRoute: nextKey }, '', `#${nextKey}`);
+      canGoBackRef.current = true;
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    currentRouteKeyRef.current = nextKey;
+    scrollNow(0);
   }, []);
 
-  /** 작업물 상세 화면 닫기 — 목록으로 돌아갑니다. */
+  /**
+   * 작업물 상세 화면 닫기 — "직전에 보던 화면"으로 돌아갑니다.
+   *  · 이 앱 안에서 상세로 들어왔다면 브라우저 뒤로가기와 똑같이 한 단계만 되돌립니다.
+   *    (메인에서 왔으면 메인을 보던 위치로, 목록에서 왔으면 목록을 보던 위치로)
+   *    히스토리에 새 항목을 쌓지 않아, 뒤로가기가 '목록 → 상세'로 되돌아가는 일이 없습니다.
+   *  · 공유 링크로 상세 주소를 직접 연 경우에는 전체 작업물 목록으로 보냅니다.
+   */
   const closeProjectDetail = useCallback(() => {
+    if (canGoBackRef.current) {
+      window.history.back();
+      return;
+    }
     setActiveProjectId(null);
     setCurrentPage('works');
     if (window.location.hash.replace(/^#\/?/, '') !== 'works') {
-      window.location.hash = 'works';
+      window.history.replaceState({ soaRoute: 'works' }, '', '#works');
     }
+    currentRouteKeyRef.current = 'works';
+    scrollNow(0);
   }, []);
 
   const setActiveProjectDetail = useCallback(
@@ -479,6 +633,15 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     () => !containsMediaRef(projects) && !containsMediaRef(menuContent)
   );
   const dismissStorageWarning = useCallback(() => setStorageWarning(null), []);
+
+  // 새로고침으로 돌아온 경우에도 보던 위치로 (브라우저 기본 복원을 껐기 때문에 직접 처리)
+  useEffect(() => {
+    if (!isHydrated) return;
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== 'reload') return;
+    const key = currentRouteKeyRef.current;
+    if (typeof scrollMemoryRef.current[key] === 'number') restoreScrollFor(key, 0);
+  }, [isHydrated, restoreScrollFor]);
 
   // 저장용(가벼운) 사본 캐시 — 백업에서도 그대로 재사용합니다.
   const lightProjectsRef = useRef<Project[] | null>(null);
