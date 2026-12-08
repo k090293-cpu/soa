@@ -295,15 +295,15 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   <span className="w-full truncate sm:w-auto sm:shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
                 </div>
 
-                <h3 className="mt-1.5 sm:mt-2 font-display text-[14px] sm:text-lg font-bold leading-[1.35] sm:leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors break-words">
+                <h3 className="mt-1.5 sm:mt-2 font-display text-[14px] sm:text-lg font-bold leading-[1.35] sm:leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors break-words [word-break:keep-all] sm:[word-break:normal]">
                   {project.title}
                 </h3>
 
-                <p className="mt-1 sm:mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2">
+                <p className="mt-1 sm:mt-1.5 text-[12px] leading-relaxed text-[var(--ed-muted)] line-clamp-2 [word-break:keep-all] sm:[word-break:normal]">
                   {project.summary || project.strategy}
                 </p>
 
-                <div className="mt-3 pt-2.5 sm:mt-4 sm:pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-2 sm:gap-3">
+                <div className="mt-auto pt-2.5 sm:mt-4 sm:pt-3 border-t border-[var(--ed-hair)] flex items-center justify-between gap-2 sm:gap-3">
                   <div className="min-w-0 flex items-center gap-1.5 text-[12px] text-[var(--ed-soft)] overflow-hidden">
                     <span className="truncate">{project.tags[0]}</span>
                     {project.tags[1] && (
