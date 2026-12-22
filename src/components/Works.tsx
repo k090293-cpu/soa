@@ -8,7 +8,7 @@ import { sortProjectsForDisplay } from '../utils/workSort';
 
 /**
  * 홈 'SELECTED PORTFOLIO' 에 보여 줄 대표 프로젝트를 고릅니다.
- *  · 포트폴리오 맨 상단은 AI 로 제작한 작업물로 고정하고,
+ *  · 포트폴리오 맨 상단은 표지가 움직이는 목업(GIF · 애니메이션) 작업물을 고정하고,
  *  · 그 아래로 나머지 작업물을 최신 날짜순으로 채워 최대 limit 개까지만 돌려줍니다.
  */
 export const pickRepresentativeProjects = (projects: Project[], limit: number): Project[] => {
@@ -26,9 +26,9 @@ interface WorksProps {
 
 /**
  * 화면에 보여 줄 작업물을 고릅니다.
- *  · 홈(representativeLimit 지정): 'ALL' 이면 AI 제작물을 맨 위에 고정하고 최신 날짜순으로 limit 개만큼,
- *    카테고리를 고르면 전체 작업물에서 해당 카테고리를 모두 최신 날짜순으로 보여 줍니다.
- *  · #works 페이지(미지정): 항상 전체 작업물에서 고릅니다. (ALL 은 AI 제작물 고정 + 그 아래 최신 날짜순)
+ *  · 홈(representativeLimit 지정): 'ALL' 이면 움직이는 목업 표지 카드를 맨 위에 고정하고 최신 날짜순으로 limit 개만큼,
+ *    카테고리를 고르면 전체 작업물에서 해당 카테고리를 모두 (움직이는 목업 먼저 + 최신 날짜순으로) 보여 줍니다.
+ *  · #works 페이지(미지정): 항상 전체 작업물에서 고릅니다. (ALL 은 움직이는 목업 고정 + 그 아래 최신 날짜순)
  */
 export const selectWorksProjects = (
   projects: Project[],

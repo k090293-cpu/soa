@@ -40,9 +40,9 @@ export const WorksPage: React.FC = () => {
 
   /*
    * 정렬 순서 (2026-12-22)
-   *  · ALL: AI 로 제작한 작업물을 맨 위에 고정 + 그 아래로 나머지 작업물을 최신 날짜순
+   *  · ALL: 표지가 움직이는 목업(GIF · 애니메이션) 카드를 맨 위에 고정 + 그 아래로 나머지 작업물을 최신 날짜순
    *    (연도 → 등록 시각 / `proj-<ms>` 아이디)
-   *  · 카테고리 필터: 해당 카테고리 작업물을 최신 날짜순
+   *  · 카테고리 필터: 해당 카테고리 안에서도 움직이는 목업 카드가 먼저 + 그 아래 최신 날짜순
    *  · 검색어가 있으면 정렬된 목록에서 걸러 보여 줍니다.
    */
   const filteredProjects = useMemo(() => {
@@ -126,7 +126,7 @@ export const WorksPage: React.FC = () => {
             <span>
               총 <strong className="text-zinc-200">{filteredProjects.length}개</strong>의 프로젝트가 표시됩니다.
             </span>
-            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: AI FIXED / RECENT</span>
+            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: GIF FIXED / RECENT</span>
           </div>
         </div>
 
