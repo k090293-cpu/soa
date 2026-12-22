@@ -10,7 +10,7 @@ import { CAREER_PRIMARY, CAREER_EARLIER, EDUCATION, TOOLS } from '../data/profil
 /**
  * 홈 화면의 ABOUT 요약 — 에디토리얼 2단 헤어라인 그리드.
  *
- *  · 인용구 + 경력 / 학력 / 사용 툴 배지 + AI 제작 방식
+ *  · 인용구 + 경력 / 학력 / 사용 툴 배지
  *  · 프로필 사진은 SiteImage 로 연결해 편집 모드에서 교체할 수 있습니다.
  *  · 문구는 모두 관리자 인라인 편집 대상입니다.
  *    · 데이터 필드가 있는 값(제목·소개문)은 그 필드를 직접 고칩니다.
@@ -111,7 +111,7 @@ export const About: React.FC = () => {
                 <EditableText
                   value={
                     aboutData.introNarrative ||
-                    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 제주 브랜드·마케팅 기업에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.'
+                    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.'
                   }
                   onSave={(v) => updateAboutContent({ introNarrative: v })}
                   label="ABOUT 소개문"
@@ -265,28 +265,6 @@ export const About: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* AI 제작 방식 — 툴 나열이 아니라 일하는 방식으로 보여 줍니다 */}
-            <div className="mt-5 border border-[var(--ed-hair)] bg-[var(--ed-panel)] p-4 md:p-5">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[var(--ed-accent)] shrink-0" />
-                <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-accent)]">
-                  <SiteText
-                    tkey="about.ai.title"
-                    fallback="AI TOOLS (필요 시)"
-                    label="ABOUT AI 라벨"
-                  />
-                </span>
-              </div>
-              <p className="mt-2 text-[12px] leading-[1.9] text-[var(--ed-soft)]">
-                <SiteText
-                  tkey="about.ai.desc"
-                  fallback="기본 작업은 직접 기획·디자인·편집하고, 필요할 때 생성형 AI로 이미지·영상 시안을 보탭니다."
-                  label="ABOUT AI 설명"
-                  multiline
-                />
-              </p>
             </div>
 
             <div className="mt-4 flex justify-end">

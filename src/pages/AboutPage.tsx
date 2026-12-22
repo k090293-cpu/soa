@@ -213,7 +213,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.career.desc"
-                fallback="가구·아동복 브랜드와 제주 디자인·마케팅 기업의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼·홍보 영상을 직접 만들어 왔습니다."
+                fallback="가구·아동복 브랜드와 (주) 인트로제주, 나는제주다(주)의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼·홍보 영상을 직접 만들어 왔습니다."
                 label="경력 설명"
                 multiline
               />
@@ -432,7 +432,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.tools.desc"
-                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 필요할 때 생성형 AI로 시안을 보태고, 최종 편집은 직접 합니다."
+                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다."
                 label="툴 설명"
                 multiline
               />
