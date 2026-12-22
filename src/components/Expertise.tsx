@@ -50,7 +50,7 @@ export const Expertise: React.FC = () => {
             <p className="mt-2 text-[14px] leading-[1.85] text-[var(--ed-muted)]" style={{ wordBreak: 'keep-all' }}>
               <SiteText
                 tkey="expertise.desc"
-                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상 — 브랜드 사내 디자이너로 기획부터 디자인·편집까지 직접 맡아 온 분야입니다. 최근에는 생성형 AI를 이 흐름 안에 붙여 시안과 에셋 제작 속도를 끌어올리고 있습니다."
+                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상 — 브랜드 사내 디자이너로 기획부터 디자인·편집까지 직접 맡아 온 분야입니다."
                 label="역량 설명"
                 multiline
               />

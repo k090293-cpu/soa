@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
     '· 이벤트 배너 · 팝업',
     '· 시즌 프로모션 키비주얼',
     '· 쇼츠 · 릴스 숏폼 영상 편집',
-    '· 생성형 AI 이미지 · 영상 시안 제작',
+    '· 브랜드 · 서비스 홍보 영상',
   ];
 
   return (
@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
             <p className="text-[12px] leading-[1.9] text-[var(--ed-muted)] max-w-sm">
               <SiteText
                 tkey="footer.desc"
-                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 6년 2개월을 일했습니다."
+                fallback="상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 만드는 디자이너 김소아의 포트폴리오입니다. 브랜드 사내 디자이너로 실무 7년 0개월을 일했습니다."
                 label="브랜드 소개"
                 multiline
               />

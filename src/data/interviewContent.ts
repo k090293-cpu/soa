@@ -16,35 +16,35 @@ import { SiteMenuContent, AboutStrengthItem } from '../types';
  *  · 저장본의 migrationVersion 이 이 값과 같거나 크면 아래 자동 치환을 아예 건너뜁니다.
  *  · 즉, 관리자가 화면에서 고쳐 저장한 문구는 다시 기본값으로 덮어쓰지 않습니다.
  *  · 기본 문구 자체를 바꿔서 모든 방문자에게 새로 보여야 할 때만 이 숫자를 올립니다.
+ *  · 2026-12-22: 총경력 '7년 0개월'·최근 경력 2건 반영, 지나치게 강조된 AI 문구 정리 (2 → 3)
  */
-export const CONTENT_MIGRATION_VERSION = 2;
+export const CONTENT_MIGRATION_VERSION = 3;
 
 /** 외주·견적 사이트에서 쓰던 표현인지 판별 (이런 값은 면접용 문구로 교체합니다) */
 export const isLegacyAgencyText = (value?: string): boolean =>
   !!value && /견적|외주|세금계산서|착수금|계약서|의뢰|프로젝트 문의|문의 접수/.test(value);
 
 /** 상단 안내 배너 (외주 문구가 저장본에 남아 있으면 이 문구로 보여 줍니다) */
-export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 6년 2개월 · 상세페이지 · 배너 · 숏폼';
+export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 7년 0개월 · 상세페이지 · 배너 · 숏폼';
 
 /** 히어로(메인 첫 화면) 문구 */
 export const HERO = {
   kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER',
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
-    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 2개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
+    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 제주 브랜드·마케팅 기업에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
   capabilities: [
     '01. DETAIL PAGE',
     '02. EVENT BANNER',
     '03. SHORT-FORM VIDEO',
-    '04. AI VIDEO & VISUAL',
   ],
-  trust: ['상세페이지·배너 실무 6년 2개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
+  trust: ['상세페이지·배너 실무 7년 0개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
   ctaPrimary: '포트폴리오 보기',
   ctaSecondary: '경력·소개 보기',
   mediaTitle: 'DESIGNER SO.A PORTFOLIO',
   mediaEst: '2018 — 2026',
   mediaDesc:
-    '가구와 아동복 브랜드의 사내 디자이너로 상세페이지, 이벤트 배너, 시즌 프로모션, 숏폼 영상을 만들어 왔습니다.',
+    '가구·아동복 브랜드와 제주 브랜드·마케팅 기업의 사내 디자이너로 상세페이지, 이벤트 배너, 시즌 프로모션, 홍보·숏폼 영상을 만들어 왔습니다.',
   mediaBadge: '상세페이지 · 배너 · 숏폼',
   mediaCta: '대표 작업물 보기',
 };
@@ -94,46 +94,46 @@ export const EXPERTISE: ExpertiseItem[] = [
   },
   {
     number: '04',
-    englishTitle: 'AI VIDEO & VISUAL PRODUCTION',
-    title: 'AI 영상 · 비주얼 제작',
-    tagline:
-      '생성형 AI를 실무 제작 파이프라인에 직접 붙여, 기획부터 시안·영상 제작·최종 편집까지 한 흐름으로 마무리합니다.',
+    englishTitle: 'BRAND VIDEO & PROMOTION',
+    title: '브랜드 홍보 영상 · 프로모션',
+    tagline: '브랜드와 서비스를 알리는 홍보 영상과 웹·앱 프로모션을 기획·제작합니다. 필요할 때 AI 이미지·영상 작업을 병행합니다.',
     points: [
-      '숏폼·모션·비주얼 에셋을 AI로 빠르게 확보',
-      '커머스 상세페이지·광고 크리에이티브 적용',
-      '최종 편집·색보정·규격 정리는 직접 마무리',
+      '브랜드·서비스 홍보 영상 제작',
+      '웹·앱 프로모션 및 이벤트 디자인',
+      '필요 시 AI 이미지·영상 작업 병행',
     ],
   },
 ];
 
 /**
- * AI 제작 방식 블록 — 메인 화면의 전용 AI WORKFLOW 섹션.
- *  · 외주·견적·가짜 수치 없이 "어떻게 일하는지"만 보여 줍니다.
+ * AI 이미지·영상 작업 — 메인 화면의 참고 블록.
+ *  · 기본은 직접 기획·디자인·편집하고, "필요할 때 병행하는 작업" 수준으로만 담담하게 적습니다.
+ *  · 외주·견적·과장된 수치 없이 "어떻게 쓰는지"만 보여 줍니다.
  */
 export const AI_PRODUCTION = {
   number: '05',
-  eyebrow: 'AI PRODUCTION',
-  label: 'AI VIDEO & VISUAL PRODUCTION',
-  title: '생성형 AI를 실무 제작 흐름에 붙입니다',
-  desc: '툴 사용법을 나열하는 대신, 기획 → 시안 → 제작 → 편집 순서 안에 생성형 AI(영상·이미지·카피)를 넣어 같은 기간에 더 많은 후보를 만들고, 최종 품질은 직접 손으로 마무리합니다.',
+  eyebrow: 'TOOLS · WHEN NEEDED',
+  label: 'AI IMAGE & VIDEO (WHEN NEEDED)',
+  title: '필요할 때 AI 이미지·영상 작업을 병행합니다',
+  desc: '기본 작업은 직접 기획·디자인·편집합니다. 일정이나 콘셉트에 따라 필요할 때만 생성형 AI로 이미지·영상 시안을 만들어 보고, 최종 편집과 품질 확인은 직접 합니다.',
   steps: [
     {
       no: '01',
-      en: 'PROMPT PLANNING',
-      title: 'AI 브리프 설계',
-      desc: '상품의 소구점과 브랜드 톤을 프롬프트·레퍼런스로 먼저 정리해, 결과물이 엉뚱한 방향으로 흔들리지 않게 잡습니다.',
+      en: 'REFERENCE & PROMPT',
+      title: '레퍼런스 정리',
+      desc: '콘셉트와 톤에 맞는 레퍼런스와 프롬프트를 정리해 방향을 잡습니다.',
     },
     {
       no: '02',
-      en: 'VISUAL CANDIDATES',
-      title: '시안 후보 생성',
-      desc: '이미지·카피 후보를 빠르게 뽑아 방향을 좁히고, 채택한 안만 정교하게 다듬어 시안으로 완성합니다.',
+      en: 'IMAGE CANDIDATES',
+      title: '이미지 시안',
+      desc: '필요한 컷과 배경 이미지를 AI로 만들어 보고, 채택한 안은 직접 보정합니다.',
     },
     {
       no: '03',
-      en: 'VIDEO ASSETS',
-      title: '영상 에셋 제작',
-      desc: '숏폼용 컷과 모션 소스를 생성형 AI로 확보하고, 브랜드 톤에 맞게 컷·자막·사운드를 다시 엮습니다.',
+      en: 'VIDEO CUTS',
+      title: '영상 컷 보충',
+      desc: '촬영이 어렵거나 시간이 촉박한 컷을 AI 영상으로 보태고, 브랜드 톤에 맞게 다시 엮습니다.',
     },
     {
       no: '04',
@@ -142,7 +142,7 @@ export const AI_PRODUCTION = {
       desc: '색보정과 디테일은 직접 마무리하고, 상세페이지·배너·숏폼 규격에 맞춰 최종 파일을 정리합니다.',
     },
   ],
-  note: '생성형 AI 기반 숏폼·모션·비주얼 에셋 제작 · 커머스 상세페이지·광고 크리에이티브 실무 적용',
+  note: 'AI 이미지·영상 작업은 필요 시 병행하는 방식입니다. 최종 편집·검수는 직접 진행합니다.',
 };
 
 /** 업무 프로세스 (기획 → 디자인 → 제작 → 피드백) */
@@ -169,12 +169,12 @@ export const WORK_PROCESS: ProcessPhase[] = [
     englishTitle: 'DESIGN',
     title: '디자인 시안',
     duration: '1차 시안',
-    desc: '브랜드의 톤에 맞춰 레이아웃과 카피 초안을 잡고 먼저 공유드립니다. AI로 무드·카피 후보를 빠르게 비교해 방향을 좁힙니다.',
+    desc: '브랜드의 톤에 맞춰 레이아웃과 카피 초안을 잡고 먼저 공유드립니다.',
     details: [
       '레이아웃·카피 초안 작성',
       '컬러·타이포 기준 정리',
       '1차 시안 공유와 방향 확인',
-      'AI로 무드·카피 후보 비교',
+      '1차 시안 수정·보완',
     ],
   },
   {
@@ -182,12 +182,12 @@ export const WORK_PROCESS: ProcessPhase[] = [
     englishTitle: 'PRODUCTION',
     title: '제작 · 편집',
     duration: '본 작업',
-    desc: '확정된 방향으로 상세페이지, 배너 세트, 영상을 끝까지 만듭니다. AI로 만든 에셋은 직접 리터치해 최종 품질을 맞춥니다.',
+    desc: '확정된 방향으로 상세페이지, 배너 세트, 영상을 끝까지 만듭니다.',
     details: [
       '세로형 상세페이지 이미지 제작',
       '채널 규격별 배너·팝업 세트',
       '영상 컷편집·자막·사운드',
-      'AI 생성 에셋 리터치·합성',
+      '디테일과 마감 품질 점검',
     ],
   },
   {
@@ -266,6 +266,50 @@ const LEGACY_STRENGTH_TITLES = [
   '웹 + 영상 비주얼 일체화 (Synergy)',
   '기획부터 제작까지 원스톱 디렉팅',
 ];
+
+/**
+ * 2026-12-22 경력·AI 문구 동기화.
+ *  · 총경력이 '6년 2개월' → '7년 0개월' 로 바뀌었습니다. 저장본(textOverrides)에 남아 있던
+ *    옛 경력 표기만 새 값으로 바꿉니다.
+ *  · 지나치게 강조하던 옛 AI 문구(hero.trust.1 · ai.* · expertise.item.3.* · 프로세스 AI 항목)는
+ *    덮어쓴 값을 걷어내 새 기본 문구('필요 시 AI 이미지·영상 작업' 수준)가 보이게 합니다.
+ *  · 규칙에 정확히 걸리는 값만 바꾸고, 관리자가 다르게 쓴 문구는 그대로 둡니다.
+ */
+const LEGACY_CAREER_PATTERN = /6년\s*2개월/g;
+const AI_EMPHASIS_PATTERN = /생성형\s*AI|\bAI\b/;
+
+const syncCareerAndAiOverrides = (
+  overrides: Record<string, string> | undefined
+): Record<string, string> | undefined => {
+  if (!overrides) return overrides;
+
+  const next: Record<string, string> = {};
+  let changed = false;
+
+  for (const [key, raw] of Object.entries(overrides)) {
+    if (typeof raw !== 'string') continue;
+
+    // 예전 "AI 제작 역량" 블록의 덮어쓴 값은 새 기본 문구(필요 시 병행 수준)로 돌립니다.
+    if (key.startsWith('ai.') || key.startsWith('expertise.item.3.')) {
+      changed = true;
+      continue;
+    }
+
+    const isAiToneKey = key === 'hero.trust.1' || /^process\.item\.\d+\.detail\.\d+$/.test(key);
+    if (isAiToneKey && AI_EMPHASIS_PATTERN.test(raw)) {
+      changed = true;
+      continue;
+    }
+
+    let value = raw.replace(LEGACY_CAREER_PATTERN, '7년 0개월');
+    if (key === 'aboutPage.stat.1.value' && value === '5개사') value = '7개사';
+
+    if (value !== raw) changed = true;
+    next[key] = value;
+  }
+
+  return changed ? next : overrides;
+};
 
 /**
  * 관리자 저장본(/api/content)에 남아 있는 외주용 문구를 면접용 문구로 바꿔 줍니다.
@@ -358,6 +402,7 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
     home: nextHome,
     about: nextAbout,
     contact: nextContact,
+    textOverrides: syncCareerAndAiOverrides(content.textOverrides),
     migrationVersion: CONTENT_MIGRATION_VERSION,
   };
 };

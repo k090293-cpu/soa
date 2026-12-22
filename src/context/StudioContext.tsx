@@ -723,6 +723,9 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             // 상단 안내 배너에 외주·문의 문구가 남아 있으면 면접용 배너로 대체합니다.
             if (!next.statusBanner || isLegacyAgencyText(next.statusBanner)) {
               next.statusBanner = CAREER_BANNER;
+            } else if (/6년\s*2개월/.test(next.statusBanner)) {
+              // 2026-12-22 총경력 갱신 전에 저장된 배너의 옛 경력 표기만 새 값으로 바꿉니다.
+              next.statusBanner = next.statusBanner.replace(/6년\s*2개월/g, '7년 0개월');
             }
             return next;
           });

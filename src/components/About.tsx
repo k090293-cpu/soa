@@ -99,7 +99,7 @@ export const About: React.FC = () => {
               <blockquote className="-mt-3 font-display text-lg sm:text-[1.45rem] leading-[1.65] tracking-[-0.02em] text-[var(--ed-ink)] whitespace-pre-line">
                 <SiteText
                   tkey="about.quote"
-                  fallback="제품의 가치를 시각적으로 설계하고, 생성형 AI로 그 과정을 더 빠르게 만드는 디자이너 김소아입니다."
+                  fallback="제품의 가치를 시각적으로 설계하고, 읽는 순서까지 세심하게 챙기는 디자이너 김소아입니다."
                   label="ABOUT 인용구"
                   multiline
                 />
@@ -111,7 +111,7 @@ export const About: React.FC = () => {
                 <EditableText
                   value={
                     aboutData.introNarrative ||
-                    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월 — 실무 6년 2개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼 영상을 직접 만들었습니다.'
+                    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 제주 브랜드·마케팅 기업에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.'
                   }
                   onSave={(v) => updateAboutContent({ introNarrative: v })}
                   label="ABOUT 소개문"
@@ -130,7 +130,7 @@ export const About: React.FC = () => {
                   <span className="ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-muted)]">
                     <SiteText
                       tkey="about.career.total"
-                      fallback="총 6년 2개월"
+                      fallback="총 7년 0개월"
                       label="총 경력"
                     />
                   </span>
@@ -274,7 +274,7 @@ export const About: React.FC = () => {
                 <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-accent)]">
                   <SiteText
                     tkey="about.ai.title"
-                    fallback="AI PRODUCTION"
+                    fallback="AI TOOLS (필요 시)"
                     label="ABOUT AI 라벨"
                   />
                 </span>
@@ -282,7 +282,7 @@ export const About: React.FC = () => {
               <p className="mt-2 text-[12px] leading-[1.9] text-[var(--ed-soft)]">
                 <SiteText
                   tkey="about.ai.desc"
-                  fallback="생성형 AI(영상·이미지·카피)를 기획 단계부터 붙여 시안 후보를 빠르게 만들고, 채택한 안은 직접 리터치·편집해 상세페이지·배너·숏폼 최종 파일까지 마무리합니다."
+                  fallback="기본 작업은 직접 기획·디자인·편집하고, 필요할 때 생성형 AI로 이미지·영상 시안을 보탭니다."
                   label="ABOUT AI 설명"
                   multiline
                 />

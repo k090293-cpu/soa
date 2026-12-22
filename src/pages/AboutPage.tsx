@@ -121,7 +121,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-2 flex flex-wrap gap-4 text-[13px]">
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="font-bold text-white text-base font-display">
-                  <SiteText tkey="aboutPage.stat.0.value" fallback="6년 2개월" label="통계 1 값" />
+                  <SiteText tkey="aboutPage.stat.0.value" fallback="7년 0개월" label="통계 1 값" />
                 </div>
                 <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
@@ -133,7 +133,7 @@ export const AboutPage: React.FC = () => {
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="font-bold text-white text-base font-display">
-                  <SiteText tkey="aboutPage.stat.1.value" fallback="5개사" label="통계 2 값" />
+                  <SiteText tkey="aboutPage.stat.1.value" fallback="7개사" label="통계 2 값" />
                 </div>
                 <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
@@ -180,7 +180,7 @@ export const AboutPage: React.FC = () => {
                 <div className="text-[12px] text-zinc-500">
                   <SiteText
                     tkey="aboutPage.photo.desc"
-                    fallback="기획 · 디자인 · 영상 편집을 직접 진행하고, 생성형 AI로 시안·에셋 제작을 앞당기는 디자이너"
+                    fallback="기획 · 디자인 · 영상 편집을 직접 진행하는 디자이너"
                     label="사진 설명"
                     multiline
                   />
@@ -206,14 +206,14 @@ export const AboutPage: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               <SiteText
                 tkey="aboutPage.career.title"
-                fallback="실무 경력 6년 2개월"
+                fallback="실무 경력 7년 0개월"
                 label="경력 제목"
               />
             </h2>
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.career.desc"
-                fallback="가구와 아동복 브랜드의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼 영상을 직접 만들어 왔습니다."
+                fallback="가구·아동복 브랜드와 제주 디자인·마케팅 기업의 사내 디자이너로 일하며 상세페이지·프로모션 배너·숏폼·홍보 영상을 직접 만들어 왔습니다."
                 label="경력 설명"
                 multiline
               />
@@ -368,7 +368,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.strengths.desc"
-                fallback="브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다. 여기에 생성형 AI를 붙여 시안과 에셋 제작 속도를 더했습니다."
+                fallback="브랜드 사내 디자이너로 상세페이지·배너·프로모션·숏폼을 만들며 쌓은 역량입니다."
                 label="역량 설명"
                 multiline
               />
@@ -432,7 +432,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.tools.desc"
-                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 생성형 AI로 시안·영상 에셋을 먼저 만들고, 최종 편집은 직접 합니다."
+                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 필요할 때 생성형 AI로 시안을 보태고, 최종 편집은 직접 합니다."
                 label="툴 설명"
                 multiline
               />
