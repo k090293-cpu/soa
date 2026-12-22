@@ -3,7 +3,6 @@ import { Hero } from '../components/Hero';
 import { About } from '../components/About';
 import { SectionIndex } from '../components/SectionIndex';
 import { Works } from '../components/Works';
-import { FeaturedMockupSection } from '../components/FeaturedMockupSection';
 import { Expertise } from '../components/Expertise';
 import { AiProduction } from '../components/AiProduction';
 import { Process } from '../components/Process';
@@ -76,8 +75,6 @@ export const HomePage: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
-            {/* SELECTED PORTFOLIO 바로 아래 — 대표 작업물 사진 목업 갤러리 */}
-            <FeaturedMockupSection />
           </>
         );
 
