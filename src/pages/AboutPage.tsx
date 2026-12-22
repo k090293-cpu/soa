@@ -5,6 +5,8 @@ import {
   CAREER_PRIMARY as careerMilestones,
   CAREER_EARLIER as earlierCareer,
   EDUCATION as education,
+  CERTIFICATES as certificates,
+  AWARDS_TRAINING as awardsTraining,
   TOOLS as toolMatrix,
 } from '../data/profileFacts';
 import { EditableText } from '../components/editable/EditableText';
@@ -270,38 +272,54 @@ export const AboutPage: React.FC = () => {
             ))}
           </div>
 
-          {/* 이전 경력 — 기간·회사만 간단히 */}
+          {/* 이전 경력 — 기간·회사·역할과 짧은 업무 설명 */}
           <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
             <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[12px] font-bold text-zinc-400 tracking-wider">
               <SiteText tkey="aboutPage.earlier.title" fallback="이전 경력" label="이전 경력 제목" />
             </div>
             <ul className="divide-y divide-zinc-800/60">
               {earlierCareer.map((item, idx) => (
-                <li
-                  key={item.company}
-                  className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]"
-                >
-                  <span className="font-mono text-zinc-400 w-[150px] shrink-0">
-                    <SiteText
-                      tkey={`about.earlier.${idx}.period`}
-                      fallback={item.period}
-                      label={`이전 경력 ${idx + 1} 기간`}
-                    />
-                  </span>
-                  <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
-                    <SiteText
-                      tkey={`about.earlier.${idx}.company`}
-                      fallback={item.company}
-                      label={`이전 경력 ${idx + 1} 회사`}
-                    />
-                  </span>
-                  <span className="font-mono text-[12px] text-zinc-500">
-                    <SiteText
-                      tkey={`about.earlier.${idx}.duration`}
-                      fallback={item.duration}
-                      label={`이전 경력 ${idx + 1} 개월`}
-                    />
-                  </span>
+                <li key={item.company} className="px-5 md:px-6 py-3 text-[13px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="font-mono text-zinc-400 w-[150px] shrink-0">
+                      <SiteText
+                        tkey={`about.earlier.${idx}.period`}
+                        fallback={item.period}
+                        label={`이전 경력 ${idx + 1} 기간`}
+                      />
+                    </span>
+                    <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
+                      <SiteText
+                        tkey={`about.earlier.${idx}.company`}
+                        fallback={item.company}
+                        label={`이전 경력 ${idx + 1} 회사`}
+                      />
+                      <span className="ml-2 text-[12px] font-normal text-zinc-400">
+                        <SiteText
+                          tkey={`about.earlier.${idx}.role`}
+                          fallback={item.role}
+                          label={`이전 경력 ${idx + 1} 역할`}
+                        />
+                      </span>
+                    </span>
+                    <span className="font-mono text-[12px] text-zinc-500">
+                      <SiteText
+                        tkey={`about.earlier.${idx}.duration`}
+                        fallback={item.duration}
+                        label={`이전 경력 ${idx + 1} 개월`}
+                      />
+                    </span>
+                  </div>
+                  {item.desc && (
+                    <p className="mt-1.5 md:pl-[166px] text-[12px] sm:text-[13px] text-zinc-400 leading-relaxed">
+                      <SiteText
+                        tkey={`about.earlier.${idx}.desc`}
+                        fallback={item.desc}
+                        label={`이전 경력 ${idx + 1} 설명`}
+                        multiline
+                      />
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -342,6 +360,81 @@ export const AboutPage: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* 자격증 · 수상 · 교육 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
+              <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[12px] font-bold text-zinc-400 tracking-wider">
+                <SiteText tkey="aboutPage.cert.title" fallback="자격증" label="자격증 제목" />
+              </div>
+              <ul className="divide-y divide-zinc-800/60">
+                {certificates.map((item, idx) => (
+                  <li
+                    key={item.name}
+                    className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]"
+                  >
+                    <span className="font-mono text-zinc-400 w-[80px] shrink-0">
+                      <SiteText
+                        tkey={`about.cert.${idx}.period`}
+                        fallback={item.period}
+                        label={`자격증 ${idx + 1} 기간`}
+                      />
+                    </span>
+                    <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
+                      <SiteText
+                        tkey={`about.cert.${idx}.name`}
+                        fallback={item.name}
+                        label={`자격증 ${idx + 1} 이름`}
+                      />
+                    </span>
+                    <span className="text-[12px] text-zinc-500">
+                      <SiteText
+                        tkey={`about.cert.${idx}.issuer`}
+                        fallback={item.issuer}
+                        label={`자격증 ${idx + 1} 발급처`}
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-zinc-950 border border-zinc-800/80 overflow-hidden">
+              <div className="px-5 md:px-6 py-3 border-b border-zinc-800/80 text-[12px] font-bold text-zinc-400 tracking-wider">
+                <SiteText tkey="aboutPage.awards.title" fallback="수상 · 교육" label="수상·교육 제목" />
+              </div>
+              <ul className="divide-y divide-zinc-800/60">
+                {awardsTraining.map((item, idx) => (
+                  <li
+                    key={item.title}
+                    className="px-5 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]"
+                  >
+                    <span className="font-mono text-zinc-400 w-[80px] shrink-0">
+                      <SiteText
+                        tkey={`about.award.${idx}.period`}
+                        fallback={item.period}
+                        label={`수상·교육 ${idx + 1} 기간`}
+                      />
+                    </span>
+                    <span className="font-semibold text-zinc-200 flex-1 min-w-[120px]">
+                      <SiteText
+                        tkey={`about.award.${idx}.title`}
+                        fallback={item.title}
+                        label={`수상·교육 ${idx + 1} 이름`}
+                      />
+                    </span>
+                    <span className="text-[12px] text-zinc-500">
+                      <SiteText
+                        tkey={`about.award.${idx}.detail`}
+                        fallback={item.detail}
+                        label={`수상·교육 ${idx + 1} 상세`}
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -432,7 +525,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.tools.desc"
-                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다."
+                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 쇼핑몰 운영은 Cafe24와 스마트스토어를 활용합니다."
                 label="툴 설명"
                 multiline
               />

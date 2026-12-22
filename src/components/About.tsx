@@ -182,13 +182,22 @@ export const About: React.FC = () => {
                     {CAREER_EARLIER.map((job, jobIdx) => (
                       <li
                         key={job.company}
-                        className="flex items-baseline justify-between gap-3 text-[12px] text-[var(--ed-soft)]"
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[12px] text-[var(--ed-soft)]"
                       >
-                        <SiteText
-                          tkey={`about.earlier.${jobIdx}.company`}
-                          fallback={job.company}
-                          label={`이전 경력 ${jobIdx + 1} 회사`}
-                        />
+                        <span className="min-w-0">
+                          <SiteText
+                            tkey={`about.earlier.${jobIdx}.company`}
+                            fallback={job.company}
+                            label={`이전 경력 ${jobIdx + 1} 회사`}
+                          />
+                          <span className="ml-1.5 text-[11px] text-[var(--ed-muted)]">
+                            <SiteText
+                              tkey={`about.earlier.${jobIdx}.role`}
+                              fallback={job.role}
+                              label={`이전 경력 ${jobIdx + 1} 역할`}
+                            />
+                          </span>
+                        </span>
                         <span className="ed-mono text-[12px] text-[var(--ed-muted)] whitespace-nowrap">
                           <SiteText
                             tkey={`about.earlier.${jobIdx}.period`}
