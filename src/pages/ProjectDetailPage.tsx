@@ -18,6 +18,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { ProjectMockupShowcase } from '../components/ProjectMockupShowcase';
 import { VideoPlayer } from '../components/media/VideoPlayer';
 import { MediaLightbox } from '../components/media/MediaLightbox';
 import { parseVideoUrl, VIDEO_PROVIDER_LABEL } from '../utils/videoEmbed';
@@ -276,6 +277,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
           </dl>
         </header>
       </div>
+
+      {/* ── 디바이스 목업 쇼케이스 ────────────────────────────────────────
+          제목·메타 아래, 원본 통스크롤 이미지/영상 바로 위에 기기 목업으로
+          작업물을 먼저 보여 줍니다. (원본 미디어·재생·뒤로가기는 그대로 유지) */}
+      <ProjectMockupShowcase project={project} />
 
       {/* ── 미디어 쇼케이스 ──────────────────────────────────────────────
           영상은 방향별로, 이미지는 원본 비율 그대로 보여 줍니다. */}
