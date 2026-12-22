@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Project } from '../types';
+import { sortProjectsForDisplay } from '../utils/workSort';
 import {
   ArrowUpRight,
   TrendingUp,
@@ -37,16 +38,26 @@ export const WorksPage: React.FC = () => {
     ...categoriesList.map((c) => ({ key: c.key, label: c.label })),
   ];
 
-  const filteredProjects = projects.filter((p) => {
-    const matchesCategory = activeFilter === 'all' || p.category === activeFilter;
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (p.subtitle || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
-  });
+  /*
+   * 정렬 순서 (2026-12-22)
+   *  · ALL: AI 로 제작한 작업물을 맨 위에 고정 + 그 아래로 나머지 작업물을 최신 날짜순
+   *    (연도 → 등록 시각 / `proj-<ms>` 아이디)
+   *  · 카테고리 필터: 해당 카테고리 작업물을 최신 날짜순
+   *  · 검색어가 있으면 정렬된 목록에서 걸러 보여 줍니다.
+   */
+  const filteredProjects = useMemo(() => {
+    const sorted = sortProjectsForDisplay(projects, activeFilter);
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return sorted;
+    return sorted.filter((p) => {
+      return (
+        p.title.toLowerCase().includes(query) ||
+        (p.subtitle || '').toLowerCase().includes(query) ||
+        p.client.toLowerCase().includes(query) ||
+        p.tags.some((t) => t.toLowerCase().includes(query))
+      );
+    });
+  }, [projects, activeFilter, searchQuery]);
 
   return (
     <div className="py-9 md:py-20 animate-in fade-in duration-200">
@@ -115,7 +126,7 @@ export const WorksPage: React.FC = () => {
             <span>
               총 <strong className="text-zinc-200">{filteredProjects.length}개</strong>의 프로젝트가 표시됩니다.
             </span>
-            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: RECENT / IMPACT</span>
+            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: AI FIXED / RECENT</span>
           </div>
         </div>
 

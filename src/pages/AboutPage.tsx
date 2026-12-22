@@ -147,12 +147,12 @@ export const AboutPage: React.FC = () => {
               </div>
               <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="font-bold text-white text-base font-display">
-                  <SiteText tkey="aboutPage.stat.2.value" fallback="3개 분야" label="통계 3 값" />
+                  <SiteText tkey="aboutPage.stat.2.value" fallback="4개 분야" label="통계 3 값" />
                 </div>
                 <div className="text-zinc-400 text-[13px] mt-0.5">
                   <SiteText
                     tkey="aboutPage.stat.2.label"
-                    fallback="상세페이지 · 배너 · 숏폼 영상"
+                    fallback="상세페이지 · 배너 · 숏폼 · AI 이미지·영상"
                     label="통계 3 설명"
                   />
                 </div>
@@ -182,7 +182,7 @@ export const AboutPage: React.FC = () => {
                 <div className="text-[12px] text-zinc-500">
                   <SiteText
                     tkey="aboutPage.photo.desc"
-                    fallback="기획 · 디자인 · 영상 편집을 직접 진행하는 디자이너"
+                    fallback="기획 · 디자인 · 영상 편집 · AI 제작을 직접 진행하는 디자이너"
                     label="사진 설명"
                     multiline
                   />
@@ -525,7 +525,7 @@ export const AboutPage: React.FC = () => {
             <p className="text-[13px] sm:text-[15px] text-zinc-400">
               <SiteText
                 tkey="aboutPage.tools.desc"
-                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 쇼핑몰 운영은 Cafe24와 스마트스토어를 활용합니다."
+                fallback="상세페이지·배너는 포토샵과 일러스트, 영상은 프리미어 프로와 애프터 이펙트로 작업합니다. 쇼핑몰 운영은 Cafe24와 스마트스토어를 활용하고, AI 이미지·영상은 생성형 AI로 제작합니다."
                 label="툴 설명"
                 multiline
               />

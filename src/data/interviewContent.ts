@@ -17,8 +17,9 @@ import { SiteMenuContent, AboutStrengthItem } from '../types';
  *  · 즉, 관리자가 화면에서 고쳐 저장한 문구는 다시 기본값으로 덮어쓰지 않습니다.
  *  · 기본 문구 자체를 바꿔서 모든 방문자에게 새로 보여야 할 때만 이 숫자를 올립니다.
  *  · 2026-12-22: 총경력 '7년 0개월'·최근 경력 2건 반영, 지나치게 강조된 AI 문구 정리 (2 → 3)
+ *  · 2026-12-22(2): 메인 소개·About 소개문·툴에 AI 이미지·영상 제작 역량 다시 반영 (3 → 4)
  */
-export const CONTENT_MIGRATION_VERSION = 3;
+export const CONTENT_MIGRATION_VERSION = 4;
 
 /** 외주·견적 사이트에서 쓰던 표현인지 판별 (이런 값은 면접용 문구로 교체합니다) */
 export const isLegacyAgencyText = (value?: string): boolean =>
@@ -32,20 +33,21 @@ export const HERO = {
   kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER',
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
-    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
+    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상, AI 이미지·영상 제작까지 하며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
   capabilities: [
     '01. DETAIL PAGE',
     '02. EVENT BANNER',
     '03. SHORT-FORM VIDEO',
+    '04. AI IMAGE & VIDEO',
   ],
-  trust: ['상세페이지·배너 실무 7년 0개월', '기획부터 디자인·영상 편집까지', '제주 기반 · 일정 먼저 확정'],
+  trust: ['상세페이지·배너 실무 7년 0개월', '기획부터 디자인·영상 편집·AI 제작까지', '제주 기반 · 일정 먼저 확정'],
   ctaPrimary: '포트폴리오 보기',
   ctaSecondary: '경력·소개 보기',
   mediaTitle: 'DESIGNER SO.A PORTFOLIO',
   mediaEst: '2018 — 2026',
   mediaDesc:
-    '가구·아동복 브랜드와 (주) 인트로제주, 나는제주다(주)의 사내 디자이너로 상세페이지, 이벤트 배너, 시즌 프로모션, 홍보·숏폼 영상을 만들어 왔습니다.',
-  mediaBadge: '상세페이지 · 배너 · 숏폼',
+    '가구·아동복 브랜드와 (주) 인트로제주, 나는제주다(주)의 사내 디자이너로 상세페이지, 이벤트 배너, 시즌 프로모션, 홍보·숏폼 영상과 AI 이미지·영상을 만들어 왔습니다.',
+  mediaBadge: '상세페이지 · 배너 · 숏폼 · AI',
   mediaCta: '대표 작업물 보기',
 };
 
@@ -216,8 +218,12 @@ export const CONTACT_COPY = {
 /** ABOUT(소개) 문구 */
 export const ABOUT_COPY = {
   headerTitle: '디자이너 김소아',
-  headerSubtitle: '상세페이지 · 이벤트 배너 · 숏폼 콘텐츠를 만드는 디자이너',
+  headerSubtitle: '상세페이지 · 이벤트 배너 · 숏폼 · AI 콘텐츠를 만드는 디자이너',
 };
+
+/** ABOUT 소개문 기본값 — 홈 ABOUT 과 ABOUT 페이지가 함께 씁니다 */
+export const ABOUT_INTRO =
+  '제주에서 활동하는 디자이너 김소아입니다. 가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상을 만들며 — 모두 7년 0개월 동안 상세페이지, 이벤트 배너, 시즌 프로모션, 숏폼·홍보 영상을 실무에서 만들었습니다. AI 이미지 생성과 AI 영상 제작도 실무에서 함께하고 있습니다.';
 
 /** ABOUT 페이지의 6가지 실무 역량 */
 export const CAREER_STRENGTHS: AboutStrengthItem[] = [
@@ -344,11 +350,15 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
     heroSubheadline:
       !home.heroSubheadline ||
       isLegacyAgencyText(home.heroSubheadline) ||
-      /올인원 디자인 솔루션|브랜드의 가치를 시각적으로/.test(home.heroSubheadline)
+      /올인원 디자인 솔루션|브랜드의 가치를 시각적으로|브랜드가 전달하고자 하는 메시지를 이해하고|목적에 맞는 시각적 결과물로 구현하는/.test(home.heroSubheadline)
         ? HERO.subheadline
         : home.heroSubheadline,
     capabilities:
-      home.capabilities && home.capabilities.length > 0 ? home.capabilities : HERO.capabilities,
+      home.capabilities && home.capabilities.length > 0
+        ? home.capabilities.some((cap) => /(^|[^A-Za-z])AI([^A-Za-z]|$)/i.test(cap))
+          ? home.capabilities
+          : [...home.capabilities, HERO.capabilities[HERO.capabilities.length - 1]]
+        : HERO.capabilities,
   };
 
   const legacyStrengths =
@@ -363,9 +373,16 @@ export const migrateLegacyMenuContent = (content: SiteMenuContent): SiteMenuCont
         ? ABOUT_COPY.headerTitle
         : about.headerTitle,
     headerSubtitle:
-      !about.headerSubtitle || /디자이너 S?O\.?A 소개/.test(about.headerSubtitle)
+      !about.headerSubtitle ||
+      /디자이너 S?O\.?A 소개|브랜드의 가치를 시각화하는 디자이너/.test(about.headerSubtitle)
         ? ABOUT_COPY.headerSubtitle
         : about.headerSubtitle,
+    introNarrative:
+      !about.introNarrative ||
+      isLegacyAgencyText(about.introNarrative) ||
+      /브랜드가 전달하고자 하는 메시지를 이해하고|생성형 AI를 실무에 접목해|AI 영상 콘텐츠 등 다양한 디자인 업무를 경험/.test(about.introNarrative)
+        ? ABOUT_INTRO
+        : about.introNarrative,
     strengths: legacyStrengths ? CAREER_STRENGTHS : about.strengths,
   };
 

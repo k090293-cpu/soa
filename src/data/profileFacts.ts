@@ -113,7 +113,7 @@ export const AWARDS_TRAINING = [
   },
 ];
 
-/** 실제로 쓰는 툴만 — 3D(Cinema 4D)와 AI 툴은 넣지 않습니다 */
+/** 실제로 쓰는 툴 — 3D(Cinema 4D)는 사용하지 않아 제외 */
 export const TOOLS = [
   { name: 'Photoshop', level: 'IMAGE', role: '제품 컷 보정·합성 & 상세페이지 이미지', desc: '제품 컷 보정·합성, 상세페이지 이미지 제작' },
   { name: 'Illustrator', level: 'VECTOR', role: '배너·팝업 벡터 그래픽 & 타이포그래피', desc: '배너·팝업 벡터 그래픽, 로고·타이포그래피' },
@@ -122,6 +122,9 @@ export const TOOLS = [
   { name: 'Figma', level: 'LAYOUT', role: '상세페이지 레이아웃 & 시안 공유', desc: '상세페이지 레이아웃 설계, 시안 공유와 피드백' },
   { name: 'Cafe24', level: 'PLATFORM', role: '쇼핑몰 운영·관리', desc: '쇼핑몰 상품 등록·관리와 배너·상세페이지 반영' },
   { name: '스마트스토어', level: 'PLATFORM', role: '스토어 상품 등록·운영', desc: '스마트스토어 상품 등록·관리와 프로모션 운영' },
+  { name: 'AI 이미지 생성', level: 'AI', role: '생성형 AI 기반 이미지·비주얼 시안 제작', desc: '생성형 AI 기반 이미지·비주얼 시안 제작, 제품·배경 컷 보완' },
+  { name: 'AI 영상 제작', level: 'AI', role: '생성형 AI 기반 홍보·숏폼 영상 제작', desc: '생성형 AI 기반 홍보·숏폼 영상 제작, 장면·컷 보충' },
+  { name: 'ChatGPT · 프롬프트', level: 'AI', role: '프롬프트 기획 및 카피·아이디어 초안', desc: '프롬프트 기획 및 카피·아이디어 초안, 콘텐츠 구성 정리' },
 ];
 
 /** 총 실무 경력 (경력표 합계) */
@@ -131,6 +134,6 @@ export const TOTAL_CAREER = '7년 0개월';
 export const HERO_FACTS = [
   { label: 'NAME', value: '김소아', sub: 'KIM SOA' },
   { label: 'EXPERIENCE', value: TOTAL_CAREER, sub: 'SINCE 2018' },
-  { label: 'FIELDS', value: '상세페이지 · 배너 · 숏폼', sub: 'DETAIL / PROMOTION / VIDEO' },
+  { label: 'FIELDS', value: '상세페이지 · 배너 · 숏폼 · AI', sub: 'DETAIL / PROMOTION / VIDEO / AI' },
   { label: 'BASE', value: '제주시', sub: 'JEJU, KR' },
 ];

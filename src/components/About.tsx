@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
 import { SiteImage } from './editable/SiteImage';
 import { EditableText } from './editable/EditableText';
-import { ABOUT_COPY } from '../data/interviewContent';
+import { ABOUT_COPY, ABOUT_INTRO } from '../data/interviewContent';
 import { CAREER_PRIMARY, CAREER_EARLIER, EDUCATION, TOOLS } from '../data/profileFacts';
 
 /**
@@ -109,10 +109,7 @@ export const About: React.FC = () => {
                 style={{ wordBreak: 'keep-all' }}
               >
                 <EditableText
-                  value={
-                    aboutData.introNarrative ||
-                    '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상을 만들며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.'
-                  }
+                  value={aboutData.introNarrative || ABOUT_INTRO}
                   onSave={(v) => updateAboutContent({ introNarrative: v })}
                   label="ABOUT 소개문"
                   multiline
