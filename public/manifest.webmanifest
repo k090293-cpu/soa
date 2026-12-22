@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "김소아 포트폴리오 | Kim Soa Portfolio",
+  "short_name": "김소아",
+  "description": "보이는 디자인을 넘어 성과를 만드는 웹디자인 & 영상 콘텐츠 크리에이티브 디자인 스튜디오",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F2EF",
+  "theme_color": "#F2F2EF",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

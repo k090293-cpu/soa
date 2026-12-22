@@ -374,3 +374,15 @@
 [data-theme="light"] .border-yellow-800 {
   border-color: color-mix(in oklch, currentColor 22%, transparent);
 }
+
+/* ── PWA standalone: 노치·홈 인디케이터 안전영역 ─────────────────────────── */
+@supports (padding: env(safe-area-inset-left)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  #root {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
