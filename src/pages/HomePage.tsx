@@ -3,6 +3,7 @@ import { Hero } from '../components/Hero';
 import { About } from '../components/About';
 import { SectionIndex } from '../components/SectionIndex';
 import { Works } from '../components/Works';
+import { Performance } from '../components/Performance';
 import { Expertise } from '../components/Expertise';
 import { AiProduction } from '../components/AiProduction';
 import { Process } from '../components/Process';
@@ -75,6 +76,8 @@ export const HomePage: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
+            {/* 채널 운영 성과 · 성과표 — 포트폴리오 작업물 바로 아래 */}
+            <Performance />
           </>
         );
 
