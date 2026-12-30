@@ -43,7 +43,7 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
               </span>
             </div>
 
-            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em] flex flex-wrap items-baseline gap-x-3">
+            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] lg:text-[clamp(36px,calc(10vw_-_31px),113px)] leading-[0.82] tracking-[-0.05em] flex flex-wrap items-baseline gap-x-3">
               <EditableText
                 value={contactData.headerTitle || CONTACT_COPY.title}
                 onSave={(v) => updateContactContent({ headerTitle: v })}
