@@ -2,6 +2,19 @@ import React from 'react';
 import { WORK_PROCESS } from '../data/interviewContent';
 import { SiteText } from './editable/SiteText';
 
+/** 업무 프로세스 영문 라벨 한글 병기 */
+const PROCESS_EN_KO: Record<string, string> = {
+  'BRIEF & PLANNING': '기획 정리',
+  DESIGN: '디자인 시안',
+  PRODUCTION: '제작·편집',
+  'FEEDBACK & DELIVERY': '피드백·마감',
+  'PLANNING & ANALYSIS': '기획·분석',
+  'RESEARCH & DIRECTION': '자료 조사·방향 설정',
+  'DESIGN & PRODUCTION': '디자인·제작',
+  'REVIEW & REFINE': '검토·개선',
+};
+const processEnKo = (value: string) => PROCESS_EN_KO[value.trim().toUpperCase()];
+
 /**
  * 업무 프로세스 섹션 — 에디토리얼 4열.
  *
@@ -23,7 +36,7 @@ export const Process: React.FC = () => {
               <SiteText tkey="process.number" fallback="06" label="프로세스 섹션 번호" />
             </span>
             <span className="ed-eyebrow">
-              <SiteText tkey="process.eyebrow" fallback="WORK PROCESS" label="프로세스 킥커" />
+              <SiteText tkey="process.eyebrow" fallback="WORK PROCESS (작업 과정)" label="프로세스 킥커" />
             </span>
           </div>
 
@@ -81,6 +94,7 @@ export const Process: React.FC = () => {
                     <SiteText
                       tkey={`process.item.${idx}.en`}
                       fallback={phase.englishTitle}
+                      ko={processEnKo}
                       label={`프로세스 ${idx + 1} 영문`}
                     />
                   </div>

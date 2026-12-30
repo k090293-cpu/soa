@@ -19,28 +19,28 @@ const INDEX_ROWS = [
     no: '01',
     key: 'web',
     title: '상세페이지',
-    en: 'WEB & DETAIL DESIGN',
+    en: 'WEB & DETAIL DESIGN (웹·상세 디자인)',
     note: '상품의 소구점을 읽는 순서대로',
   },
   {
     no: '02',
     key: 'promotion',
     title: '프로모션 · 배너',
-    en: 'PROMOTION DESIGN',
+    en: 'PROMOTION DESIGN (프로모션 디자인)',
     note: '시즌 세일 · 기획전 키비주얼',
   },
   {
     no: '03',
     key: 'video',
     title: '숏폼 · 영상',
-    en: 'SHORT-FORM & VIDEO',
+    en: 'SHORT-FORM & VIDEO (숏폼·영상)',
     note: '쇼츠 · 릴스 세로형 편집',
   },
   {
     no: '04',
     key: 'ai',
     title: 'AI 디자인',
-    en: 'GENERATIVE AI DESIGN',
+    en: 'GENERATIVE AI DESIGN (생성형 AI 디자인)',
     note: 'AI 캐릭터 · 생성형 이미지',
   },
 ];
@@ -74,14 +74,14 @@ export const SectionIndex: React.FC = () => {
                 <span className="ed-eyebrow">
                   <SiteText
                     tkey="index.kicker"
-                    fallback="CATEGORY INDEX"
+                    fallback="CATEGORY INDEX (카테고리 목차)"
                     label="INDEX 킥커"
                   />
                 </span>
               </div>
 
               <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,9vw,112px)] leading-[0.82] tracking-[-0.05em]">
-                <SiteText tkey="index.title" fallback="Index" label="INDEX 대형 제목" />
+                <SiteText tkey="index.title" fallback="Index" ko="목차" label="INDEX 대형 제목" />
               </h2>
             </div>
 
@@ -90,7 +90,7 @@ export const SectionIndex: React.FC = () => {
               <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-muted)] whitespace-pre-line text-right">
                 <SiteText
                   tkey="index.sub"
-                  fallback={'SELECTED CATEGORIES\n01 — 04'}
+                  fallback={'SELECTED CATEGORIES (선별 카테고리)\n01 — 04'}
                   label="INDEX 하단 라벨"
                   multiline
                 />
@@ -139,7 +139,7 @@ export const SectionIndex: React.FC = () => {
 
                   <span className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)] group-hover:text-[var(--ed-paper)] transition-colors shrink-0">
                     <span className="hidden sm:inline">
-                      <SiteText tkey="index.view" fallback="VIEW WORKS" label="INDEX 행 버튼" />
+                      <SiteText tkey="index.view" fallback="VIEW WORKS (작업물 보기)" label="INDEX 행 버튼" />
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>

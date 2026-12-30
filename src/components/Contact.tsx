@@ -39,17 +39,20 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
                 <SiteText tkey="contact.number" fallback="07" label="CONTACT 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
-                <SiteText tkey="contact.kicker" fallback="CONTACT" label="CONTACT 킥커" />
+                <SiteText tkey="contact.kicker" fallback="CONTACT (연락처)" label="CONTACT 킥커" />
               </span>
             </div>
 
-            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em]">
+            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] leading-[0.82] tracking-[-0.05em] flex flex-wrap items-baseline gap-x-3">
               <EditableText
                 value={contactData.headerTitle || CONTACT_COPY.title}
                 onSave={(v) => updateContactContent({ headerTitle: v })}
                 label="CONTACT 제목"
                 multiline
               />
+              <span className="ed-mono text-[13px] sm:text-[15px] font-normal leading-none tracking-[0.14em] text-[var(--ed-muted)]">
+                (연락처)
+              </span>
             </h2>
 
             <p className="mt-5 text-[15px] font-semibold text-[var(--ed-ink)]">
@@ -78,8 +81,9 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
             <div className="border-t-2 border-[var(--ed-ink)]">
               {/* Email */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] leading-tight tracking-[0.14em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.email" fallback="EMAIL" label="이메일 라벨" />
+                  <span className="block text-[12px] leading-tight tracking-[-0.02em]">(이메일)</span>
                 </span>
                 <a
                   href={`mailto:${config.email}`}
@@ -93,14 +97,15 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
                   title="이메일 복사"
                 >
                   {copiedEmail ? <Check className="w-3 h-3 text-[var(--ed-accent)]" /> : <Copy className="w-3 h-3" />}
-                  {copiedEmail ? 'COPIED' : 'COPY'}
+                  {copiedEmail ? 'COPIED (복사됨)' : 'COPY (복사)'}
                 </button>
               </div>
 
               {/* Phone */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] leading-tight tracking-[0.14em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.phone" fallback="PHONE" label="전화 라벨" />
+                  <span className="block text-[12px] leading-tight tracking-[-0.02em]">(전화)</span>
                 </span>
                 <a
                   href={`tel:${config.phone.replace(/[^0-9+]/g, '')}`}
@@ -119,8 +124,9 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
 
               {/* Location */}
               <div className="flex items-center gap-3 border-b border-[var(--ed-hair)] py-4">
-                <span className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] w-[58px] shrink-0">
+                <span className="ed-mono text-[12px] leading-tight tracking-[0.14em] text-[var(--ed-muted)] w-[58px] shrink-0">
                   <SiteText tkey="contact.label.base" fallback="BASE" label="거주지 라벨" />
+                  <span className="block text-[12px] leading-tight tracking-[-0.02em]">(거주지)</span>
                 </span>
                 <span className="flex-1 min-w-0 text-[14px] sm:text-[15px] font-medium text-[var(--ed-ink)] truncate">
                   <SiteText

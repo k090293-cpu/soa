@@ -1,8 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useStudio } from '../context/StudioContext';
+import { NavPage } from '../types';
 import { ArrowUpRight, Lock, Menu, X, ShieldCheck, Sun, Moon } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
 import { EditableText } from './editable/EditableText';
+import { NAV_KO, withKorean } from '../utils/bilingual';
+
+type HeaderNavPage = NavPage | 'performance';
+interface HeaderNavItem {
+  id: string;
+  label: string;
+  page: HeaderNavPage;
+  enabled?: boolean;
+  /** 저장본에 없는 성과 메뉴를 화면에서 바로 붙인 항목 */
+  synthetic?: boolean;
+}
 
 export const Header: React.FC = () => {
   const {
@@ -28,7 +40,7 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = (menuContent.navMenus && menuContent.navMenus.length > 0
+  const storedNav: HeaderNavItem[] = (menuContent.navMenus && menuContent.navMenus.length > 0
     ? menuContent.navMenus
     : [
         { id: '1', label: 'HOME', page: 'home' as const, enabled: true },
@@ -39,10 +51,33 @@ export const Header: React.FC = () => {
   )
     /* 회사 면접용 포트폴리오: HOME · ABOUT · WORKS · CONTACT 로 정리합니다.
        (예전 저장본에 남아 있는 SERVICE(견적 안내) 메뉴는 보이지 않게 걸러냅니다) */
-    .filter((m) => m.enabled !== false && m.page !== 'service');
+    .filter((m) => m.enabled !== false && m.page !== 'service')
+    .map((m) => ({ ...m }));
 
-  const handleNavClick = (page: 'home' | 'about' | 'works' | 'service' | 'contact') => {
+  /* '성과(PERFORMANCE)' 메뉴는 WORK 바로 옆에 — 저장본에 없으면 화면에서 바로 붙입니다. */
+  if (!storedNav.some((m) => m.page === 'performance' || /PERFORMANCE/i.test(m.label))) {
+    const perfItem: HeaderNavItem = {
+      id: 'nav-performance',
+      label: 'PERFORMANCE',
+      page: 'performance',
+      synthetic: true,
+    };
+    const worksIndex = storedNav.findIndex((m) => m.page === 'works');
+    storedNav.splice(worksIndex >= 0 ? worksIndex + 1 : storedNav.length, 0, perfItem);
+  }
+  const navItems = storedNav;
+
+  /* 영문 메뉴 라벨 옆에 (한글) 병기 — 관리자가 고친 라벨은 그대로 두고 한글이 없을 때만 붙입니다. */
+  const navLabel = (item: HeaderNavItem) =>
+    withKorean(item.label, NAV_KO[item.label.trim().toUpperCase()]);
+
+  const handleNavClick = (page: HeaderNavPage) => {
     setMobileMenuOpen(false);
+    if (page === 'performance') {
+      // 홈의 성과 섹션(#performance)으로 바로 이동합니다.
+      navigateTo('home', 'performance');
+      return;
+    }
     // WORKS 메뉴로 들어올 때는 이전 화면(INDEX 행 등)에서 남은 카테고리 필터를 초기화해
     // 항상 전체 작업물이 보이도록 합니다.
     if (page === 'works') setWorksCategoryFilter('all');
@@ -87,27 +122,31 @@ export const Header: React.FC = () => {
           </a>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-semibold">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-6 text-[12px] font-semibold">
             {navItems.map((item) => {
-              const isActive = currentPage === item.page;
+              const isActive = item.page !== 'performance' && currentPage === item.page;
               return (
                 <a
-                  key={item.page}
-                  href={`#${item.page}`}
+                  key={item.id}
+                  href={item.page === 'performance' ? '#performance' : `#${item.page}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(item.page);
                   }}
-                  className={`transition-colors cursor-pointer whitespace-nowrap shrink-0 relative py-1 group ed-mono tracking-[0.16em] ${
+                  className={`transition-colors cursor-pointer whitespace-nowrap shrink-0 relative py-1 group ed-mono tracking-[0.06em] xl:tracking-[0.14em] ${
                     isActive ? 'text-[var(--ed-ink)]' : 'text-[var(--ed-muted)] hover:text-[var(--ed-ink)]'
                   }`}
                 >
                   <span>
-                    <EditableText
-                      value={item.label}
-                      onSave={(v) => updateNavMenu(item.id, { label: v })}
-                      label={`메뉴 ${item.label}`}
-                    />
+                    {item.synthetic ? (
+                      navLabel(item)
+                    ) : (
+                      <EditableText
+                        value={navLabel(item)}
+                        onSave={(v) => updateNavMenu(item.id, { label: v })}
+                        label={`메뉴 ${item.label}`}
+                      />
+                    )}
                   </span>
                   <span
                     className={`absolute -bottom-0.5 left-0 h-px bg-[var(--ed-accent)] transition-all duration-200 ${
@@ -133,8 +172,8 @@ export const Header: React.FC = () => {
               ) : (
                 <Moon className="w-3.5 h-3.5" />
               )}
-              <span className="hidden lg:inline ed-mono text-[12px] tracking-[0.1em]">
-                {theme === 'dark' ? 'LIGHT' : 'DARK'}
+              <span className="hidden xl:inline ed-mono text-[12px] tracking-[0.1em]">
+                {theme === 'dark' ? 'LIGHT (화이트)' : 'DARK (다크)'}
               </span>
             </button>
 
@@ -157,8 +196,8 @@ export const Header: React.FC = () => {
               }`}
             >
               {isAdminLoggedIn ? <ShieldCheck className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-              <span className="hidden lg:inline ed-mono text-[12px] tracking-[0.1em]">
-                <SiteText tkey="header.admin" fallback="ADMIN" label="관리자 라벨" />
+              <span className="hidden xl:inline ed-mono text-[12px] tracking-[0.1em]">
+                <SiteText tkey="header.admin" fallback="ADMIN (관리자)" label="관리자 라벨" />
               </span>
             </div>
 
@@ -194,13 +233,13 @@ export const Header: React.FC = () => {
           <div className="lg:hidden border-t border-[var(--ed-hair)] bg-[var(--ed-paper)] px-5 py-4 space-y-1">
             {navItems.map((item) => (
               <button
-                key={item.page}
+                key={item.id}
                 onClick={() => handleNavClick(item.page)}
                 className={`block w-full text-left py-2.5 border-b border-[var(--ed-hair)]/60 ed-mono text-[12px] tracking-[0.14em] transition-colors cursor-pointer ${
-                  currentPage === item.page ? 'text-[var(--ed-accent)]' : 'text-[var(--ed-soft)] hover:text-[var(--ed-ink)]'
+                  item.page !== 'performance' && currentPage === item.page ? 'text-[var(--ed-accent)]' : 'text-[var(--ed-soft)] hover:text-[var(--ed-ink)]'
                 }`}
               >
-                {item.label}
+                {navLabel(item)}
               </button>
             ))}
             <div className="pt-3 flex items-center justify-between gap-3">

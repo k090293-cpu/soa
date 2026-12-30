@@ -32,7 +32,7 @@ export const About: React.FC = () => {
                 <SiteText tkey="about.number" fallback="02" label="ABOUT 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
-                <SiteText tkey="about.kicker" fallback="ABOUT ME" label="ABOUT 킥커" />
+                <SiteText tkey="about.kicker" fallback="ABOUT ME (소개)" label="ABOUT 킥커" />
               </span>
             </div>
 
@@ -75,7 +75,7 @@ export const About: React.FC = () => {
                 <span>
                   <SiteText
                     tkey="about.photo.captionLeft"
-                    fallback={'VISUAL & VIDEO\nDESIGNER'}
+                    fallback={'VISUAL & VIDEO\nDESIGNER (시각·영상 디자이너)'}
                     label="사진 캡션 왼쪽"
                     multiline
                   />
@@ -122,7 +122,7 @@ export const About: React.FC = () => {
               <div className="py-6 md:pr-8 md:border-r border-[var(--ed-hair)] border-b md:border-b-0">
                 <div className="flex items-center justify-between">
                   <span className="ed-eyebrow">
-                    <SiteText tkey="about.label.career" fallback="CAREER" label="경력 라벨" />
+                    <SiteText tkey="about.label.career" fallback="CAREER (경력)" label="경력 라벨" />
                   </span>
                   <span className="ed-mono text-[12px] tracking-[0.1em] text-[var(--ed-muted)]">
                     <SiteText
@@ -173,7 +173,7 @@ export const About: React.FC = () => {
 
                 <div className="mt-4 pt-3 border-t border-[var(--ed-hair)]">
                   <div className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)]">
-                    <SiteText tkey="about.label.earlier" fallback="EARLIER" label="이전 경력 라벨" />
+                    <SiteText tkey="about.label.earlier" fallback="EARLIER (이전 경력)" label="이전 경력 라벨" />
                   </div>
                   <ul className="mt-2 space-y-1">
                     {CAREER_EARLIER.map((job, jobIdx) => (
@@ -217,7 +217,7 @@ export const About: React.FC = () => {
               {/* 학력 + 툴 */}
               <div className="py-6 md:pl-8">
                 <span className="ed-eyebrow">
-                  <SiteText tkey="about.label.education" fallback="EDUCATION" label="학력 라벨" />
+                  <SiteText tkey="about.label.education" fallback="EDUCATION (학력)" label="학력 라벨" />
                 </span>
                 <ul className="mt-4 space-y-3">
                   {EDUCATION.map((edu, eduIdx) => (
@@ -251,7 +251,7 @@ export const About: React.FC = () => {
 
                 <div className="mt-6 pt-4 border-t border-[var(--ed-hair)]">
                   <span className="ed-eyebrow">
-                    <SiteText tkey="about.label.tools" fallback="TOOLS" label="툴 라벨" />
+                    <SiteText tkey="about.label.tools" fallback="TOOLS (사용 툴)" label="툴 라벨" />
                   </span>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {TOOLS.map((tool, idx) => (

@@ -16,11 +16,12 @@ export const Footer: React.FC = () => {
     fn();
   };
 
-  const NAV_ITEMS: { page: 'home' | 'about' | 'works' | 'contact'; fallback: string }[] = [
-    { page: 'home', fallback: 'HOME (메인)' },
-    { page: 'about', fallback: 'ABOUT (소개·경력)' },
-    { page: 'works', fallback: 'WORKS (전체 작업물)' },
-    { page: 'contact', fallback: 'CONTACT (연락처)' },
+  const NAV_ITEMS: { key: string; page: 'home' | 'about' | 'works' | 'contact'; sectionId?: string; fallback: string }[] = [
+    { key: 'home', page: 'home', fallback: 'HOME (메인)' },
+    { key: 'about', page: 'about', fallback: 'ABOUT (소개·경력)' },
+    { key: 'works', page: 'works', fallback: 'WORKS (전체 작업물)' },
+    { key: 'performance', page: 'home', sectionId: 'performance', fallback: 'PERFORMANCE (성과)' },
+    { key: 'contact', page: 'contact', fallback: 'CONTACT (연락처)' },
   ];
 
   const SERVICE_ITEMS = [
@@ -45,7 +46,7 @@ export const Footer: React.FC = () => {
             <div className="ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)]">
               <SiteText
                 tkey="footer.role"
-                fallback="VISUAL & VIDEO DESIGNER — JEJU, KR"
+                fallback="VISUAL & VIDEO DESIGNER (시각·영상 디자이너) — JEJU, KR"
                 label="푸터 역할 라벨"
               />
             </div>
@@ -76,20 +77,20 @@ export const Footer: React.FC = () => {
           {/* Quick Links */}
           <div className="md:col-span-3 md:border-l border-[var(--ed-hair)] md:pl-8 space-y-3">
             <div className="ed-eyebrow">
-              <SiteText tkey="footer.navTitle" fallback="NAVIGATION" label="네비 제목" />
+              <SiteText tkey="footer.navTitle" fallback="NAVIGATION (바로가기)" label="네비 제목" />
             </div>
             <ul className="space-y-2">
               {NAV_ITEMS.map((item) => (
-                <li key={item.page}>
+                <li key={item.key}>
                   <a
-                    href={`#${item.page}`}
+                    href={item.sectionId ? `#${item.sectionId}` : `#${item.page}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      guardNav(() => navigateTo(item.page))();
+                      guardNav(() => navigateTo(item.page, item.sectionId))();
                     }}
                     className="text-[12px] text-[var(--ed-soft)] hover:text-[var(--ed-accent)] transition-colors cursor-pointer"
                   >
-                    <SiteText tkey={`footer.nav.${item.page}`} fallback={item.fallback} label={`푸터 ${item.page}`} />
+                    <SiteText tkey={`footer.nav.${item.key}`} fallback={item.fallback} label={`푸터 ${item.key}`} />
                   </a>
                 </li>
               ))}
@@ -99,7 +100,7 @@ export const Footer: React.FC = () => {
           {/* Fields Quick Scope */}
           <div className="md:col-span-4 md:border-l border-[var(--ed-hair)] md:pl-8 space-y-3">
             <div className="ed-eyebrow">
-              <SiteText tkey="footer.servicesTitle" fallback="FIELDS" label="분야 제목" />
+              <SiteText tkey="footer.servicesTitle" fallback="FIELDS (분야)" label="분야 제목" />
             </div>
             <ul className="space-y-1.5">
               {SERVICE_ITEMS.map((item, idx) => (
@@ -116,7 +117,7 @@ export const Footer: React.FC = () => {
           <div>
             <SiteText
               tkey="footer.copyright"
-              fallback={`© ${new Date().getFullYear()} PORTFOLIO_SO.A. All rights reserved.`}
+              fallback={`© ${new Date().getFullYear()} PORTFOLIO_SO.A. All rights reserved. (모든 권리 보유)`}
               label="저작권 문구"
             />
           </div>

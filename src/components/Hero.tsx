@@ -10,6 +10,7 @@ import { HomeBlockShell } from './editable/HomeBlockShell';
 import { useBlockDrag } from '../hooks/useBlockDrag';
 import { HOME_BLOCK_LABELS } from '../utils/homeBlocks';
 import { HERO_IMAGE_KEY, HERO_IMAGE_FALLBACK } from '../utils/heroImage';
+import { withKorean } from '../utils/bilingual';
 
 /**
  * 메인(히어로) 화면 — 스위스/에디토리얼 그리드 버전.
@@ -24,6 +25,16 @@ import { HERO_IMAGE_KEY, HERO_IMAGE_FALLBACK } from '../utils/heroImage';
  */
 
 const COLUMN_KEYS = ['heroHeadline', 'heroSubheadline', 'capabilities'];
+
+/** 역량 칩 영문 라벨에 붙일 한글 병기 (한글이 없는 칩에만 적용됩니다) */
+const capabilityKo = (cap: string): string | undefined => {
+  const upper = cap.toUpperCase();
+  if (upper.includes('AI')) return 'AI 이미지·영상';
+  if (upper.includes('DETAIL') || upper.includes('WEB')) return '상세페이지';
+  if (upper.includes('BANNER')) return '이벤트 배너';
+  if (upper.includes('VIDEO')) return '숏폼 영상';
+  return undefined;
+};
 
 export const Hero: React.FC = () => {
   const {
@@ -102,10 +113,10 @@ export const Hero: React.FC = () => {
       case 'heroKicker':
         return (
           <HomeBlockShell key={key} {...shellPropsFor(key)}>
-            <div className="flex items-center gap-2 ed-eyebrow text-[var(--ed-ink)]">
+            <div className="flex items-center gap-2 ed-eyebrow text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)] shrink-0" />
               <EditableText
-                value={homeData.heroKicker || HERO.kicker}
+                value={withKorean(homeData.heroKicker || HERO.kicker, '시각·영상 디자이너')}
                 onSave={(v) => updateHomeContent({ heroKicker: v })}
                 label="상단 킥커"
                 className="ed-mono"
@@ -158,7 +169,7 @@ export const Hero: React.FC = () => {
               ).map((cap, i, arr) => (
                 <React.Fragment key={`cap-${i}`}>
                   <EditableText
-                    value={cap}
+                    value={withKorean(cap, capabilityKo(cap))}
                     onSave={(v) => {
                       const next = [...arr];
                       next[i] = v;
@@ -316,11 +327,11 @@ export const Hero: React.FC = () => {
   return (
     <section id="hero" className="relative pt-0 pb-0">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO */}
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--ed-hair)] px-3 py-3 sm:px-0 sm:py-3.5">
+        {/* 상단 메타 — 좌: 역할, 우: 2026 PORTFOLIO (좁은 화면에서는 한글 병기 길이에 맞춰 줄을 바꿉니다) */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[var(--ed-hair)] px-3 py-3 sm:px-0 sm:py-3.5">
           {renderHeroBlock('heroKicker')}
-          <div className="flex items-center gap-2 ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
-            <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO" label="상단 연도 라벨" />
+          <div className="ml-auto flex items-center gap-2 ed-mono text-[12px] tracking-[0.18em] text-[var(--ed-muted)] shrink-0">
+            <SiteText tkey="hero.metaYear" fallback="2026 PORTFOLIO (포트폴리오)" label="상단 연도 라벨" />
             <span className="w-1 h-1 rounded-full bg-[var(--ed-accent)]" />
           </div>
         </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useStudio } from '../context/StudioContext';
 import { Project } from '../types';
 import { sortProjectsForDisplay } from '../utils/workSort';
+import { categoryWithKo } from '../utils/bilingual';
 import {
   ArrowUpRight,
   TrendingUp,
@@ -35,7 +36,7 @@ export const WorksPage: React.FC = () => {
 
   const filterTabs = [
     { key: 'all', label: '전체 (ALL)' },
-    ...categoriesList.map((c) => ({ key: c.key, label: c.label })),
+    ...categoriesList.map((c) => ({ key: c.key, label: categoryWithKo(c.label) })),
   ];
 
   /*
@@ -69,16 +70,19 @@ export const WorksPage: React.FC = () => {
               onClick={() => navigateTo('home')}
               className="inline-flex items-center min-h-[44px] px-3 -ml-3 rounded-full border border-zinc-800 bg-zinc-900/70 text-[13px] font-semibold text-zinc-200 hover:text-white hover:border-zinc-600 transition-colors cursor-pointer sm:min-h-0 sm:px-0 sm:-ml-0 sm:rounded-none sm:border-0 sm:bg-transparent"
             >
-              HOME
+              HOME (홈)
             </button>
             <span className="text-zinc-600">/</span>
-            <span className="text-blue-400">WORKS</span>
+            <span className="text-blue-400">WORKS (작업물)</span>
           </div>
 
           <h1 className="font-display text-[28px] sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
             PORTFOLIO & <br />
             <span className="bg-gradient-to-r from-blue-500 via-blue-400 to-blue-200 bg-clip-text text-transparent">
               SELECTED WORKS.
+            </span>
+            <span className="mt-3 block text-[13px] sm:text-[15px] font-semibold tracking-normal text-zinc-400">
+              (포트폴리오 &amp; 선별 작업물)
             </span>
           </h1>
 
@@ -126,7 +130,7 @@ export const WorksPage: React.FC = () => {
             <span>
               총 <strong className="text-zinc-200">{filteredProjects.length}개</strong>의 프로젝트가 표시됩니다.
             </span>
-            <span className="hidden sm:inline font-mono text-[12px]">SORT BY: GIF FIXED / RECENT</span>
+            <span className="hidden sm:inline font-mono text-[12px]">SORT BY (정렬): GIF FIXED (움직이는 목업 우선) / RECENT (최신순)</span>
           </div>
         </div>
 
@@ -172,14 +176,14 @@ export const WorksPage: React.FC = () => {
                   {/* Top overlay badges */}
                   <div className="absolute top-2 left-2 right-2 md:top-3.5 md:left-3.5 md:right-3.5 flex items-center justify-between gap-1.5">
                     <span className="min-w-0 truncate text-[10px] md:text-[12px] font-mono font-medium tracking-wide text-zinc-300 bg-black/70 backdrop-blur-md px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-md border border-zinc-800">
-                      {project.categoryLabel.split('.')[1]?.trim() || project.category.toUpperCase()}
+                      {categoryWithKo(project.categoryLabel.split('.')[1]?.trim() || project.category.toUpperCase())}
                     </span>
 
                     <div className="flex items-center gap-1 md:gap-1.5 shrink-0">
                       {project.gallery?.some((m) => m.type === 'video') && (
                         <span className="text-[10px] md:text-[12px] font-mono text-blue-300 bg-black/75 backdrop-blur-md px-1.5 py-0.5 md:px-2 md:py-1 rounded-md border border-blue-800/70 flex items-center gap-1">
                           <Play className="w-2.5 h-2.5 md:w-3 md:h-3 fill-current" />
-                          <span>VIDEO</span>
+                          <span>VIDEO (영상)</span>
                         </span>
                       )}
                       {project.gallery && project.gallery.length > 1 && (
@@ -190,7 +194,7 @@ export const WorksPage: React.FC = () => {
                       {project.beforeAfter && (
                         <span className="text-[10px] md:text-[12px] font-medium text-blue-300 bg-blue-950/80 backdrop-blur-md px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-md border border-blue-800/60 flex items-center gap-1 whitespace-nowrap">
                           <Sparkles className="w-2.5 h-2.5 md:w-3 md:h-3 text-blue-400 shrink-0" />
-                          <span>Before / After</span>
+                          <span>Before / After (전·후 비교)</span>
                         </span>
                       )}
                     </div>

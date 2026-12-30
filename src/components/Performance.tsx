@@ -243,7 +243,7 @@ export const Performance: React.FC = () => {
                 03-B
               </span>
               <span className="ed-eyebrow" style={{ fontSize: '12px' }}>
-                CHANNEL PERFORMANCE
+                CHANNEL PERFORMANCE (채널 성과)
               </span>
             </div>
 
@@ -285,10 +285,10 @@ export const Performance: React.FC = () => {
         {/* ── 1. 한눈에 보는 성과 요약표 ─────────────────────────────── */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--ed-ink)] pb-2">
           <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-ink)]">
-            PERFORMANCE SUMMARY — 한눈에 보는 성과표
+            PERFORMANCE SUMMARY (성과 요약) — 한눈에 보는 성과표
           </span>
           <span className="ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)]">
-            4 CHANNELS · 유튜브 3 · 인스타그램 1
+            4 CHANNELS (채널 4) · 유튜브 3 · 인스타그램 1
           </span>
         </div>
 
@@ -425,7 +425,7 @@ export const Performance: React.FC = () => {
         <div className="mt-12 md:mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--ed-ink)] pb-2">
             <span className="ed-mono text-[12px] tracking-[0.16em] text-[var(--ed-ink)]">
-              CHANNEL DETAIL — 채널별 상세 성과
+              CHANNEL DETAIL (채널 상세) — 채널별 상세 성과
             </span>
             <span className="ed-mono text-[12px] tracking-[0.12em] text-[var(--ed-muted)]">
               01 — 04

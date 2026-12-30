@@ -544,7 +544,18 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
 
     if (targetSectionId) {
-      window.setTimeout(() => scrollToSection(targetSectionId), 120);
+      // 홈으로 넘어온 직후에도 섹션이 그려질 때까지 조금 기다렸다가 그 위치로 스크롤합니다.
+      // (예: 다른 페이지에서 상단 'PERFORMANCE (성과)'를 누르면 홈의 #performance 로 이동)
+      let tries = 0;
+      const scrollWhenReady = () => {
+        if (document.getElementById(targetSectionId)) {
+          scrollToSection(targetSectionId);
+          return;
+        }
+        tries += 1;
+        if (tries < 20) window.setTimeout(scrollWhenReady, 80);
+      };
+      window.setTimeout(scrollWhenReady, 120);
     } else {
       scrollNow(0);
     }

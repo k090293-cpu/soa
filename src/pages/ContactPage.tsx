@@ -24,11 +24,11 @@ export const ContactPage: React.FC = () => {
             }}
             className="inline-flex items-center min-h-[44px] px-3 -ml-3 rounded-full border border-zinc-800 bg-zinc-900/70 text-[13px] font-semibold text-zinc-200 hover:text-white hover:border-zinc-600 transition-colors cursor-pointer sm:min-h-0 sm:px-0 sm:-ml-0 sm:rounded-none sm:border-0 sm:bg-transparent"
           >
-            <SiteText tkey="breadcrumb.home" fallback="HOME" label="브레드크럼 홈" />
+            <SiteText tkey="breadcrumb.home" fallback="HOME (홈)" label="브레드크럼 홈" />
           </a>
           <span className="text-zinc-600">/</span>
           <span className="text-blue-400">
-            <SiteText tkey="breadcrumb.contact" fallback="CONTACT" label="브레드크럼 연락처" />
+            <SiteText tkey="breadcrumb.contact" fallback="CONTACT (연락처)" label="브레드크럼 연락처" />
           </span>
         </div>
 

@@ -5,6 +5,7 @@ import { ArrowUpRight, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { EditableText } from './editable/EditableText';
 import { SiteText } from './editable/SiteText';
 import { sortProjectsForDisplay } from '../utils/workSort';
+import { CATEGORY_KO, categoryWithKo, withKorean } from '../utils/bilingual';
 
 /**
  * 홈 'SELECTED PORTFOLIO' 에 보여 줄 대표 프로젝트를 고릅니다.
@@ -73,17 +74,18 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
   // 홈 필터 탭 — 기본 4개(ALL·DETAIL·PROMOTION·VIDEO) 뒤에
   // 메뉴에서 새로 추가한 카테고리(예: `04. AI DESIGN`)를 자동으로 붙입니다.
   const baseTabs = [
-    { key: 'all', label: 'ALL' },
-    { key: 'web', label: 'DETAIL' },
-    { key: 'promotion', label: 'PROMOTION' },
-    { key: 'video', label: 'VIDEO' },
+    { key: 'all', label: 'ALL (전체)' },
+    { key: 'web', label: 'DETAIL (상세페이지)' },
+    { key: 'promotion', label: 'PROMOTION (프로모션)' },
+    { key: 'video', label: 'VIDEO (영상)' },
   ];
   const extraTabs = categoriesList
     .filter((c) => !baseTabs.some((t) => t.key === c.key))
-    .map((c) => ({
-      key: c.key,
-      label: c.label.replace(/^\d+\.\s*/, '').replace(/\s*DESIGN$/, '').trim() || c.key.toUpperCase(),
-    }));
+    .map((c) => {
+      const rawLabel =
+        c.label.replace(/^\d+\.\s*/, '').replace(/\s*DESIGN$/, '').trim() || c.key.toUpperCase();
+      return { key: c.key, label: withKorean(rawLabel, CATEGORY_KO[rawLabel.toUpperCase()]) };
+    });
 
   const filterTabs = [...baseTabs, ...extraTabs];
 
@@ -112,13 +114,13 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 <SiteText tkey="works.number" fallback="03" label="WORKS 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
-                <SiteText tkey="works.kicker" fallback="SELECTED PORTFOLIO" label="WORKS 상단 라벨" />
+                <SiteText tkey="works.kicker" fallback="SELECTED PORTFOLIO (선별 작업물)" label="WORKS 상단 라벨" />
               </span>
             </div>
 
             <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
               <EditableText
-                value={menuContent.home.worksTitle || '선별한 작업물'}
+                value={withKorean(menuContent.home.worksTitle || '선별한 작업물', '포트폴리오')}
                 onSave={(v) => updateHomeContent({ worksTitle: v })}
                 label="WORKS 제목"
                 multiline
@@ -170,7 +172,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
             <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-muted)]">
               {filterTabs.find((t) => t.key === activeFilter)?.label || activeFilter.toUpperCase()}
               <span className="text-[var(--ed-accent)]"> · </span>
-              {categoryWorksCount(activeFilter)} WORKS
+              {categoryWorksCount(activeFilter)} WORKS ({categoryWorksCount(activeFilter)}건)
             </span>
             <a
               href="#works"
@@ -233,7 +235,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                 {project.gallery?.some((m) => m.type === 'video') && (
                   <span className="absolute top-2 right-2 bg-[var(--ed-ink)] text-[var(--ed-paper)] px-1.5 py-0.5 ed-mono text-[12px] tracking-[0.08em] flex items-center gap-1 sm:top-2.5 sm:right-2.5 sm:px-2 sm:py-1 sm:tracking-[0.12em]">
                     <Play className="w-2.5 h-2.5 fill-current" />
-                    VIDEO
+                    VIDEO (영상)
                   </span>
                 )}
 
@@ -292,7 +294,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
               <div className="pt-3 sm:pt-4 flex-1 flex flex-col">
                 <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 ed-mono text-[12px] tracking-[0.08em] sm:tracking-[0.12em] text-[var(--ed-muted)]">
                   <span className="w-full truncate sm:w-auto sm:min-w-0">{project.client}</span>
-                  <span className="w-full truncate sm:w-auto sm:shrink-0">{project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase()}</span>
+                  <span className="w-full truncate sm:w-auto sm:shrink-0">{categoryWithKo(project.categoryLabel.split('.').slice(1).join('.').trim() || project.category.toUpperCase())}</span>
                 </div>
 
                 <h3 className="mt-1.5 sm:mt-2 font-display text-[14px] sm:text-lg font-bold leading-[1.35] sm:leading-snug tracking-[-0.02em] text-[var(--ed-ink)] group-hover:text-[var(--ed-accent)] transition-colors break-words [word-break:keep-all] sm:[word-break:normal]">
@@ -315,7 +317,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
                   </div>
 
                   <span className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-ink)] flex items-center gap-1 shrink-0 group-hover:text-[var(--ed-accent)] transition-colors">
-                    <SiteText tkey="works.detailCta" fallback="VIEW" label="상세보기 버튼" />
+                    <SiteText tkey="works.detailCta" fallback="VIEW (보기)" label="상세보기 버튼" />
                     <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
                 </div>

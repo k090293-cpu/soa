@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStudio } from '../../context/StudioContext';
+import { withKorean } from '../../utils/bilingual';
 import { EditableText } from './EditableText';
 
 interface SiteTextProps {
@@ -13,6 +14,13 @@ interface SiteTextProps {
   className?: string;
   style?: React.CSSProperties;
   multiline?: boolean;
+  /**
+   * 영문 라벨 옆에 붙일 한글 병기.
+   *  · 문자열이면 그대로 ' (한글)'을 붙이고,
+   *  · 함수면 실제 값(관리자 저장본 포함)을 보고 한글을 고릅니다. (없으면 붙이지 않음)
+   *  · 이미 한글이 들어 있는 값에는 붙이지 않습니다.
+   */
+  ko?: string | ((value: string) => string | undefined);
 }
 
 /**
@@ -28,11 +36,15 @@ export const SiteText: React.FC<SiteTextProps> = ({
   className = '',
   style,
   multiline = false,
+  ko,
 }) => {
   const { siteText, setSiteText } = useStudio();
+  const raw = siteText(tkey, fallback);
+  const koText = typeof ko === 'function' ? ko(raw) : ko;
+  const value = koText ? withKorean(raw, koText) : raw;
   return (
     <EditableText
-      value={siteText(tkey, fallback)}
+      value={value}
       onSave={(v) => setSiteText(tkey, v)}
       label={label || tkey}
       as={as}

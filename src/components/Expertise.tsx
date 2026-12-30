@@ -4,6 +4,18 @@ import { EXPERTISE } from '../data/interviewContent';
 import { ArrowRight } from 'lucide-react';
 import { SiteText } from './editable/SiteText';
 
+/** 역량 카드 영문 라벨 한글 병기 (관리자 저장본에 영문만 남아 있어도 함께 보입니다) */
+const EXPERTISE_EN_KO: Record<string, string> = {
+  'DETAIL PAGE': '상세페이지',
+  'EVENT BANNER & POPUP': '이벤트 배너·팝업',
+  'SHORT-FORM VIDEO': '숏폼 영상',
+  'BRAND VIDEO & PROMOTION': '브랜드 영상·프로모션',
+  'WEB & DETAIL PAGE': '웹·상세페이지',
+  'PROMOTION & MARKETING': '프로모션·마케팅',
+  'VIDEO & CONTENT': '영상·콘텐츠',
+};
+const expertiseEnKo = (value: string) => EXPERTISE_EN_KO[value.trim().toUpperCase()];
+
 /**
  * 핵심 실무 역량 섹션 — 에디토리얼 4열 헤어라인 그리드.
  *
@@ -30,7 +42,7 @@ export const Expertise: React.FC = () => {
                 <SiteText tkey="expertise.number" fallback="04" label="역량 섹션 번호" />
               </span>
               <span className="ed-eyebrow">
-                <SiteText tkey="expertise.eyebrow" fallback="CORE EXPERTISE" label="역량 킥커" />
+                <SiteText tkey="expertise.eyebrow" fallback="CORE EXPERTISE (전문 분야)" label="역량 킥커" />
               </span>
             </div>
 
@@ -89,6 +101,7 @@ export const Expertise: React.FC = () => {
                   <SiteText
                     tkey={`expertise.item.${idx}.en`}
                     fallback={item.englishTitle}
+                    ko={expertiseEnKo}
                     label={`역량 ${idx + 1} 영문`}
                   />
                 </span>

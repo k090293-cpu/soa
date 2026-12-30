@@ -30,15 +30,15 @@ export const CAREER_BANNER = '채용·면접 포트폴리오 · 실무 7년 0개
 
 /** 히어로(메인 첫 화면) 문구 */
 export const HERO = {
-  kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER',
+  kicker: 'KIM SOA · VISUAL & VIDEO DESIGNER (시각·영상 디자이너)',
   headline: '상세페이지와 배너,\n숏폼까지 한 흐름으로 만드는 디자이너',
   subheadline:
     '가구 브랜드 (주)더캐슬에서 3년 4개월, 아동복 브랜드 MOAMO에서 1년 2개월, 최근 (주) 인트로제주와 나는제주다(주)에서 웹·앱 프로모션과 홍보 영상, AI 이미지·영상 제작까지 하며 — 실무 7년 0개월 동안 상세페이지, 이벤트 배너·팝업, 시즌 프로모션, 숏폼·홍보 영상을 직접 만들었습니다.\n상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
   capabilities: [
-    '01. DETAIL PAGE',
-    '02. EVENT BANNER',
-    '03. SHORT-FORM VIDEO',
-    '04. AI IMAGE & VIDEO',
+    '01. DETAIL PAGE (상세페이지)',
+    '02. EVENT BANNER (이벤트 배너)',
+    '03. SHORT-FORM VIDEO (숏폼 영상)',
+    '04. AI IMAGE & VIDEO (AI 이미지·영상)',
   ],
   trust: ['상세페이지·배너 실무 7년 0개월', '기획부터 디자인·영상 편집·AI 제작까지', '제주 기반 · 일정 먼저 확정'],
   ctaPrimary: '포트폴리오 보기',
@@ -63,7 +63,7 @@ export interface ExpertiseItem {
 export const EXPERTISE: ExpertiseItem[] = [
   {
     number: '01',
-    englishTitle: 'DETAIL PAGE',
+    englishTitle: 'DETAIL PAGE (상세페이지)',
     title: '상품 상세페이지',
     tagline: '상품의 소구점을 먼저 정리하고, 읽는 순서대로 정보를 배치합니다.',
     points: [
@@ -74,7 +74,7 @@ export const EXPERTISE: ExpertiseItem[] = [
   },
   {
     number: '02',
-    englishTitle: 'EVENT BANNER & POPUP',
+    englishTitle: 'EVENT BANNER & POPUP (이벤트 배너·팝업)',
     title: '이벤트 배너 · 팝업',
     tagline: '행사 일정과 혜택이 한눈에 읽히도록 배너와 팝업을 세트로 만듭니다.',
     points: [
@@ -85,7 +85,7 @@ export const EXPERTISE: ExpertiseItem[] = [
   },
   {
     number: '03',
-    englishTitle: 'SHORT-FORM VIDEO',
+    englishTitle: 'SHORT-FORM VIDEO (숏폼 영상)',
     title: '숏폼 영상',
     tagline: '기획과 편집을 직접 하며, 짧은 시간 안에 메시지가 남도록 만듭니다.',
     points: [
@@ -96,7 +96,7 @@ export const EXPERTISE: ExpertiseItem[] = [
   },
   {
     number: '04',
-    englishTitle: 'BRAND VIDEO & PROMOTION',
+    englishTitle: 'BRAND VIDEO & PROMOTION (브랜드 영상·프로모션)',
     title: '브랜드 홍보 영상 · 프로모션',
     tagline: '브랜드와 서비스를 알리는 홍보 영상과 웹·앱 프로모션을 기획·제작합니다. 필요할 때 AI 이미지·영상 작업을 병행합니다.',
     points: [
@@ -114,32 +114,32 @@ export const EXPERTISE: ExpertiseItem[] = [
  */
 export const AI_PRODUCTION = {
   number: '05',
-  eyebrow: 'TOOLS · WHEN NEEDED',
-  label: 'AI IMAGE & VIDEO (WHEN NEEDED)',
+  eyebrow: 'TOOLS · WHEN NEEDED (필요 시 활용)',
+  label: 'AI IMAGE & VIDEO (AI 이미지·영상, 필요 시)',
   title: '필요할 때 AI 이미지·영상 작업을 병행합니다',
   desc: '기본 작업은 직접 기획·디자인·편집합니다. 일정이나 콘셉트에 따라 필요할 때만 생성형 AI로 이미지·영상 시안을 만들어 보고, 최종 편집과 품질 확인은 직접 합니다.',
   steps: [
     {
       no: '01',
-      en: 'REFERENCE & PROMPT',
+      en: 'REFERENCE & PROMPT (레퍼런스·프롬프트)',
       title: '레퍼런스 정리',
       desc: '콘셉트와 톤에 맞는 레퍼런스와 프롬프트를 정리해 방향을 잡습니다.',
     },
     {
       no: '02',
-      en: 'IMAGE CANDIDATES',
+      en: 'IMAGE CANDIDATES (이미지 시안)',
       title: '이미지 시안',
       desc: '필요한 컷과 배경 이미지를 AI로 만들어 보고, 채택한 안은 직접 보정합니다.',
     },
     {
       no: '03',
-      en: 'VIDEO CUTS',
+      en: 'VIDEO CUTS (영상 컷)',
       title: '영상 컷 보충',
       desc: '촬영이 어렵거나 시간이 촉박한 컷을 AI 영상으로 보태고, 브랜드 톤에 맞게 다시 엮습니다.',
     },
     {
       no: '04',
-      en: 'FINAL CRAFT',
+      en: 'FINAL CRAFT (최종 편집·검수)',
       title: '최종 편집 · 검수',
       desc: '색보정과 디테일은 직접 마무리하고, 상세페이지·배너·숏폼 규격에 맞춰 최종 파일을 정리합니다.',
     },
@@ -160,7 +160,7 @@ export interface ProcessPhase {
 export const WORK_PROCESS: ProcessPhase[] = [
   {
     step: '01',
-    englishTitle: 'BRIEF & PLANNING',
+    englishTitle: 'BRIEF & PLANNING (기획 정리)',
     title: '기획 정리',
     duration: '시작 전',
     desc: '상품의 소구점과 타깃, 채널, 일정을 먼저 확인하고 작업 범위를 정리합니다.',
@@ -168,7 +168,7 @@ export const WORK_PROCESS: ProcessPhase[] = [
   },
   {
     step: '02',
-    englishTitle: 'DESIGN',
+    englishTitle: 'DESIGN (디자인 시안)',
     title: '디자인 시안',
     duration: '1차 시안',
     desc: '브랜드의 톤에 맞춰 레이아웃과 카피 초안을 잡고 먼저 공유드립니다.',
@@ -181,7 +181,7 @@ export const WORK_PROCESS: ProcessPhase[] = [
   },
   {
     step: '03',
-    englishTitle: 'PRODUCTION',
+    englishTitle: 'PRODUCTION (제작·편집)',
     title: '제작 · 편집',
     duration: '본 작업',
     desc: '확정된 방향으로 상세페이지, 배너 세트, 영상을 끝까지 만듭니다.',
@@ -194,7 +194,7 @@ export const WORK_PROCESS: ProcessPhase[] = [
   },
   {
     step: '04',
-    englishTitle: 'FEEDBACK & DELIVERY',
+    englishTitle: 'FEEDBACK & DELIVERY (피드백·마감)',
     title: '피드백 · 마감',
     duration: '마감일',
     desc: '수정 사항을 반영하고 최종 파일을 정리해 약속한 일정 안에 마무리합니다.',
@@ -204,7 +204,7 @@ export const WORK_PROCESS: ProcessPhase[] = [
 
 /** CONTACT(연락처) 문구 */
 export const CONTACT_COPY = {
-  kicker: 'CONTACT',
+  kicker: 'CONTACT (연락처)',
   title: 'CONTACT.',
   subtitle: '채용·면접 연락처',
   intro:

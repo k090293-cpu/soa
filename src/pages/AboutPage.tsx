@@ -43,11 +43,11 @@ export const AboutPage: React.FC = () => {
               }}
               className="inline-flex items-center min-h-[44px] px-3 -ml-3 rounded-full border border-zinc-800 bg-zinc-900/70 text-[13px] font-semibold text-zinc-200 hover:text-white hover:border-zinc-600 transition-colors cursor-pointer sm:min-h-0 sm:px-0 sm:-ml-0 sm:rounded-none sm:border-0 sm:bg-transparent"
             >
-              <SiteText tkey="breadcrumb.home" fallback="HOME" label="브레드크럼 홈" />
+              <SiteText tkey="breadcrumb.home" fallback="HOME (홈)" label="브레드크럼 홈" />
             </a>
             <span className="text-zinc-600">/</span>
             <span className="text-blue-400">
-              <SiteText tkey="breadcrumb.about" fallback="ABOUT ME" label="브레드크럼 소개" />
+              <SiteText tkey="breadcrumb.about" fallback="ABOUT ME (소개)" label="브레드크럼 소개" />
             </span>
           </div>
 
@@ -78,7 +78,7 @@ export const AboutPage: React.FC = () => {
               <span>
                 <SiteText
                   tkey="aboutPage.philosophy.eyebrow"
-                  fallback="PHILOSOPHY & VISION"
+                  fallback="PHILOSOPHY & VISION (철학 & 비전)"
                   label="철학 영문 라벨"
                 />
               </span>
@@ -175,7 +175,7 @@ export const AboutPage: React.FC = () => {
                 <div className="text-[13px] font-bold text-white">
                   <SiteText
                     tkey="aboutPage.photo.name"
-                    fallback="KIM SOA — VISUAL & VIDEO DESIGNER"
+                    fallback="KIM SOA — VISUAL & VIDEO DESIGNER (시각·영상 디자이너)"
                     label="사진 이름 라벨"
                   />
                 </div>
@@ -200,7 +200,7 @@ export const AboutPage: React.FC = () => {
               <span>
                 <SiteText
                   tkey="aboutPage.career.eyebrow"
-                  fallback="EXPERIENCE ROADMAP"
+                  fallback="EXPERIENCE ROADMAP (경력 로드맵)"
                   label="경력 영문 라벨"
                 />
               </span>
@@ -446,7 +446,7 @@ export const AboutPage: React.FC = () => {
               <span>
                 <SiteText
                   tkey="aboutPage.strengths.eyebrow"
-                  fallback="CORE CAPABILITIES"
+                  fallback="CORE CAPABILITIES (핵심 역량)"
                   label="역량 영문 라벨"
                 />
               </span>
@@ -510,7 +510,7 @@ export const AboutPage: React.FC = () => {
               <span>
                 <SiteText
                   tkey="aboutPage.tools.eyebrow"
-                  fallback="TOOL STACK & EXPERTISE"
+                  fallback="TOOL STACK & EXPERTISE (툴 스택 & 활용 역량)"
                   label="툴 영문 라벨"
                 />
               </span>

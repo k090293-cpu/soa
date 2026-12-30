@@ -21,6 +21,7 @@ import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { VideoPlayer } from '../components/media/VideoPlayer';
 import { MediaLightbox } from '../components/media/MediaLightbox';
 import { parseVideoUrl, VIDEO_PROVIDER_LABEL } from '../utils/videoEmbed';
+import { categoryWithKo } from '../utils/bilingual';
 import {
   MEDIA_STAGE_MAX_WIDTH,
   ORIENTATION_LABEL,
@@ -210,11 +211,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-12">
         <nav aria-label="현재 위치" className="flex items-center flex-wrap gap-2 text-[13px] font-semibold text-zinc-500">
           <button onClick={() => navigateTo('home')} className="hover:text-white transition-colors cursor-pointer">
-            HOME
+            HOME (홈)
           </button>
           <span className="text-zinc-600">/</span>
           <button onClick={() => navigateTo('works')} className="hover:text-white transition-colors cursor-pointer">
-            WORKS
+            WORKS (작업물)
           </button>
           <span className="text-zinc-600">/</span>
           <span className="text-blue-400 truncate max-w-[240px] sm:max-w-none">{project.title}</span>
@@ -223,7 +224,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
         <header className="mt-5 space-y-4 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[12px] font-semibold text-blue-400 tracking-wider">
-              {project.categoryLabel}
+              {categoryWithKo(project.categoryLabel)}
             </span>
             <span className="text-zinc-600">/</span>
             <span className="text-[12px] text-zinc-400 font-mono">{project.year}</span>
@@ -520,20 +521,20 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 md:mt-20 space-y-8 md:space-y-12">
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <article className="p-6 md:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 space-y-3">
-            <div className="text-[12px] font-mono font-semibold text-blue-400">01. OVERVIEW</div>
+            <div className="text-[12px] font-mono font-semibold text-blue-400">01. OVERVIEW (개요)</div>
             <h2 className="text-base font-bold text-white">프로젝트 개요 및 목적</h2>
             <p className="text-[15px] text-zinc-400 leading-relaxed">{project.overview}</p>
           </article>
 
           <article className="p-6 md:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 space-y-3">
-            <div className="text-[12px] font-mono font-semibold text-blue-400">02. STRATEGY</div>
+            <div className="text-[12px] font-mono font-semibold text-blue-400">02. STRATEGY (기획)</div>
             <h2 className="text-base font-bold text-white">디자인 기획 & 접근 방식</h2>
             <p className="text-[15px] text-zinc-400 leading-relaxed">{project.strategy}</p>
           </article>
 
           {project.impactMetric && (
             <article className="p-6 md:p-8 rounded-2xl bg-blue-950/20 border border-blue-900/40 space-y-3 md:col-span-2">
-              <div className="text-[12px] font-mono font-semibold text-blue-400">03. RESULTS & IMPACT</div>
+              <div className="text-[12px] font-mono font-semibold text-blue-400">03. RESULTS & IMPACT (성과)</div>
               <h2 className="text-base font-bold text-white">입증된 성과 및 데이터</h2>
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                 <div className="text-3xl font-extrabold text-blue-400 font-display tabular-nums">
@@ -552,7 +553,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-[12px] font-bold text-blue-400">
                 <Sparkles className="w-4 h-4" />
-                <span>BEFORE & AFTER</span>
+                <span>BEFORE & AFTER (전·후 비교)</span>
               </div>
               <h2 className="text-lg font-bold text-white">개선 전 / 후 비교</h2>
             </div>
@@ -605,7 +606,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-24">
           <div className="flex items-end justify-between gap-4 mb-6">
             <div>
-              <div className="text-[12px] font-semibold text-blue-400 tracking-wider">NEXT WORKS</div>
+              <div className="text-[12px] font-semibold text-blue-400 tracking-wider">NEXT WORKS (다음 작업물)</div>
               <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">다른 작업물</h2>
             </div>
             <button
@@ -635,7 +636,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ project })
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                   <span className="absolute top-3 left-3 text-[12px] font-mono text-zinc-200 bg-black/70 backdrop-blur-md px-2 py-1 rounded border border-zinc-800">
-                    {item.categoryLabel.split('.')[1]?.trim() || item.category.toUpperCase()}
+                    {categoryWithKo(item.categoryLabel.split('.')[1]?.trim() || item.category.toUpperCase())}
                   </span>
                 </div>
                 <div className="p-5 space-y-1.5">

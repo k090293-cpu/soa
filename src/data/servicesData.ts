@@ -8,10 +8,10 @@ import { ABOUT_COPY, ABOUT_INTRO, CAREER_STRENGTHS, CONTACT_COPY, HERO } from '.
  */
 
 export const INITIAL_NAV_MENUS: NavMenuItem[] = [
-  { id: 'nav-home', label: 'HOME', page: 'home', enabled: true },
-  { id: 'nav-about', label: 'ABOUT', page: 'about', enabled: true },
-  { id: 'nav-works', label: 'WORKS', page: 'works', enabled: true },
-  { id: 'nav-contact', label: 'CONTACT', page: 'contact', enabled: true },
+  { id: 'nav-home', label: 'HOME (홈)', page: 'home', enabled: true },
+  { id: 'nav-about', label: 'ABOUT (소개)', page: 'about', enabled: true },
+  { id: 'nav-works', label: 'WORKS (작업물)', page: 'works', enabled: true },
+  { id: 'nav-contact', label: 'CONTACT (연락처)', page: 'contact', enabled: true },
 ];
 
 export const INITIAL_WORKS_CATEGORIES: WorksCategoryItem[] = [
