@@ -81,9 +81,6 @@ export const WorksPage: React.FC = () => {
             <span className="bg-gradient-to-r from-blue-500 via-blue-400 to-blue-200 bg-clip-text text-transparent">
               SELECTED WORKS.
             </span>
-            <span className="mt-3 block text-[13px] sm:text-[15px] font-semibold tracking-normal text-zinc-400">
-              (포트폴리오 &amp; 선별 작업물)
-            </span>
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal pt-2">

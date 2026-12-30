@@ -14,6 +14,8 @@ interface HeaderNavItem {
   enabled?: boolean;
   /** 저장본에 없는 성과 메뉴를 화면에서 바로 붙인 항목 */
   synthetic?: boolean;
+  /** 관리자가 라벨을 직접 고친 경우 true — (한글) 병기를 다시 붙이지 않습니다. */
+  customLabel?: boolean;
 }
 
 export const Header: React.FC = () => {
@@ -67,9 +69,10 @@ export const Header: React.FC = () => {
   }
   const navItems = storedNav;
 
-  /* 영문 메뉴 라벨 옆에 (한글) 병기 — 관리자가 고친 라벨은 그대로 두고 한글이 없을 때만 붙입니다. */
+  /* 영문 메뉴 라벨 옆에 (한글) 병기 — 관리자가 직접 고친 라벨(customLabel)은 고친 그대로 보여 줍니다.
+     한글이 이미 들어 있는 라벨에도 붙이지 않습니다. */
   const navLabel = (item: HeaderNavItem) =>
-    withKorean(item.label, NAV_KO[item.label.trim().toUpperCase()]);
+    item.customLabel ? item.label : withKorean(item.label, NAV_KO[item.label.trim().toUpperCase()]);
 
   const handleNavClick = (page: HeaderNavPage) => {
     setMobileMenuOpen(false);
@@ -143,7 +146,7 @@ export const Header: React.FC = () => {
                     ) : (
                       <EditableText
                         value={navLabel(item)}
-                        onSave={(v) => updateNavMenu(item.id, { label: v })}
+                        onSave={(v) => updateNavMenu(item.id, { label: v, customLabel: true })}
                         label={`메뉴 ${item.label}`}
                       />
                     )}

@@ -120,7 +120,7 @@ export const Works: React.FC<WorksProps> = ({ representativeLimit }) => {
 
             <h2 className="mt-3 font-display text-[22px] sm:text-4xl md:text-[2.8rem] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ed-ink)]">
               <EditableText
-                value={withKorean(menuContent.home.worksTitle || '선별한 작업물', '포트폴리오')}
+                value={menuContent.home.worksTitle || '선별한 작업물'}
                 onSave={(v) => updateHomeContent({ worksTitle: v })}
                 label="WORKS 제목"
                 multiline

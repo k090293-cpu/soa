@@ -43,16 +43,13 @@ export const Contact: React.FC<{ pageMode?: boolean }> = ({ pageMode = false }) 
               </span>
             </div>
 
-            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] lg:text-[clamp(36px,calc(10vw_-_31px),113px)] leading-[0.82] tracking-[-0.05em] flex flex-wrap items-baseline gap-x-3">
+            <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,10.5vw,132px)] lg:text-[clamp(36px,calc(10vw_-_31px),113px)] leading-[0.82] tracking-[-0.05em]">
               <EditableText
                 value={contactData.headerTitle || CONTACT_COPY.title}
                 onSave={(v) => updateContactContent({ headerTitle: v })}
                 label="CONTACT 제목"
                 multiline
               />
-              <span className="ed-mono text-[13px] sm:text-[15px] font-normal leading-none tracking-[0.14em] text-[var(--ed-muted)]">
-                (연락처)
-              </span>
             </h2>
 
             <p className="mt-5 text-[15px] font-semibold text-[var(--ed-ink)]">

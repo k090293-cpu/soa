@@ -437,7 +437,7 @@ export const MenuContentEditor: React.FC = () => {
                       defaultValue={nav.label}
                       onBlur={(e) => {
                         if (e.target.value.trim() && e.target.value !== nav.label) {
-                          updateNavMenu(nav.id, { label: e.target.value.trim() });
+                          updateNavMenu(nav.id, { label: e.target.value.trim(), customLabel: true });
                           notifySave(`메뉴명이 '${e.target.value.trim()}'(으)로 수정되었습니다.`);
                         }
                       }}

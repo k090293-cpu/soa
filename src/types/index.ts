@@ -117,6 +117,8 @@ export interface NavMenuItem {
   label: string;
   page: NavPage;
   enabled: boolean;
+  /** 관리자가 라벨을 직접 고친 경우 true — 자동 (한글) 병기를 다시 붙이지 않습니다. */
+  customLabel?: boolean;
 }
 
 export interface WorksCategoryItem {
@@ -183,6 +185,10 @@ export interface HomeContent {
   heroHeadline: string;
   heroSubheadline: string;
   capabilities: string[];
+  /** 관리자가 상단 킥커를 직접 고친 경우 true — 자동 (한글) 병기를 다시 붙이지 않습니다. */
+  heroKickerCustom?: boolean;
+  /** 관리자가 역량 칩을 직접 고친 경우 true — 자동 (한글) 병기를 다시 붙이지 않습니다. */
+  capabilitiesCustom?: boolean;
   kpis: { id?: string; value: string; label: string; sub: string }[];
   /** Works 섹션 헤더 (미지정 시 기본 문구 사용) */
   worksTitle?: string;
@@ -257,6 +263,12 @@ export interface SiteMenuContent {
    * 값이 없으면 컴포넌트에 지정된 기본 문구를 그대로 씁니다.
    */
   textOverrides?: Record<string, string>;
+  /**
+   * 관리자가 직접 고친 문구 키 목록.
+   * 여기 들어 있는 키에는 자동 (한글) 병기를 다시 붙이지 않습니다.
+   * (고친 값이 화면에서 그대로 보이도록 — 편집이 되돌려지는 일을 막습니다)
+   */
+  koDisabledKeys?: string[];
   /** 홈 화면 이미지 오버라이드. key → 이미지 URL(또는 업로드된 Data URL) */
   imageOverrides?: Record<string, string>;
   /**

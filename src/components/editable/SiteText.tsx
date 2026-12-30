@@ -19,6 +19,7 @@ interface SiteTextProps {
    *  · 문자열이면 그대로 ' (한글)'을 붙이고,
    *  · 함수면 실제 값(관리자 저장본 포함)을 보고 한글을 고릅니다. (없으면 붙이지 않음)
    *  · 이미 한글이 들어 있는 값에는 붙이지 않습니다.
+   *  · 관리자가 화면에서 직접 고친 키(koDisabledKeys)에는 다시 붙이지 않습니다.
    */
   ko?: string | ((value: string) => string | undefined);
 }
@@ -38,10 +39,12 @@ export const SiteText: React.FC<SiteTextProps> = ({
   multiline = false,
   ko,
 }) => {
-  const { siteText, setSiteText } = useStudio();
+  const { siteText, setSiteText, menuContent } = useStudio();
   const raw = siteText(tkey, fallback);
+  /* 관리자가 직접 고친 문구는 고친 그대로 보여 줍니다. (한글 병기를 다시 붙이지 않음) */
+  const editedByAdmin = Boolean(menuContent.koDisabledKeys?.includes(tkey));
   const koText = typeof ko === 'function' ? ko(raw) : ko;
-  const value = koText ? withKorean(raw, koText) : raw;
+  const value = !editedByAdmin && koText ? withKorean(raw, koText) : raw;
   return (
     <EditableText
       value={value}

@@ -1557,7 +1557,11 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const fallback = '';
       if (!value || value === fallback) delete next[key];
       else next[key] = value;
-      return { ...prev, textOverrides: next };
+      /* 관리자가 직접 고친 문구는 다시 (한글) 병기를 붙이지 않도록 기록합니다. */
+      const koOff = new Set(prev.koDisabledKeys || []);
+      if (!value) koOff.delete(key);
+      else koOff.add(key);
+      return { ...prev, textOverrides: next, koDisabledKeys: Array.from(koOff) };
     });
   };
 
@@ -1581,12 +1585,17 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const images = { ...(prev.imageOverrides || {}) };
       delete texts[key];
       delete images[key];
-      return { ...prev, textOverrides: texts, imageOverrides: images };
+      return {
+        ...prev,
+        textOverrides: texts,
+        imageOverrides: images,
+        koDisabledKeys: (prev.koDisabledKeys || []).filter((k) => k !== key),
+      };
     });
   };
 
   const resetSiteOverrides = () => {
-    setMenuContent((prev) => ({ ...prev, textOverrides: {}, imageOverrides: {} }));
+    setMenuContent((prev) => ({ ...prev, textOverrides: {}, imageOverrides: {}, koDisabledKeys: [] }));
   };
 
   // 홈 커스텀 레이어 (생성/수정/삭제/순서) -------------------------------------

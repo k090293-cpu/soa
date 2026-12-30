@@ -116,8 +116,12 @@ export const Hero: React.FC = () => {
             <div className="flex items-center gap-2 ed-eyebrow text-[var(--ed-ink)]" style={{ wordBreak: 'keep-all' }}>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--ed-accent)] shrink-0" />
               <EditableText
-                value={withKorean(homeData.heroKicker || HERO.kicker, '시각·영상 디자이너')}
-                onSave={(v) => updateHomeContent({ heroKicker: v })}
+                value={
+                  homeData.heroKickerCustom
+                    ? homeData.heroKicker || HERO.kicker
+                    : withKorean(homeData.heroKicker || HERO.kicker, '시각·영상 디자이너')
+                }
+                onSave={(v) => updateHomeContent({ heroKicker: v, heroKickerCustom: true })}
                 label="상단 킥커"
                 className="ed-mono"
               />
@@ -169,11 +173,11 @@ export const Hero: React.FC = () => {
               ).map((cap, i, arr) => (
                 <React.Fragment key={`cap-${i}`}>
                   <EditableText
-                    value={withKorean(cap, capabilityKo(cap))}
+                    value={homeData.capabilitiesCustom ? cap : withKorean(cap, capabilityKo(cap))}
                     onSave={(v) => {
                       const next = [...arr];
                       next[i] = v;
-                      updateHomeContent({ capabilities: next });
+                      updateHomeContent({ capabilities: next, capabilitiesCustom: true });
                     }}
                     label={`역량 칩 ${i + 1}`}
                     className="ed-mono text-[12px] tracking-[0.14em] text-[var(--ed-ink)] border-b border-[var(--ed-hair)] pb-0.5"

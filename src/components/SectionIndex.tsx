@@ -81,7 +81,7 @@ export const SectionIndex: React.FC = () => {
               </div>
 
               <h2 className="mt-3 ed-display text-[var(--ed-ink)] text-[clamp(36px,9vw,112px)] leading-[0.82] tracking-[-0.05em]">
-                <SiteText tkey="index.title" fallback="Index" ko="목차" label="INDEX 대형 제목" />
+                <SiteText tkey="index.title" fallback="Index" label="INDEX 대형 제목" />
               </h2>
             </div>
 
